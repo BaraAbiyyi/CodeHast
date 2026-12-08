@@ -1,0 +1,93 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import Card from '@/components/ui/Card.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import QuoteForm from '@/components/QuoteForm.astro';
+import { site, buildWhatsAppUrl } from '@/data/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Beranda', item: site.siteUrl },
+    { '@type': 'ListItem', position: 2, name: 'Kontak', item: `${site.siteUrl}/kontak` },
+  ],
+};
+---
+
+<BaseLayout
+  title="Kontak & Minta Penawaran | CodeHast"
+  description="Ajukan pembuatan website atau penetration testing website dengan CodeHast. Tersedia formulir penawaran dan konsultasi langsung via WhatsApp."
+  jsonLd={jsonLd}
+>
+  <Section>
+    <div class="max-w-3xl space-y-4">
+      <Badge variant="accent">Konsultasi Gratis</Badge>
+      <h1>Minta Penawaran &amp; Konsultasi</h1>
+      <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
+        Pilih layanan atau paket yang Anda minati. Jika masih ragu, sampaikan saja kebutuhan usaha Anda dan kami bantu memilih opsi yang paling hemat.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
+      <div class="lg:col-span-8">
+        <QuoteForm />
+      </div>
+
+      <aside class="space-y-5 lg:col-span-4" id="kontak-langsung">
+        <Card padding="lg" class="space-y-4">
+          <h2 class="text-xl font-bold text-[var(--text)]">Kontak Langsung</h2>
+          <dl class="space-y-3 text-sm">
+            <div>
+              <dt class="text-[var(--muted)]">WhatsApp</dt>
+              <dd class="font-semibold text-[var(--text)]">{site.whatsappDisplay}</dd>
+            </div>
+            <div>
+              <dt class="text-[var(--muted)]">Email</dt>
+              <dd class="font-semibold text-[var(--text)]">
+                {
+                  site.contactEmail ? (
+                    <a href={`mailto:${site.contactEmail}`} class="text-[var(--accent)] underline">
+                      {site.emailDisplay}
+                    </a>
+                  ) : (
+                    <span>{site.emailDisplay}</span>
+                  )
+                }
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[var(--muted)]">Jam Respons</dt>
+              <dd class="font-medium text-[var(--text)]">{site.responseHours}</dd>
+            </div>
+            <div>
+              <dt class="text-[var(--muted)]">Wilayah Layanan</dt>
+              <dd class="font-medium text-[var(--text)]">{site.serviceArea}</dd>
+            </div>
+          </dl>
+
+          <Button
+            href={buildWhatsAppUrl('Halo CodeHast, saya tertarik paket Website Starter')}
+            target="_blank"
+            variant="secondary"
+            class="w-full"
+          >
+            Chat Cepat via WhatsApp
+          </Button>
+        </Card>
+
+        <Card padding="md" class="space-y-2 border border-[var(--border)]">
+          <h3 class="text-base font-bold text-[var(--primary)]">Khusus Layanan Pentest</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted)] leading-relaxed">
+            Pengujian keamanan hanya dimulai setelah surat perjanjian, izin tertulis dari pemilik sistem, dan NDA disepakati bersama.
+          </p>
+          <a href="/etika-pengujian" class="inline-block text-xs font-semibold text-[var(--accent)] underline">
+            Baca Etika Pengujian &rarr;
+          </a>
+        </Card>
+      </aside>
+    </div>
+  </Section>
+</BaseLayout>
