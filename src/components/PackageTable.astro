@@ -1,0 +1,157 @@
+---
+import type { PackageItem } from '@/data/packages';
+import { formatRupiah } from '@/data/site';
+import Button from '@/components/ui/Button.astro';
+
+interface Props {
+  title: string;
+  items: PackageItem[];
+  type: 'website' | 'pentest';
+}
+
+const { title, items, type } = Astro.props;
+
+const websiteRows = [
+  { label: 'Harga', values: (p: PackageItem) => formatRupiah(p.harga) },
+  {
+    label: 'Jumlah halaman',
+    values: (p: PackageItem) =>
+      p.id === 'website-starter'
+        ? 'Hingga 5 halaman'
+        : p.id === 'website-business'
+          ? 'Hingga 10 halaman'
+          : 'Katalog + halaman toko',
+  },
+  {
+    label: 'Desain',
+    values: (p: PackageItem) =>
+      p.id === 'website-starter'
+        ? 'Responsif (ponsel & desktop)'
+        : 'Responsif, desain kustom sesuai identitas',
+  },
+  {
+    label: 'Domain & hosting',
+    values: (p: PackageItem) =>
+      p.id === 'website-starter' ? 'Domain .id + hosting 1 tahun' : 'Mengikuti kebutuhan',
+  },
+  { label: 'SSL (HTTPS)', values: () => 'Ya' },
+  {
+    label: 'Pengelola konten (CMS)',
+    values: (p: PackageItem) => (p.id === 'website-starter' ? '—' : 'Ya'),
+  },
+  {
+    label: 'SEO dasar & integrasi WhatsApp/peta',
+    values: (p: PackageItem) => (p.id === 'website-starter' ? '—' : 'Ya'),
+  },
+  {
+    label: 'Katalog, keranjang & pembayaran daring',
+    values: (p: PackageItem) => (p.id === 'website-ecommerce' ? 'Ya' : '—'),
+  },
+  { label: 'Pelatihan singkat & garansi 14 hari', values: () => 'Ya' },
+  { label: 'Estimasi pengerjaan', values: (p: PackageItem) => p.durasi },
+];
+
+const pentestRows = [
+  { label: 'Harga', values: (p: PackageItem) => formatRupiah(p.harga) },
+  {
+    label: 'Cakupan',
+    values: (p: PackageItem) =>
+      p.id === 'pentest-basic'
+        ? '1 aplikasi web'
+        : '1 aplikasi web + autentikasi & API',
+  },
+  {
+    label: 'Metode',
+    values: (p: PackageItem) =>
+      p.id === 'pentest-basic'
+        ? 'Pemindaian + pengujian manual OWASP Top 10'
+        : 'Cakupan Basic + pengujian autentikasi, sesi & API',
+  },
+  {
+    label: 'Laporan PDF terproteksi kata sandi',
+    values: (p: PackageItem) => (p.id === 'pentest-basic' ? 'Ya' : 'Ya, lebih rinci'),
+  },
+  {
+    label: 'Pengujian ulang (retest)',
+    values: (p: PackageItem) => (p.id === 'pentest-advanced' ? '1 kali' : '—'),
+  },
+  {
+    label: 'Presentasi hasil',
+    values: (p: PackageItem) => (p.id === 'pentest-advanced' ? 'Ya' : '—'),
+  },
+  { label: 'Estimasi pengerjaan', values: (p: PackageItem) => p.durasi },
+];
+
+const rows = type === 'website' ? websiteRows : pentestRows;
+---
+
+<div class="space-y-4">
+  <h3 class="text-xl font-bold text-[var(--text)]">{title}</h3>
+
+  <!-- Desktop / Tablet table -->
+  <div class="hidden md:block overflow-x-auto card-surface">
+    <table class="w-full border-collapse text-left text-sm">
+      <thead>
+        <tr class="border-b border-[var(--border)] bg-[var(--bg)]">
+          <th class="p-4 font-semibold text-[var(--muted)] w-1/4">Spesifikasi</th>
+          {
+            items.map((pkg) => (
+              <th class="p-4 font-bold text-base text-[var(--primary)]">{pkg.nama}</th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row) => (
+            <tr class="border-b border-[var(--border)] last:border-b-0">
+              <th scope="row" class="p-4 font-medium text-[var(--text)] align-top">
+                {row.label}
+              </th>
+              {items.map((pkg) => (
+                <td class="p-4 text-[var(--muted)] align-top">{row.values(pkg)}</td>
+              ))}
+            </tr>
+          ))
+        }
+        <tr class="bg-[var(--bg)]/50">
+          <td class="p-4"></td>
+          {
+            items.map((pkg) => (
+              <td class="p-4">
+                <Button href={`/kontak?paket=${pkg.id}`} variant="secondary" class="w-full text-sm">
+                  Pilih {pkg.nama}
+                </Button>
+              </td>
+            ))
+          }
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Mobile stacked cards -->
+  <div class="grid gap-4 md:hidden">
+    {
+      items.map((pkg) => (
+        <div class="card-surface p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+            <h4 class="font-bold text-lg text-[var(--primary)]">{pkg.nama}</h4>
+            <span class="font-bold text-[var(--text)]">{formatRupiah(pkg.harga)}</span>
+          </div>
+          <dl class="space-y-2 text-sm">
+            {rows.slice(1).map((row) => (
+              <div class="flex justify-between gap-3">
+                <dt class="text-[var(--muted)]">{row.label}</dt>
+                <dd class="text-right font-medium text-[var(--text)]">{row.values(pkg)}</dd>
+              </div>
+            ))}
+          </dl>
+          <Button href={`/kontak?paket=${pkg.id}`} variant="secondary" class="w-full text-sm">
+            Pilih {pkg.nama}
+          </Button>
+        </div>
+      ))
+    }
+  </div>
+</div>

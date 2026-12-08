@@ -1,0 +1,33 @@
+---
+export interface ProcessStep {
+  title: string;
+  description: string;
+}
+
+interface Props {
+  steps: ProcessStep[];
+  columns?: 2 | 3 | 4;
+}
+
+const { steps, columns = 4 } = Astro.props;
+
+const gridClass = {
+  2: 'md:grid-cols-2',
+  3: 'md:grid-cols-3',
+  4: 'sm:grid-cols-2 lg:grid-cols-4',
+}[columns];
+---
+
+<ol class:list={['grid gap-4', gridClass]}>
+  {
+    steps.map((step, index) => (
+      <li class="card-surface flex flex-col gap-2 p-5">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0B2545] text-sm font-bold text-white">
+          {index + 1}
+        </span>
+        <h3 class="mt-1 text-base font-bold text-[var(--text)]">{step.title}</h3>
+        <p class="text-sm text-[var(--muted)] leading-relaxed">{step.description}</p>
+      </li>
+    ))
+  }
+</ol>

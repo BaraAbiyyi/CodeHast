@@ -1,0 +1,20 @@
+---
+import type { FaqItem } from '@/data/faq';
+import Accordion from '@/components/ui/Accordion.astro';
+
+interface Props {
+  items: FaqItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="space-y-3">
+  {
+    items.map((item, idx) => (
+      <Accordion question={item.question} open={idx === 0}>
+        <p>{item.answer}</p>
+      </Accordion>
+    ))
+  }
+</div>
