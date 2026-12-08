@@ -54,10 +54,7 @@ const organizationSchema = {
   priceRange: 'Rp 1.500.000 - Rp 5.000.000',
 };
 
-const schemas = [
-  organizationSchema,
-  ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []),
-];
+const schemas = [organizationSchema, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];
 ---
 
 <meta charset="utf-8" />
@@ -68,7 +65,13 @@ const schemas = [
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="theme-color" content="#0B2545" />
 
-{noindex ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow" />}
+{
+  noindex ? (
+    <meta name="robots" content="noindex, nofollow" />
+  ) : (
+    <meta name="robots" content="index, follow" />
+  )
+}
 
 <meta property="og:locale" content="id_ID" />
 <meta property="og:site_name" content={site.name} />
@@ -86,8 +89,4 @@ const schemas = [
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImageUrl} />
 
-{
-  schemas.map((schema) => (
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-  ))
-}
+{schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}

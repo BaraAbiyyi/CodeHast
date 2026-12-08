@@ -30,7 +30,8 @@ export function initEstimator() {
     if (penPrice > 0 && penOption) parts.push(penOption.textContent?.trim() || 'Pentest');
 
     if (parts.length === 0) {
-      breakdownEl.textContent = 'Pilih minimal satu paket website atau penetration testing untuk melihat perkiraan biaya.';
+      breakdownEl.textContent =
+        'Pilih minimal satu paket website atau penetration testing untuk melihat perkiraan biaya.';
     } else {
       breakdownEl.textContent = `Rincian pilihan: ${parts.join(' + ')}`;
     }
@@ -52,6 +53,7 @@ export function initEstimator() {
     }
   }
 
+  form.addEventListener('submit', (event) => event.preventDefault());
   websiteSelect?.addEventListener('change', updateEstimate);
   pentestSelect?.addEventListener('change', updateEstimate);
   updateEstimate();

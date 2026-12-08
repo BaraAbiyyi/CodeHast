@@ -72,10 +72,7 @@ export const packages: PackageItem[] = [
       'Pelatihan singkat pengelolaan',
       'Garansi perbaikan kesalahan 14 hari',
     ],
-    tidakTermasuk: [
-      'Biaya layanan penyedia pembayaran',
-      'Pengelolaan stok dan pengiriman harian',
-    ],
+    tidakTermasuk: ['Biaya layanan penyedia pembayaran', 'Pengelolaan stok dan pengiriman harian'],
     durasi: '14–21 hari kerja',
     unggulan: false,
   },

@@ -25,12 +25,13 @@ const { question, open = false } = Astro.props;
           stroke="currentColor"
           stroke-width="2"
           stroke-linecap="round"
-          stroke-linejoin="round"
-        />
+          stroke-linejoin="round"></path>
       </svg>
     </span>
   </summary>
-  <div class="border-t border-[var(--border)] px-5 py-4 text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+  <div
+    class="border-t border-[var(--border)] px-5 py-4 text-sm sm:text-base text-[var(--muted)] leading-relaxed"
+  >
     <slot />
   </div>
 </details>

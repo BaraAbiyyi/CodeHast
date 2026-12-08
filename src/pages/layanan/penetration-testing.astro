@@ -54,9 +54,20 @@ const owaspTopics = [
 ];
 
 const riskLevels = [
-  { level: 'Kritis / Tinggi', meaning: 'Celah berpotensi membocorkan data atau mengambil alih kendali website. Perlu segera diperbaiki.' },
-  { level: 'Sedang', meaning: 'Celah membutuhkan kondisi tertentu untuk dimanfaatkan, tetapi tetap berisiko jika dibiarkan.' },
-  { level: 'Rendah / Informatif', meaning: 'Temuan konfigurasi atau praktik terbaik untuk memperkuat pertahanan jangka panjang.' },
+  {
+    level: 'Kritis / Tinggi',
+    meaning:
+      'Celah berpotensi membocorkan data atau mengambil alih kendali website. Perlu segera diperbaiki.',
+  },
+  {
+    level: 'Sedang',
+    meaning:
+      'Celah membutuhkan kondisi tertentu untuk dimanfaatkan, tetapi tetap berisiko jika dibiarkan.',
+  },
+  {
+    level: 'Rendah / Informatif',
+    meaning: 'Temuan konfigurasi atau praktik terbaik untuk memperkuat pertahanan jangka panjang.',
+  },
 ];
 
 const sampleFindings = [
@@ -65,14 +76,17 @@ const sampleFindings = [
     kategori: 'Kontrol Akses / Konfigurasi Admin',
     risiko: 'Tinggi',
     dampak: 'Halaman pengelola dapat diakses tanpa pembatasan percobaan login yang memadai.',
-    rekomendasi: 'Aktifkan pembatasan percobaan login, ubah alamat panel admin standar, dan gunakan autentikasi dua langkah.',
+    rekomendasi:
+      'Aktifkan pembatasan percobaan login, ubah alamat panel admin standar, dan gunakan autentikasi dua langkah.',
   },
   {
     kode: 'TEMUAN-02 (Anonim)',
     kategori: 'Konfigurasi Keamanan HTTP',
     risiko: 'Sedang',
-    dampak: 'Beberapa header keamanan peramban belum aktif sehingga perlindungan terhadap penyisipan skrip belum optimal.',
-    rekomendasi: 'Tambahkan header X-Content-Type-Options, frame-ancestors, dan Content-Security-Policy pada konfigurasi server.',
+    dampak:
+      'Beberapa header keamanan peramban belum aktif sehingga perlindungan terhadap penyisipan skrip belum optimal.',
+    rekomendasi:
+      'Tambahkan header X-Content-Type-Options, frame-ancestors, dan Content-Security-Policy pada konfigurasi server.',
   },
 ];
 ---
@@ -87,7 +101,8 @@ const sampleFindings = [
       <Badge variant="primary">Layanan 2 · Penetration Testing Website</Badge>
       <h1>Temukan celah keamanan website sebelum dimanfaatkan orang lain</h1>
       <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
-        <strong>Penetration testing (pentest)</strong> adalah simulasi serangan yang dikendalikan untuk menemukan celah keamanan pada website sebelum pihak tidak bertanggung jawab memanfaatkannya.
+        <strong>Penetration testing (pentest)</strong> adalah simulasi serangan yang dikendalikan untuk
+        menemukan celah keamanan pada website sebelum pihak tidak bertanggung jawab memanfaatkannya.
       </p>
 
       <div
@@ -96,7 +111,8 @@ const sampleFindings = [
       >
         <p class="font-bold text-[var(--primary)]">Komitmen Legalitas &amp; Etika Wajib:</p>
         <p class="mt-1">
-          Pengujian <strong>hanya</strong> dilakukan setelah adanya surat perjanjian dan izin tertulis dari pemilik atau pihak berwenang atas sistem tersebut.{' '}
+          Pengujian <strong>hanya</strong> dilakukan setelah adanya surat perjanjian dan izin tertulis
+          dari pemilik atau pihak berwenang atas sistem tersebut.{' '}
           <a href="/etika-pengujian" class="font-semibold text-[var(--accent)] underline">
             Baca Etika Pengujian kami &rarr;
           </a>
@@ -117,7 +133,10 @@ const sampleFindings = [
   <Section surface>
     <h2 class="text-2xl font-bold text-[var(--text)] mb-3">Apa yang Diuji? (Acuan OWASP Top 10)</h2>
     <p class="text-sm sm:text-base text-[var(--muted)] mb-6 max-w-3xl">
-      OWASP Top 10 adalah daftar sepuluh risiko keamanan aplikasi web yang paling sering terjadi di dunia. BSSN juga mencatat lebih dari 5 miliar anomali trafik internet di Indonesia sepanjang 2025 (BSSN) — meski tidak semuanya serangan, pemeriksaan berkala membantu usaha Anda lebih siap.
+      OWASP Top 10 adalah daftar sepuluh risiko keamanan aplikasi web yang paling sering terjadi di
+      dunia. BSSN juga mencatat lebih dari 5 miliar anomali trafik internet di Indonesia sepanjang
+      2025 (BSSN) — meski tidak semuanya serangan, pemeriksaan berkala membantu usaha Anda lebih
+      siap.
     </p>
 
     <div class="grid gap-5 md:grid-cols-2">
@@ -135,17 +154,28 @@ const sampleFindings = [
   <Section>
     <div class="grid gap-8 lg:grid-cols-2">
       <div class="space-y-4">
-        <h2 class="text-2xl font-bold text-[var(--text)]">Perbedaan Pemeriksaan Ringan vs Pentest Penuh</h2>
+        <h2 class="text-2xl font-bold text-[var(--text)]">
+          Perbedaan Pemeriksaan Ringan vs Pentest Penuh
+        </h2>
         <Card class="space-y-3">
-          <h3 class="text-lg font-bold text-[var(--primary)]">{combinedOffering.lightCheckTitle}</h3>
+          <h3 class="text-lg font-bold text-[var(--primary)]">
+            {combinedOffering.lightCheckTitle}
+          </h3>
           <p class="text-sm text-[var(--muted)] leading-relaxed">
-            {combinedOffering.lightCheckDescription} Cocok sebagai peninjauan cepat kondisi dasar website tanpa simulasi pengujian mendalam. Biaya: <strong>{combinedOffering.lightCheckPrice}</strong>.
+            {combinedOffering.lightCheckDescription} Cocok sebagai peninjauan cepat kondisi dasar website
+            tanpa simulasi pengujian mendalam. Biaya: <strong
+              >{combinedOffering.lightCheckPrice}</strong
+            >.
           </p>
         </Card>
         <Card class="space-y-3 border-2 border-[var(--accent)]">
-          <h3 class="text-lg font-bold text-[var(--primary)]">Penetration Testing Penuh (Basic / Advanced)</h3>
+          <h3 class="text-lg font-bold text-[var(--primary)]">
+            Penetration Testing Penuh (Basic / Advanced)
+          </h3>
           <p class="text-sm text-[var(--muted)] leading-relaxed">
-            Menggabungkan pemindaian kerentanan dan pengujian manual menyeluruh pada alur fitur, formulir, sesi login, atau API sesuai ruang lingkup tertulis. Hasilnya berupa laporan risiko lengkap dan rekomendasi perbaikan teknis.
+            Menggabungkan pemindaian kerentanan dan pengujian manual menyeluruh pada alur fitur,
+            formulir, sesi login, atau API sesuai ruang lingkup tertulis. Hasilnya berupa laporan
+            risiko lengkap dan rekomendasi perbaikan teknis.
           </p>
         </Card>
       </div>
@@ -170,7 +200,8 @@ const sampleFindings = [
     <div class="max-w-3xl space-y-2 mb-6">
       <h2 class="text-2xl font-bold text-[var(--text)]">Contoh Isi Laporan (Dianonimkan)</h2>
       <p class="text-sm sm:text-base text-[var(--muted)]">
-        Laporan akhir dikirim dalam bentuk PDF dilindungi kata sandi. Berikut cuplikan format kategori temuan (tanpa payload atau langkah eksploitasi):
+        Laporan akhir dikirim dalam bentuk PDF dilindungi kata sandi. Berikut cuplikan format
+        kategori temuan (tanpa payload atau langkah eksploitasi):
       </p>
     </div>
 
@@ -179,8 +210,12 @@ const sampleFindings = [
         sampleFindings.map((item) => (
           <Card class="space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{item.kode}</span>
-              <Badge variant={item.risiko === 'Tinggi' ? 'warning' : 'demo'}>Risiko {item.risiko}</Badge>
+              <span class="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+                {item.kode}
+              </span>
+              <Badge variant={item.risiko === 'Tinggi' ? 'warning' : 'demo'}>
+                Risiko {item.risiko}
+              </Badge>
             </div>
             <h3 class="text-lg font-bold text-[var(--text)]">{item.kategori}</h3>
             <p class="text-sm text-[var(--muted)]">

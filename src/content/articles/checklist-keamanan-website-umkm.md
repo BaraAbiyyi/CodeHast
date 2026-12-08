@@ -12,7 +12,7 @@ Sebagai langkah pencegahan awal, pemilik UMKM maupun admin sekolah dapat memerik
 
 ## 1. Pastikan Alamat Website Memakai HTTPS
 
-Buka website Anda dari peramban ponsel atau komputer. Pastikan muncul ikon gembok atau tidak ada peringatan *"Not Secure / Tidak Aman"* di bilah alamat. HTTPS mengenkripsi data yang dikirim pengunjung melalui formulir agar tidak mudah disadap di jaringan publik.
+Buka website Anda dari peramban ponsel atau komputer. Pastikan muncul ikon gembok atau tidak ada peringatan _"Not Secure / Tidak Aman"_ di bilah alamat. HTTPS mengenkripsi data yang dikirim pengunjung melalui formulir agar tidak mudah disadap di jaringan publik.
 
 ## 2. Perbarui Inti Website, Tema, dan Plugin
 

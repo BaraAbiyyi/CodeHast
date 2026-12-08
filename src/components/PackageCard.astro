@@ -92,7 +92,11 @@ const categoryLabel = pkg.kategori === 'website' ? 'Pembuatan Website' : 'Penetr
   </div>
 
   <div class="mt-6 pt-2">
-    <Button href={`/kontak?paket=${pkg.id}`} variant={pkg.unggulan ? 'primary' : 'secondary'} class="w-full">
+    <Button
+      href={`/kontak?paket=${pkg.id}`}
+      variant={pkg.unggulan ? 'primary' : 'secondary'}
+      class="w-full"
+    >
       Pilih paket ini
     </Button>
   </div>

@@ -66,10 +66,23 @@ const techList = [
 ];
 
 const shortSteps = [
-  { title: 'Konsultasi & Materi', description: 'Bahas tujuan website, pilihan paket, dan kumpulkan teks/foto usaha.' },
-  { title: 'Rancangan Tampilan', description: 'Kami siapkan kerangka halaman agar mudah dilihat di ponsel dan desktop.' },
-  { title: 'Pengembangan & Cek', description: 'Website dibangun, diuji tampilan serta keamanan dasarnya sebelum tayang.' },
-  { title: 'Rilis & Pelatihan', description: 'Domain terhubung, website aktif, dan kami beri pelatihan singkat + garansi 14 hari.' },
+  {
+    title: 'Konsultasi & Materi',
+    description: 'Bahas tujuan website, pilihan paket, dan kumpulkan teks/foto usaha.',
+  },
+  {
+    title: 'Rancangan Tampilan',
+    description: 'Kami siapkan kerangka halaman agar mudah dilihat di ponsel dan desktop.',
+  },
+  {
+    title: 'Pengembangan & Cek',
+    description: 'Website dibangun, diuji tampilan serta keamanan dasarnya sebelum tayang.',
+  },
+  {
+    title: 'Rilis & Pelatihan',
+    description:
+      'Domain terhubung, website aktif, dan kami beri pelatihan singkat + garansi 14 hari.',
+  },
 ];
 ---
 
@@ -83,15 +96,14 @@ const shortSteps = [
       <Badge variant="accent">Layanan 1 · Pembuatan Website</Badge>
       <h1>Website rapi, cepat dibuka di ponsel, dan aman sejak hari pertama</h1>
       <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
-        Kami merancang website yang menjawab kebutuhan pengunjung dengan cepat: apa usaha Anda, berapa harganya, dan bagaimana cara menghubungi Anda.
+        Kami merancang website yang menjawab kebutuhan pengunjung dengan cepat: apa usaha Anda,
+        berapa harganya, dan bagaimana cara menghubungi Anda.
       </p>
       <div class="flex flex-wrap gap-3 pt-2">
         <Button href="/kontak?layanan=website" variant="primary" size="lg">
           Konsultasi Website
         </Button>
-        <Button href="/portofolio" variant="secondary" size="lg">
-          Lihat Contoh Demo
-        </Button>
+        <Button href="/portofolio" variant="secondary" size="lg"> Lihat Contoh Demo </Button>
       </div>
     </div>
   </Section>
@@ -117,15 +129,21 @@ const shortSteps = [
         <ul class="space-y-2.5 text-sm sm:text-base text-[var(--text)] list-disc pl-5">
           <li>Tampilan responsif yang nyaman dibaca di layar ponsel maupun komputer.</li>
           <li>Sertifikat keamanan SSL (HTTPS) agar website aman dan dipercaya peramban.</li>
-          <li>Integrasi tombol WhatsApp dengan pesan otomatis agar calon pelanggan langsung terhubung.</li>
-          <li>Struktur halaman ramah mesin pencari (SEO dasar pada paket Business &amp; E-Commerce).</li>
+          <li>
+            Integrasi tombol WhatsApp dengan pesan otomatis agar calon pelanggan langsung terhubung.
+          </li>
+          <li>
+            Struktur halaman ramah mesin pencari (SEO dasar pada paket Business &amp; E-Commerce).
+          </li>
           <li>Pelatihan singkat pengelolaan untuk pemilik atau admin usaha.</li>
           <li>Garansi perbaikan kesalahan teknis selama 14 hari setelah serah terima.</li>
         </ul>
       </div>
 
       <Card padding="lg" class="space-y-4">
-        <h2 class="text-xl font-bold text-[var(--text)]">Teknologi yang Kami Gunakan (Bahasa Sederhana)</h2>
+        <h2 class="text-xl font-bold text-[var(--text)]">
+          Teknologi yang Kami Gunakan (Bahasa Sederhana)
+        </h2>
         <div class="space-y-4">
           {
             techList.map((t) => (

@@ -8,11 +8,12 @@ import Button from '@/components/ui/Button.astro';
   <div class="max-w-2xl">
     <h2 class="text-2xl font-bold text-[var(--text)]">Kalkulator Estimasi Biaya</h2>
     <p class="mt-2 text-sm sm:text-base text-[var(--muted)]">
-      Simulasikan perkiraan biaya jika Anda membutuhkan website saja, penetration testing saja, atau paket gabungan keduanya.
+      Simulasikan perkiraan biaya jika Anda membutuhkan website saja, penetration testing saja, atau
+      paket gabungan keduanya.
     </p>
   </div>
 
-  <form id="cost-estimator-form" class="mt-6 grid gap-6 md:grid-cols-2" onsubmit="return false;">
+  <form id="cost-estimator-form" class="mt-6 grid gap-6 md:grid-cols-2">
     <div>
       <label for="est-website" class="block text-sm font-semibold text-[var(--text)] mb-2">
         Paket Pembuatan Website
@@ -54,19 +55,25 @@ import Button from '@/components/ui/Button.astro';
     </div>
   </form>
 
-  <div class="mt-6 flex flex-col gap-4 rounded-[14px] border border-[var(--border)] bg-[var(--bg)] p-5 sm:flex-row sm:items-center sm:justify-between">
+  <div
+    class="mt-6 flex flex-col gap-4 rounded-[14px] border border-[var(--border)] bg-[var(--bg)] p-5 sm:flex-row sm:items-center sm:justify-between"
+  >
     <div class="space-y-1">
       <p class="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">
         Perkiraan Total Biaya
       </p>
-      <p id="est-total" class="text-2xl sm:text-3xl font-extrabold text-[var(--primary)]" aria-live="polite">
+      <p
+        id="est-total"
+        class="text-2xl sm:text-3xl font-extrabold text-[var(--primary)]"
+        aria-live="polite"
+      >
         Rp 1.500.000
       </p>
       <p id="est-breakdown" class="text-xs sm:text-sm text-[var(--muted)]">
         Rincian pilihan: Website Starter — Rp 1.500.000
       </p>
       <p id="est-discount-note" class="hidden text-xs font-semibold text-[var(--success)]">
-        Tersedia potongan harga paket gabungan Website + Pentest ([ISI: persen potongan paket gabungan]).
+        Potongan paket gabungan Website + Pentest: [ISI: persen potongan paket gabungan].
       </p>
       <p class="text-xs text-[var(--muted)]">
         Catatan: ini adalah perkiraan awal; harga final ditentukan setelah konsultasi kebutuhan.
@@ -74,7 +81,13 @@ import Button from '@/components/ui/Button.astro';
     </div>
 
     <div class="shrink-0">
-      <Button id="est-cta" href="/kontak?paket=website-starter" variant="primary" size="lg" class="w-full sm:w-auto">
+      <Button
+        id="est-cta"
+        href="/kontak?paket=website-starter"
+        variant="primary"
+        size="lg"
+        class="w-full sm:w-auto"
+      >
         Ajukan Pilihan Ini
       </Button>
     </div>

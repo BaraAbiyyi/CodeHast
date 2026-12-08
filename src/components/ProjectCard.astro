@@ -24,7 +24,10 @@ const jenisLabel =
   data-jenis={data.jenis}
   class="card-surface flex h-full flex-col overflow-hidden transition-shadow hover:shadow-md"
 >
-  <a href={`/portofolio/${slug}`} class="block border-b border-[var(--border)] bg-[var(--bg)] focus-visible:outline-offset-[-2px]">
+  <a
+    href={`/portofolio/${slug}`}
+    class="block border-b border-[var(--border)] bg-[var(--bg)] focus-visible:outline-offset-[-2px]"
+  >
     <img
       src={data.gambar}
       alt={`Ilustrasi mockup untuk ${data.judul}`}
@@ -71,11 +74,13 @@ const jenisLabel =
 
       <div class="mt-3 flex flex-wrap gap-1.5">
         {
-          data.teknologi.slice(0, 4).map((tech) => (
-            <span class="rounded-md bg-[var(--bg)] px-2 py-0.5 text-xs font-medium text-[var(--muted)] border border-[var(--border)]">
-              {tech}
-            </span>
-          ))
+          data.teknologi
+            .slice(0, 4)
+            .map((tech) => (
+              <span class="rounded-md bg-[var(--bg)] px-2 py-0.5 text-xs font-medium text-[var(--muted)] border border-[var(--border)]">
+                {tech}
+              </span>
+            ))
         }
       </div>
     </div>

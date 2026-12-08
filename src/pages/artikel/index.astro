@@ -39,10 +39,16 @@ const jsonLd = {
       <Badge variant="accent">Edukasi Praktis</Badge>
       <h1>Artikel &amp; Panduan Keamanan Website</h1>
       <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
-        Bacaan singkat dengan bahasa sederhana untuk membantu pemilik UMKM, sekolah, dan organisasi mengelola website dengan lebih aman.
+        Bacaan singkat dengan bahasa sederhana untuk membantu pemilik UMKM, sekolah, dan organisasi
+        mengelola website dengan lebih aman.
       </p>
 
-      <div class="flex flex-wrap gap-2 pt-2" role="group" aria-label="Filter kategori artikel" id="article-filters">
+      <div
+        class="flex flex-wrap gap-2 pt-2"
+        role="group"
+        aria-label="Filter kategori artikel"
+        id="article-filters"
+      >
         <button
           type="button"
           data-cat="all"
@@ -81,7 +87,12 @@ const jsonLd = {
     <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="article-grid">
       {
         articles.map((article) => (
-          <Card as="article" class="flex h-full flex-col justify-between gap-4" data-article-card data-cat={article.data.kategori}>
+          <Card
+            as="article"
+            class="flex h-full flex-col justify-between gap-4"
+            data-article-card
+            data-cat={article.data.kategori}
+          >
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted)]">
                 <Badge variant={article.data.kategori === 'Keamanan' ? 'primary' : 'accent'}>
@@ -90,7 +101,10 @@ const jsonLd = {
                 <span>{article.data.bacaMenit} menit baca</span>
               </div>
               <h2 class="text-lg sm:text-xl font-bold text-[var(--text)]">
-                <a href={`/artikel/${article.slug}`} class="no-underline hover:text-[var(--accent)]">
+                <a
+                  href={`/artikel/${article.slug}`}
+                  class="no-underline hover:text-[var(--accent)]"
+                >
                   {article.data.judul}
                 </a>
               </h2>
@@ -98,7 +112,10 @@ const jsonLd = {
             </div>
             <div class="flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)]">
               <time datetime={article.data.tanggal}>{formatDate(article.data.tanggal)}</time>
-              <a href={`/artikel/${article.slug}`} class="font-semibold text-[var(--accent)] hover:underline">
+              <a
+                href={`/artikel/${article.slug}`}
+                class="font-semibold text-[var(--accent)] hover:underline"
+              >
                 Baca artikel &rarr;
               </a>
             </div>
@@ -107,23 +124,29 @@ const jsonLd = {
       }
     </div>
 
-    <div class="mt-12 rounded-[16px] bg-[#0B2545] p-6 sm:p-8 text-white flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div
+      class="mt-12 rounded-[16px] bg-[#0B2545] p-6 sm:p-8 text-white flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+    >
       <div class="space-y-1">
-        <h2 class="text-xl font-bold text-white">Punya pertanyaan tentang website atau keamanannya?</h2>
+        <h2 class="text-xl font-bold text-white">
+          Punya pertanyaan tentang website atau keamanannya?
+        </h2>
         <p class="text-sm text-slate-200">
           Tim CodeHast siap membantu berdiskusi tanpa jargon yang membingungkan.
         </p>
       </div>
-      <Button href="/kontak" variant="primary" class="shrink-0">
-        Konsultasi Sekarang
-      </Button>
+      <Button href="/kontak" variant="primary" class="shrink-0"> Konsultasi Sekarang </Button>
     </div>
   </Section>
 </BaseLayout>
 
 <script>
-  const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('#article-filters [data-cat]'));
-  const articleCards = Array.from(document.querySelectorAll<HTMLElement>('#article-grid [data-cat]'));
+  const filterBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('#article-filters [data-cat]'),
+  );
+  const articleCards = Array.from(
+    document.querySelectorAll<HTMLElement>('#article-grid [data-cat]'),
+  );
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {

@@ -37,4 +37,16 @@ CodeHast percaya bahwa standar keamanan dan kualitas tampilan harus dibuktikan t
 
 ## Ringkasan Hasil Uji Mandiri
 
-`[ISI: hasil uji mandiri setelah dijalankan]`
+Pengujian mandiri dilakukan terhadap hasil build statis (`dist/`) pada lingkungan lokal sebelum rilis:
+
+| Pemeriksaan                                                               | Hasil                                                                                                    |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `npm run lint` (ESLint + `jsx-a11y`)                                      | 0 galat, 0 peringatan                                                                                    |
+| `npx astro check` (43 berkas)                                             | 0 galat, 0 peringatan                                                                                    |
+| `npm run build`                                                           | Sukses membangun 26 halaman statis + `sitemap-index.xml`                                                 |
+| Lighthouse Mobile (halaman utama `/`)                                     | Performance **100**, Accessibility **100**, Best Practices **100**, SEO **100**                          |
+| Uji Browser Headless (Playwright Chromium, 18 rute, 360 px &amp; 1280 px) | 0 galat konsol/CSP, 0 permintaan jaringan pihak ketiga, 0 overflow horizontal                            |
+| Ukuran bundel JS klien total                                              | 9,53 KB mentah (~4,25 KB gzip) di seluruh halaman                                                        |
+| Konfigurasi header keamanan (`public/_headers`)                           | HSTS, CSP (`script-src 'self'`), `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, COOP |
+
+> **Catatan `npm audit --omit=dev`:** tercatat 5 temuan pada toolchain build `astro@5.18.2` (`astro <=7.4.6`, `esbuild`, `sharp`, `zod`, `zod-to-ts`) karena PRD mengunci penggunaan Astro 5, sedangkan versi perbaikan berada di Astro 7 (`astro@7.4.14`, breaking change). Karena situs ini menghasilkan **HTML statis penuh** tanpa server SSR, tanpa `define:vars`, dan tanpa endpoint gambar runtime, kerentanan runtime server tersebut tidak diekspos pada hasil deploy statis.

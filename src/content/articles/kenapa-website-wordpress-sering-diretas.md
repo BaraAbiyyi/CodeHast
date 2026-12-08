@@ -35,7 +35,7 @@ Anda dapat menerapkan lima langkah berikut agar website WordPress jauh lebih ama
 - **Gunakan sumber resmi saja:** pasang tema dan plugin hanya dari direktori resmi WordPress atau pengembang terpercaya dengan lisensi sah.
 - **Jadwalkan pembaruan rutin:** periksa pembaruan inti WordPress, tema, dan plugin minimal setiap bulan, dan lakukan pencadangan sebelum menekan tombol perbarui.
 - **Batasi percobaan login:** pasang pembatasan percobaan masuk yang gagal dan aktifkan autentikasi dua langkah (2FA) untuk seluruh akun pengelola.
-- **Atur hak akses sesuai peran:** jangan memberikan status *Administrator* kepada semua orang; gunakan peran *Editor* atau *Author* bagi staf yang hanya bertugas menulis berita.
+- **Atur hak akses sesuai peran:** jangan memberikan status _Administrator_ kepada semua orang; gunakan peran _Editor_ atau _Author_ bagi staf yang hanya bertugas menulis berita.
 - **Pertimbangkan situs statis jika tidak butuh CMS:** untuk profil usaha sederhana yang jarang berubah, website statis tanpa basis data jauh lebih ringan dirawat dan tidak terpengaruh celah plugin.
 
 ## Tanda Awal Website WordPress Perlu Segera Diperiksa

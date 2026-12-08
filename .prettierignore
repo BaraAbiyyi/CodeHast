@@ -1,0 +1,5 @@
+dist/
+.astro/
+node_modules/
+PRD-AGENT.md
+prd.md

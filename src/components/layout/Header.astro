@@ -10,7 +10,9 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-sm">
+<header
+  class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-sm"
+>
   <div class="container-page flex h-16 items-center justify-between gap-4">
     <a
       href="/"
@@ -22,23 +24,21 @@ function isActive(href: string): boolean {
           d="M20 3L6 8.6V19.2C6 28.2 12 35.6 20 38C28 35.6 34 28.2 34 19.2V8.6L20 3Z"
           fill="#0B2545"
           stroke="#1D4ED8"
-          stroke-width="2"
-        />
+          stroke-width="2"></path>
         <path
           d="M14.5 16L10.5 20L14.5 24"
           stroke="#F59E0B"
           stroke-width="2.4"
           stroke-linecap="round"
-          stroke-linejoin="round"
-        />
+          stroke-linejoin="round"></path>
         <path
           d="M25.5 16L29.5 20L25.5 24"
           stroke="#F59E0B"
           stroke-width="2.4"
           stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-        <path d="M21.8 14.5L18.2 25.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+          stroke-linejoin="round"></path>
+        <path d="M21.8 14.5L18.2 25.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"
+        ></path>
       </svg>
       <span>Code<span class="text-[var(--accent)]">Hast</span></span>
     </a>
@@ -60,9 +60,7 @@ function isActive(href: string): boolean {
           </a>
         ))
       }
-      <Button href="/kontak" variant="primary" class="ml-2">
-        Minta Penawaran
-      </Button>
+      <Button href="/kontak" variant="primary" class="ml-2"> Minta Penawaran </Button>
     </nav>
 
     <div class="flex items-center gap-2 lg:hidden">
@@ -77,8 +75,19 @@ function isActive(href: string): boolean {
         aria-label="Buka menu navigasi"
         class="inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--bg)] cursor-pointer"
       >
-        <svg id="menu-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <svg
+          id="menu-icon-open"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 7H20M4 12H20M4 17H20"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"></path>
         </svg>
         <svg
           id="menu-icon-close"
@@ -89,16 +98,17 @@ function isActive(href: string): boolean {
           aria-hidden="true"
           class="hidden"
         >
-          <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path
+            d="M6 6L18 18M6 18L18 6"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"></path>
         </svg>
       </button>
     </div>
   </div>
 
-  <div
-    id="mobile-nav"
-    class="hidden border-t border-[var(--border)] bg-[var(--surface)] lg:hidden"
-  >
+  <div id="mobile-nav" class="hidden border-t border-[var(--border)] bg-[var(--surface)] lg:hidden">
     <nav aria-label="Navigasi seluler" class="container-page flex flex-col gap-1 py-3">
       {
         site.navItems.map((item) => (
@@ -123,9 +133,7 @@ function isActive(href: string): boolean {
         FAQ
       </a>
       <div class="pt-2">
-        <Button href="/kontak" variant="primary" class="w-full">
-          Minta Penawaran
-        </Button>
+        <Button href="/kontak" variant="primary" class="w-full"> Minta Penawaran </Button>
       </div>
     </nav>
   </div>

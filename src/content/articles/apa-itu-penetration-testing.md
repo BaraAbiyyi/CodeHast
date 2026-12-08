@@ -6,7 +6,7 @@ kategori: 'Keamanan'
 bacaMenit: 4
 ---
 
-Bagi banyak pemilik UMKM atau pengelola sekolah, istilah *penetration testing* (sering disingkat *pentest*) terdengar teknis dan menakutkan. Sebagian orang mengira pentest hanya dibutuhkan oleh bank atau perusahaan teknologi besar. Padahal, setiap website yang terbuka di internet berpeluang menerima pemindaian otomatis dari pihak tidak bertanggung jawab.
+Bagi banyak pemilik UMKM atau pengelola sekolah, istilah _penetration testing_ (sering disingkat _pentest_) terdengar teknis dan menakutkan. Sebagian orang mengira pentest hanya dibutuhkan oleh bank atau perusahaan teknologi besar. Padahal, setiap website yang terbuka di internet berpeluang menerima pemindaian otomatis dari pihak tidak bertanggung jawab.
 
 Sepanjang tahun 2025, BSSN mencatat lebih dari 5 miliar anomali trafik internet di Indonesia. Angka tersebut belum tentu seluruhnya merupakan serangan terarah, tetapi menunjukkan betapa ramainya aktivitas pencarian celah secara otomatis di jaringan internet. Karena itu, pemilik usaha perlu memahami cara kerja pemeriksaan keamanan website secara sederhana.
 

@@ -15,34 +15,43 @@ import { site } from '@/data/site';
   <Section spacing="lg">
     <div class="mx-auto max-w-2xl">
       <Card padding="lg" class="text-center space-y-5">
-        <div class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-[var(--success)] dark:bg-emerald-950/60">
+        <div
+          class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-[var(--success)] dark:bg-emerald-950/60"
+        >
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path
+              d="M20 6L9 17L4 12"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
           </svg>
         </div>
 
         <Badge variant="success">Permintaan Diterima</Badge>
         <h1>Terima kasih, pesan Anda sudah kami terima</h1>
         <p class="text-base text-[var(--muted)] leading-relaxed">
-          Tim CodeHast akan meninjau kebutuhan Anda dan menghubungi kembali melalui WhatsApp atau email dalam waktu <strong>{site.responseTimeShort}</strong>.
+          Tim CodeHast akan meninjau kebutuhan Anda dan menghubungi kembali melalui WhatsApp atau
+          email dalam waktu <strong>{site.responseTimeShort}</strong>.
         </p>
 
-        <div class="rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-4 text-left text-sm text-[var(--muted)] space-y-1.5">
+        <div
+          class="rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-4 text-left text-sm text-[var(--muted)] space-y-1.5"
+        >
           <p class="font-semibold text-[var(--text)]">Langkah berikutnya:</p>
           <ol class="list-decimal pl-5 space-y-1">
             <li>Diskusi singkat untuk memastikan ruang lingkup kebutuhan dan anggaran.</li>
-            <li>Pengiriman rincian penawaran resmi (serta surat izin tertulis jika memilih layanan pentest).</li>
+            <li>
+              Pengiriman rincian penawaran resmi (serta surat izin tertulis jika memilih layanan
+              pentest).
+            </li>
             <li>Penjadwalan pengerjaan setelah kesepakatan bersama.</li>
           </ol>
         </div>
 
         <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
-          <Button href="/artikel" variant="primary">
-            Baca Artikel Edukasi
-          </Button>
-          <Button href="/" variant="secondary">
-            Kembali ke Beranda
-          </Button>
+          <Button href="/artikel" variant="primary"> Baca Artikel Edukasi </Button>
+          <Button href="/" variant="secondary"> Kembali ke Beranda </Button>
         </div>
       </Card>
     </div>

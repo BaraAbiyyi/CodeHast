@@ -23,7 +23,8 @@ export const site = {
   formEndpoint: rawFormEndpoint,
   analyticsSrc: rawAnalyticsSrc,
   analyticsId: rawAnalyticsId,
-  responseHours: '[ISI: jam dan estimasi waktu respons, mis. Senin–Sabtu 09.00–17.00 WIB, balas maks. 1x24 jam]',
+  responseHours:
+    '[ISI: jam dan estimasi waktu respons, mis. Senin–Sabtu 09.00–17.00 WIB, balas maks. 1x24 jam]',
   responseTimeShort: '[ISI: estimasi waktu respons, mis. maksimal 1x24 jam kerja]',
   serviceArea: 'Kota Tegal dan sekitarnya (layanan daring menjangkau seluruh Indonesia)',
   officeAddress: '[ISI: alamat atau area layanan resmi]',

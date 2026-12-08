@@ -149,18 +149,24 @@ export function initQuoteForm() {
 
   function buildWaHref(message: string): string {
     const encoded = encodeURIComponent(message);
-    return waNumber ? `https://wa.me/${waNumber}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+    return waNumber
+      ? `https://wa.me/${waNumber}?text=${encoded}`
+      : `https://wa.me/?text=${encoded}`;
   }
 
-  function validateForm(checkMinTime: boolean): { valid: boolean; firstInvalid: HTMLElement | null; messages: string[] } {
+  function validateForm(checkMinTime: boolean): {
+    valid: boolean;
+    firstInvalid: HTMLElement | null;
+    messages: string[];
+  } {
     clearErrors();
     const messages: string[] = [];
-    let firstInvalid: HTMLElement | null = null;
+    const invalidFields: HTMLElement[] = [];
 
     function addErr(field: HTMLElement, errId: string, msg: string) {
       setFieldError(errId, msg);
       messages.push(msg);
-      if (!firstInvalid) firstInvalid = field;
+      invalidFields.push(field);
     }
 
     const nama = namaInput.value.trim();
@@ -213,6 +219,7 @@ export function initQuoteForm() {
       messages.push('Mohon periksa kembali isian Anda beberapa detik sebelum mengirim.');
     }
 
+    const firstInvalid = invalidFields[0] ?? null;
     if (messages.length > 0 && errorBox) {
       errorBox.textContent = messages[0];
       errorBox.classList.remove('hidden');
@@ -274,7 +281,9 @@ export function initQuoteForm() {
       layanan: layananSelect.value,
       paket: paketSelect.value || undefined,
       url_target: includesPentest(layananSelect.value) ? urlInput.value.trim() : undefined,
-      pernyataan_wewenang: includesPentest(layananSelect.value) ? authorityCheckbox.checked : undefined,
+      pernyataan_wewenang: includesPentest(layananSelect.value)
+        ? authorityCheckbox.checked
+        : undefined,
       pesan: pesanTextarea.value.trim() || undefined,
       persetujuan_privasi: privasiCheckbox.checked,
       waktu: new Date().toISOString(),
