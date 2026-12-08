@@ -1,0 +1,144 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import Card from '@/components/ui/Card.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import { site } from '@/data/site';
+
+const values = [
+  {
+    title: 'Aman',
+    desc: 'Keamanan bukan tambahan belakangan. Kami menerapkan HTTPS, konfigurasi header, serta pembatasan akses sejak awal pembuatan website, dan hanya menguji sistem pihak lain atas izin tertulis.',
+  },
+  {
+    title: 'Jujur',
+    desc: 'Kami menyampaikan kondisi secara apa adanya: proyek portofolio saat ini berstatus Proyek Demo, harga tercantum jelas, dan temuan uji keamanan dilaporkan tanpa melebih-lebihkan risiko.',
+  },
+  {
+    title: 'Jelas',
+    desc: 'Semua komunikasi, kesepakatan ruang lingkup, panduan pengelolaan website, hingga laporan hasil pentest ditulis dalam Bahasa Indonesia yang mudah dipahami.',
+  },
+  {
+    title: 'Terjangkau',
+    desc: 'Dijalankan tim mahasiswa kecil dengan biaya operasional rendah agar UMKM, sekolah, dan organisasi lokal di Tegal dapat memiliki kehadiran digital yang layak.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Beranda', item: site.siteUrl },
+    { '@type': 'ListItem', position: 2, name: 'Tentang Kami', item: `${site.siteUrl}/tentang` },
+  ],
+};
+---
+
+<BaseLayout
+  title="Tentang CodeHast — Tim & Nilai Kami"
+  description="Kenali CodeHast, usaha jasa pembuatan website dan penetration testing oleh dua mahasiswa Teknik Informatika di Kota Tegal."
+  jsonLd={jsonLd}
+>
+  <Section>
+    <div class="max-w-3xl space-y-4">
+      <Badge variant="accent">Tentang CodeHast</Badge>
+      <h1>Usaha jasa website dan keamanan web dari mahasiswa Teknik Informatika di Tegal</h1>
+      <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
+        CodeHast didirikan oleh Eko Saputro dan Bara Abiyyi Muslimin dengan tujuan sederhana: membantu UMKM, sekolah, dan komunitas di Kota Tegal dan sekitarnya memiliki website yang rapi, cepat, serta lebih aman dari celah dasar.
+      </p>
+      <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+        Berdasarkan data Dinas Koperasi, UKM, dan Perdagangan Kota Tegal (2023, dikutip Hermayanti dkk., 2025), sekitar 40% UMKM di Kota Tegal belum memanfaatkan teknologi informasi. Kami ingin hadir sebagai mitra teknis yang mudah dihubungi dan tidak membingungkan.
+      </p>
+    </div>
+  </Section>
+
+  <Section surface>
+    <h2 class="text-2xl font-bold text-[var(--text)] mb-6">Nilai Kerja Kami</h2>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        values.map((v) => (
+          <Card class="space-y-2">
+            <h3 class="text-lg font-bold text-[var(--primary)]">{v.title}</h3>
+            <p class="text-sm text-[var(--muted)] leading-relaxed">{v.desc}</p>
+          </Card>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section>
+    <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-2xl font-bold text-[var(--text)]">Tim Pengelola</h2>
+        <p class="mt-1 text-sm text-[var(--muted)]">
+          Foto tim belum ditampilkan ([ISI: foto tim (opsional)]); sementara memakai avatar inisial.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        site.founders.map((person) => (
+          <Card padding="lg" class="flex flex-col sm:flex-row gap-5 items-start">
+            <div class="shrink-0">
+              <svg
+                width="72"
+                height="72"
+                viewBox="0 0 72 72"
+                fill="none"
+                role="img"
+                aria-label={`Avatar inisial ${person.name}`}
+              >
+                <rect width="72" height="72" rx="16" fill="#0B2545" />
+                <rect x="2" y="2" width="68" height="68" rx="14" stroke="#1D4ED8" stroke-width="2" />
+                <text
+                  x="36"
+                  y="44"
+                  text-anchor="middle"
+                  font-family="sans-serif"
+                  font-size="24"
+                  font-weight="700"
+                  fill="#F59E0B"
+                >
+                  {person.initials}
+                </text>
+              </svg>
+            </div>
+            <div class="space-y-2">
+              <div>
+                <h3 class="text-xl font-bold text-[var(--text)]">{person.name}</h3>
+                <p class="text-sm font-semibold text-[var(--accent)]">{person.role}</p>
+              </div>
+              <p class="text-sm text-[var(--muted)] leading-relaxed">{person.bio}</p>
+            </div>
+          </Card>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section surface>
+    <Card padding="lg" class="space-y-4">
+      <h2 class="text-2xl font-bold text-[var(--text)]">Cara Kami Menjaga Kualitas</h2>
+      <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+        Karena dijalankan berdua, setiap hasil pekerjaan selalu melalui peninjauan silang sebelum dikirim ke klien:
+      </p>
+      <ul class="space-y-2 text-sm sm:text-base text-[var(--text)] list-disc pl-5">
+        <li>
+          <strong>Tinjauan Antarmuka &amp; Fungsional:</strong> memastikan seluruh tautan, formulir, dan tampilan di layar ponsel 360 px hingga desktop berjalan rapi.
+        </li>
+        <li>
+          <strong>Pemeriksaan Keamanan Dasar:</strong> mengecek penerapan HTTPS, header keamanan, validasi input formulir, serta tidak adanya data sensitif yang tertinggal di kode sumber.
+        </li>
+        <li>
+          <strong>Tinjauan Laporan Bahasa Sederhana:</strong> memastikan laporan pentest maupun panduan website mudah dipahami oleh pemilik usaha non-teknis.
+        </li>
+      </ul>
+      <div class="pt-2 flex flex-wrap gap-3">
+        <Button href="/etika-pengujian" variant="secondary">Baca Etika Pengujian</Button>
+        <Button href="/kontak" variant="primary">Hubungi Tim Kami</Button>
+      </div>
+    </Card>
+  </Section>
+</BaseLayout>

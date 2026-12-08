@@ -1,0 +1,89 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Card from '@/components/ui/Card.astro';
+import Button from '@/components/ui/Button.astro';
+import { site } from '@/data/site';
+
+const commitments = [
+  {
+    title: '1. Wajib Izin Tertulis Sebelum Pengujian',
+    desc: 'CodeHast tidak pernah memindai atau menguji website milik pihak lain tanpa surat perjanjian dan izin tertulis yang ditandatangani pemilik atau pejabat berwenang atas sistem tersebut.',
+  },
+  {
+    title: '2. Ruang Lingkup & Jadwal Disepakati Tertulis',
+    desc: 'Domain, alamat URL, jenis pengujian, serta jendela waktu pelaksanaan disepakati secara rinci di awal agar tidak mengganggu sistem lain di luar kesepakatan.',
+  },
+  {
+    title: '3. Tidak Mengakses Data di Luar Kebutuhan Bukti',
+    desc: 'Jika ditemukan celah yang memungkinkan akses ke data sensitif, pengujian berhenti pada tahap pembuktian minimal. Kami tidak menyalin, mengunduh massal, atau memodifikasi data pengguna.',
+  },
+  {
+    title: '4. Kerahasiaan & NDA',
+    desc: 'Setiap proyek pentest dilindungi perjanjian kerahasiaan (NDA). Seluruh temuan dan bukti hanya dibagikan kepada klien melalui dokumen PDF yang dilindungi kata sandi.',
+  },
+  {
+    title: '5. Penghapusan Data Uji Setelah Proyek Selesai',
+    desc: 'Setelah laporan diserahkan (dan pengujian ulang selesai untuk paket Advanced), seluruh salinan log, catatan teknis, dan bukti tangkapan layar di perangkat CodeHast dihapus permanen.',
+  },
+  {
+    title: '6. Pelaporan Segera untuk Celah Berisiko Tinggi',
+    desc: 'Jika ditemukan celah kritis atau berisiko tinggi saat pengujian berlangsung, kami segera memberi tahu klien tanpa menunggu jadwal laporan akhir agar mitigasi dapat dilakukan secepatnya.',
+  },
+  {
+    title: '7. Penolakan Pengujian Tanpa Izin',
+    desc: 'Kami menolak setiap permintaan pemeriksaan website milik pesaing, pihak ketiga tanpa kuasa resmi, atau permintaan yang bertujuan merusak maupun mencuri data.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Beranda', item: site.siteUrl },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Etika Pengujian',
+      item: `${site.siteUrl}/etika-pengujian`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Etika Pengujian & Kerahasiaan Pentest | CodeHast"
+  description="Komitmen etika dan legalitas penetration testing CodeHast: wajib izin tertulis, NDA, pembatasan akses data, dan penghapusan data uji."
+  jsonLd={jsonLd}
+>
+  <Section>
+    <div class="mx-auto max-w-3xl space-y-6">
+      <Badge variant="primary">Etika &amp; Legalitas</Badge>
+      <h1>Komitmen Etika Pengujian Keamanan CodeHast</h1>
+      <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
+        Pengujian keamanan bertujuan melindungi pemilik website, bukan menimbulkan risiko baru. Tujuh prinsip di bawah ini berlaku wajib pada setiap layanan penetration testing CodeHast.
+      </p>
+
+      <div class="space-y-4">
+        {
+          commitments.map((item) => (
+            <Card class="space-y-1.5">
+              <h2 class="text-lg font-bold text-[var(--primary)]">{item.title}</h2>
+              <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">{item.desc}</p>
+            </Card>
+          ))
+        }
+      </div>
+
+      <div class="pt-4 flex flex-wrap gap-3">
+        <Button href="/kontak?layanan=pentest" variant="primary">
+          Ajukan Pengujian dengan Izin Resmi
+        </Button>
+        <Button href="/layanan/penetration-testing" variant="secondary">
+          Detail Layanan Pentest
+        </Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

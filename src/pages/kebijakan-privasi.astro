@@ -1,0 +1,99 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Card from '@/components/ui/Card.astro';
+import { site } from '@/data/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Beranda', item: site.siteUrl },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Kebijakan Privasi',
+      item: `${site.siteUrl}/kebijakan-privasi`,
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="Kebijakan Privasi | CodeHast"
+  description="Penjelasan data pribadi yang dikumpulkan melalui formulir CodeHast, tujuan penggunaan, masa retensi, dan hak pemilik data mengacu UU PDP."
+  jsonLd={jsonLd}
+>
+  <Section>
+    <div class="mx-auto max-w-3xl space-y-6">
+      <Badge variant="accent">Privasi &amp; Pelindungan Data</Badge>
+      <h1>Kebijakan Privasi CodeHast</h1>
+      <p class="text-sm text-[var(--muted)]">Pembaruan terakhir: Desember 2026</p>
+
+      <div
+        role="note"
+        class="rounded-[12px] border border-[var(--border)] bg-[var(--surface)] p-4 text-sm text-[var(--muted)]"
+      >
+        <strong>Catatan:</strong> Dokumen ini ringkasan praktis mengenai cara CodeHast mengelola data Anda, bukan nasihat hukum formal.
+      </div>
+
+      <Card padding="lg" class="space-y-6 text-sm sm:text-base leading-relaxed text-[var(--text)]">
+        <section class="space-y-2">
+          <h2 class="text-xl font-bold text-[var(--primary)]">1. Pengendali Data</h2>
+          <p class="text-[var(--muted)]">
+            Layanan ini dikelola oleh tim CodeHast ({site.founders.map((f) => f.name).join(' & ')}), berlokasi di {site.officeAddress}. Pertanyaan terkait data pribadi dapat disampaikan melalui email {site.emailDisplay} atau WhatsApp {site.whatsappDisplay}.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-xl font-bold text-[var(--primary)]">2. Data yang Dikumpulkan</h2>
+          <p class="text-[var(--muted)]">
+            Kami mengumpulkan data seminimal mungkin melalui formulir permintaan penawaran pada halaman <a href="/kontak" class="text-[var(--accent)] underline">/kontak</a>, yaitu:
+          </p>
+          <ul class="list-disc pl-5 text-[var(--muted)] space-y-1">
+            <li>Nama lengkap atau nama panggilan.</li>
+            <li>Kontak (nomor WhatsApp atau alamat email).</li>
+            <li>Jenis usaha atau lembaga (opsional).</li>
+            <li>Pilihan layanan dan paket yang diminati.</li>
+            <li>URL website target serta pernyataan kewenangan (khusus permintaan layanan penetration testing).</li>
+            <li>Isi pesan atau ringkasan kebutuhan Anda.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-xl font-bold text-[var(--primary)]">3. Tujuan &amp; Dasar Pemrosesan</h2>
+          <p class="text-[var(--muted)]">
+            Data digunakan semata-mata untuk menanggapi pertanyaan Anda, menyusun penawaran proyek, memverifikasi kewenangan sebelum pengujian keamanan, dan berkomunikasi selama pengerjaan proyek. Dasar pemrosesan adalah persetujuan eksplisit yang Anda berikan saat mengirim formulir.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-xl font-bold text-[var(--primary)]">4. Penyimpanan &amp; Masa Retensi</h2>
+          <p class="text-[var(--muted)]">
+            Website CodeHast bersifat statis dan tidak menyimpan data formulir di peramban (<code>localStorage</code>) maupun basis data publik situs. Data pengiriman formulir diteruskan ke kotak masuk tim untuk ditindaklanjuti dan disimpan maksimal selama <strong>[ISI: masa retensi data, mis. 12 bulan]</strong> setelah komunikasi selesai atau tidak berlanjut ke proyek, kemudian dihapus secara berkala.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-xl font-bold text-[var(--primary)]">5. Cookie &amp; Pelacak Pihak Ketiga</h2>
+          <p class="text-[var(--muted)]">
+            Situs ini <strong>tidak menggunakan cookie pelacak maupun skrip iklan pihak ketiga</strong>. Jika analitik diaktifkan di masa depan, kami hanya memakai layanan ramah privasi tanpa pelacakan lintas situs.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h2 class="text-xl font-bold text-[var(--primary)]">6. Hak Anda (Mengacu UU No. 27 Tahun 2022 tentang PDP)</h2>
+          <p class="text-[var(--muted)]">
+            Sesuai prinsip Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, Anda berhak untuk:
+          </p>
+          <ul class="list-disc pl-5 text-[var(--muted)] space-y-1">
+            <li>Meminta akses dan salinan atas data pribadi yang pernah Anda kirimkan kepada kami.</li>
+            <li>Meminta perbaikan apabila terdapat kekeliruan pada data kontak atau informasi Anda.</li>
+            <li>Menarik persetujuan dan meminta penghapusan data pribadi Anda kapan saja dengan menghubungi kontak pengendali data di atas.</li>
+          </ul>
+        </section>
+      </Card>
+    </div>
+  </Section>
+</BaseLayout>

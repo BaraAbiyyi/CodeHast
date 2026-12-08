@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import Badge from '@/components/ui/Badge.astro';
+---
+
+<BaseLayout
+  title="Halaman Tidak Ditemukan (404) | CodeHast"
+  description="Halaman yang Anda cari tidak tersedia atau telah dipindahkan. Silakan kembali ke beranda atau hubungi CodeHast."
+  noindex={true}
+>
+  <Section spacing="lg">
+    <div class="mx-auto max-w-xl text-center space-y-5 py-8">
+      <Badge variant="demo">Galat 404</Badge>
+      <h1>Halaman tidak ditemukan</h1>
+      <p class="text-base text-[var(--muted)] leading-relaxed">
+        Maaf, alamat halaman yang Anda buka tidak tersedia atau mungkin sudah berpindah. Anda dapat kembali ke beranda atau langsung mengirim pesan kepada kami.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+        <Button href="/" variant="primary" size="lg">
+          Kembali ke Beranda
+        </Button>
+        <Button href="/kontak" variant="secondary" size="lg">
+          Hubungi CodeHast
+        </Button>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
