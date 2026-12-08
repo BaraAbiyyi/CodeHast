@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /terima-kasih
+
+Sitemap: https://codehast.id/sitemap-index.xml

@@ -1,0 +1,160 @@
+---
+import { site } from '@/data/site';
+import Button from '@/components/ui/Button.astro';
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+---
+
+<header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-sm">
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a
+      href="/"
+      class="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-[var(--primary)] no-underline min-h-[44px]"
+      aria-label="Beranda CodeHast"
+    >
+      <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path
+          d="M20 3L6 8.6V19.2C6 28.2 12 35.6 20 38C28 35.6 34 28.2 34 19.2V8.6L20 3Z"
+          fill="#0B2545"
+          stroke="#1D4ED8"
+          stroke-width="2"
+        />
+        <path
+          d="M14.5 16L10.5 20L14.5 24"
+          stroke="#F59E0B"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M25.5 16L29.5 20L25.5 24"
+          stroke="#F59E0B"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path d="M21.8 14.5L18.2 25.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+      </svg>
+      <span>Code<span class="text-[var(--accent)]">Hast</span></span>
+    </a>
+
+    <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-1">
+      {
+        site.navItems.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class:list={[
+              'rounded-[10px] px-3 py-2 text-sm font-medium no-underline transition-colors min-h-[40px] inline-flex items-center',
+              isActive(item.href)
+                ? 'bg-[var(--info-bg)] text-[var(--accent)] font-semibold'
+                : 'text-[var(--text)] hover:bg-[var(--bg)]',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <Button href="/kontak" variant="primary" class="ml-2">
+        Minta Penawaran
+      </Button>
+    </nav>
+
+    <div class="flex items-center gap-2 lg:hidden">
+      <Button href="/kontak" variant="primary" class="px-3.5 py-2 text-xs sm:text-sm">
+        Penawaran
+      </Button>
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Buka menu navigasi"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--bg)] cursor-pointer"
+      >
+        <svg id="menu-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <svg
+          id="menu-icon-close"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+          class="hidden"
+        >
+          <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-nav"
+    class="hidden border-t border-[var(--border)] bg-[var(--surface)] lg:hidden"
+  >
+    <nav aria-label="Navigasi seluler" class="container-page flex flex-col gap-1 py-3">
+      {
+        site.navItems.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class:list={[
+              'rounded-[10px] px-3 py-3 text-base font-medium no-underline min-h-[44px] flex items-center',
+              isActive(item.href)
+                ? 'bg-[var(--info-bg)] text-[var(--accent)] font-semibold'
+                : 'text-[var(--text)] hover:bg-[var(--bg)]',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href="/faq"
+        class="rounded-[10px] px-3 py-3 text-base font-medium text-[var(--text)] no-underline hover:bg-[var(--bg)] min-h-[44px] flex items-center"
+      >
+        FAQ
+      </a>
+      <div class="pt-2">
+        <Button href="/kontak" variant="primary" class="w-full">
+          Minta Penawaran
+        </Button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  function setMenuOpen(open: boolean) {
+    if (!toggleBtn || !mobileNav) return;
+    toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggleBtn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+    mobileNav.classList.toggle('hidden', !open);
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggleBtn?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      toggleBtn.focus();
+    }
+  });
+</script>

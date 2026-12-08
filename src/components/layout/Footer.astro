@@ -1,0 +1,104 @@
+---
+import { site, buildWhatsAppUrl } from '@/data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-auto border-t border-[var(--border)] bg-[var(--surface)]">
+  <div class="container-page py-12">
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+      <div class="space-y-3">
+        <a href="/" class="inline-flex items-center gap-2 text-lg font-bold text-[var(--primary)] no-underline">
+          <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path
+              d="M20 3L6 8.6V19.2C6 28.2 12 35.6 20 38C28 35.6 34 28.2 34 19.2V8.6L20 3Z"
+              fill="#0B2545"
+              stroke="#1D4ED8"
+              stroke-width="2"
+            />
+            <path d="M14.5 16L10.5 20L14.5 24" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M25.5 16L29.5 20L25.5 24" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M21.8 14.5L18.2 25.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <span>CodeHast</span>
+        </a>
+        <p class="text-sm text-[var(--muted)] leading-relaxed">
+          Usaha jasa mahasiswa Teknik Informatika di Kota Tegal untuk pembuatan website dan penetration testing website berbasis izin tertulis.
+        </p>
+        <p class="text-xs text-[var(--muted)]">
+          Wilayah layanan: {site.serviceArea}
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--text)] mb-3">Navigasi</h2>
+        <ul class="space-y-2 text-sm text-[var(--muted)]">
+          <li><a href="/layanan" class="hover:text-[var(--accent)] no-underline">Layanan</a></li>
+          <li><a href="/paket" class="hover:text-[var(--accent)] no-underline">Paket &amp; Harga</a></li>
+          <li><a href="/portofolio" class="hover:text-[var(--accent)] no-underline">Portofolio</a></li>
+          <li><a href="/proses" class="hover:text-[var(--accent)] no-underline">Proses Kerja</a></li>
+          <li><a href="/artikel" class="hover:text-[var(--accent)] no-underline">Artikel Edukasi</a></li>
+          <li><a href="/faq" class="hover:text-[var(--accent)] no-underline">FAQ</a></li>
+          <li><a href="/tentang" class="hover:text-[var(--accent)] no-underline">Tentang Kami</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--text)] mb-3">Kontak</h2>
+        <ul class="space-y-2 text-sm text-[var(--muted)]">
+          <li>
+            WhatsApp:{' '}
+            {
+              site.whatsappNumber ? (
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-[var(--accent)] underline"
+                >
+                  {site.whatsappDisplay}
+                </a>
+              ) : (
+                <span>{site.whatsappDisplay}</span>
+              )
+            }
+          </li>
+          <li>
+            Email:{' '}
+            {
+              site.contactEmail ? (
+                <a href={`mailto:${site.contactEmail}`} class="text-[var(--accent)] underline">
+                  {site.emailDisplay}
+                </a>
+              ) : (
+                <span>{site.emailDisplay}</span>
+              )
+            }
+          </li>
+          <li>Jam respons: {site.responseHours}</li>
+          <li class="pt-1">
+            <a href="/kontak" class="font-semibold text-[var(--accent)] underline">
+              Isi formulir penawaran &rarr;
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--text)] mb-3">Legal &amp; Etika</h2>
+        <ul class="space-y-2 text-sm text-[var(--muted)]">
+          <li><a href="/kebijakan-privasi" class="hover:text-[var(--accent)] no-underline">Kebijakan Privasi</a></li>
+          <li><a href="/etika-pengujian" class="hover:text-[var(--accent)] no-underline">Etika Pengujian</a></li>
+        </ul>
+        <p class="mt-4 rounded-[12px] border border-[var(--border)] bg-[var(--bg)] p-3 text-xs text-[var(--muted)]">
+          Pengujian keamanan hanya dilakukan setelah perjanjian dan izin tertulis dari pemilik sistem.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-2 border-t border-[var(--border)] pt-6 text-xs text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {year} CodeHast. Seluruh hak dilindungi.</p>
+      <p>Dibangun dengan Astro statis &amp; praktik keamanan OWASP.</p>
+    </div>
+  </div>
+</footer>

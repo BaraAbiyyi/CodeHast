@@ -1,0 +1,48 @@
+---
+import '@/styles/global.css';
+import Seo from '@/components/Seo.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import WhatsAppFab from '@/components/layout/WhatsAppFab.astro';
+import { site } from '@/data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  publishedTime?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const props = Astro.props;
+const hasAnalytics = Boolean(site.analyticsSrc && site.analyticsId);
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <Seo {...props} />
+    {
+      hasAnalytics && (
+        <script
+          defer
+          src={site.analyticsSrc}
+          data-website-id={site.analyticsId}
+          data-domain={new URL(site.siteUrl).hostname}
+        />
+      )
+    }
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Lompat ke konten</a>
+    <Header />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFab />
+  </body>
+</html>

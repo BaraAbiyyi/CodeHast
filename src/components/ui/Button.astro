@@ -1,0 +1,74 @@
+---
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'md' | 'lg';
+  class?: string;
+  target?: string;
+  rel?: string;
+  id?: string;
+  disabled?: boolean;
+  ariaLabel?: string;
+}
+
+const {
+  href,
+  type = 'button',
+  variant = 'primary',
+  size = 'md',
+  class: className = '',
+  target,
+  rel,
+  id,
+  disabled = false,
+  ariaLabel,
+} = Astro.props;
+
+const baseStyles =
+  'inline-flex items-center justify-center gap-2 font-semibold rounded-[12px] min-h-[44px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer no-underline text-center';
+
+const sizeStyles = size === 'lg' ? 'px-6 py-3 text-base' : 'px-5 py-2.5 text-sm sm:text-base';
+
+const variantStyles = {
+  primary:
+    'bg-[var(--cta)] text-[var(--cta-text)] hover:brightness-95 active:brightness-90 border border-transparent',
+  secondary:
+    'bg-transparent text-[var(--primary)] border-2 border-[var(--primary)] hover:bg-[var(--primary)]/10',
+  ghost:
+    'bg-transparent text-[var(--text)] border border-[var(--border)] hover:bg-[var(--surface)]',
+}[variant];
+
+const computedRel = target === '_blank' ? rel || 'noopener noreferrer' : rel;
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      id={id}
+      target={target}
+      rel={computedRel}
+      aria-label={ariaLabel}
+      class:list={[baseStyles, sizeStyles, variantStyles, className]}
+    >
+      <slot />
+    </a>
+  ) : (
+    <button
+      type={type}
+      id={id}
+      disabled={disabled}
+      aria-label={ariaLabel}
+      class:list={[
+        baseStyles,
+        sizeStyles,
+        variantStyles,
+        disabled ? 'opacity-60 cursor-not-allowed' : '',
+        className,
+      ]}
+    >
+      <slot />
+    </button>
+  )
+}

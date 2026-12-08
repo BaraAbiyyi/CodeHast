@@ -1,0 +1,29 @@
+---
+interface Props {
+  id?: string;
+  class?: string;
+  surface?: boolean;
+  spacing?: 'sm' | 'md' | 'lg';
+}
+
+const { id, class: className = '', surface = false, spacing = 'md' } = Astro.props;
+
+const spaceClass = {
+  sm: 'py-8 sm:py-10',
+  md: 'py-12 sm:py-16',
+  lg: 'py-16 sm:py-20',
+}[spacing];
+---
+
+<section
+  id={id}
+  class:list={[
+    spaceClass,
+    surface ? 'bg-[var(--surface)] border-y border-[var(--border)]' : '',
+    className,
+  ]}
+>
+  <div class="container-page">
+    <slot />
+  </div>
+</section>
