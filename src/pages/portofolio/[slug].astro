@@ -1,0 +1,178 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import Card from '@/components/ui/Card.astro';
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import { getPackageById } from '@/data/packages';
+import { site, formatRupiah } from '@/data/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { data, slug } = project;
+const { Content } = await render(project);
+const pkg = getPackageById(data.paket);
+
+const isInternal = data.jenis === 'internal';
+const bannerText = isInternal
+  ? 'Proyek internal CodeHast.'
+  : 'Ini adalah proyek demo untuk memperlihatkan format dan kemampuan CodeHast, bukan proyek klien nyata.';
+
+const ctaHref = pkg ? `/kontak?paket=${pkg.id}` : '/kontak';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Beranda', item: site.siteUrl },
+    { '@type': 'ListItem', position: 2, name: 'Portofolio', item: `${site.siteUrl}/portofolio` },
+    { '@type': 'ListItem', position: 3, name: data.judul, item: `${site.siteUrl}/portofolio/${slug}` },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${data.judul} | Portofolio CodeHast`}
+  description={data.ringkasan}
+  jsonLd={jsonLd}
+>
+  <Section>
+    <div class="mb-6">
+      <a href="/portofolio" class="text-sm font-semibold text-[var(--accent)] hover:underline">
+        &larr; Kembali ke semua portofolio
+      </a>
+    </div>
+
+    <!-- Mandatory demo / internal banner -->
+    <div
+      role="note"
+      class="mb-8 rounded-[14px] border-2 border-amber-400 bg-amber-50 p-4 text-sm font-medium text-[#78350F] dark:border-amber-600 dark:bg-amber-950/50 dark:text-amber-200"
+    >
+      <strong class="font-bold">
+        {isInternal ? 'Proyek Internal · Proyek Demo:' : 'Proyek Demo:'}
+      </strong>{' '}
+      {bannerText}
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-start">
+      <div class="space-y-6 lg:col-span-7">
+        <div class="flex flex-wrap gap-2">
+          <Badge variant="demo">
+            {isInternal ? 'Proyek Internal · Proyek Demo' : 'Proyek Demo'}
+          </Badge>
+          <Badge variant="accent">{data.sektor}</Badge>
+          {pkg && (
+            <Badge variant="primary">
+              Paket {pkg.kategori === 'website' ? 'Website' : 'Pentest'} {pkg.nama}
+            </Badge>
+          )}
+        </div>
+
+        <h1>{data.judul}</h1>
+        <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">{data.ringkasan}</p>
+
+        {
+          data.catatanLab && (
+            <div class="rounded-[12px] border border-[var(--accent)]/40 bg-[var(--info-bg)] p-4 text-sm text-[var(--text)]">
+              <strong>Catatan Lingkungan Uji:</strong> {data.catatanLab}
+            </div>
+          )
+        }
+
+        <div class="card-surface overflow-hidden p-3">
+          <img
+            src={data.gambar}
+            alt={`Ilustrasi mockup ${data.judul}`}
+            width="640"
+            height="360"
+            class="h-auto w-full rounded-[12px]"
+          />
+        </div>
+      </div>
+
+      <aside class="space-y-5 lg:col-span-5">
+        <Card padding="lg" class="space-y-4">
+          <h2 class="text-xl font-bold text-[var(--text)]">Ringkasan Studi Kasus</h2>
+          <dl class="space-y-3 text-sm">
+            <div class="flex justify-between gap-3 border-b border-[var(--border)] pb-2">
+              <dt class="text-[var(--muted)]">Jenis Layanan</dt>
+              <dd class="font-semibold text-[var(--text)] text-right">
+                {data.jenis === 'website'
+                  ? 'Pembuatan Website'
+                  : data.jenis === 'pentest'
+                    ? 'Penetration Testing'
+                    : 'Proyek Internal'}
+              </dd>
+            </div>
+            <div class="flex justify-between gap-3 border-b border-[var(--border)] pb-2">
+              <dt class="text-[var(--muted)]">Sektor</dt>
+              <dd class="font-semibold text-[var(--text)] text-right">{data.sektor}</dd>
+            </div>
+            <div class="flex justify-between gap-3 border-b border-[var(--border)] pb-2">
+              <dt class="text-[var(--muted)]">Acuan Paket</dt>
+              <dd class="font-semibold text-[var(--text)] text-right">
+                {pkg ? `${pkg.nama} (${formatRupiah(pkg.harga)})` : 'Proyek Internal'}
+              </dd>
+            </div>
+            <div class="flex justify-between gap-3 border-b border-[var(--border)] pb-2">
+              <dt class="text-[var(--muted)]">Estimasi Durasi</dt>
+              <dd class="font-semibold text-[var(--text)] text-right">{data.durasi}</dd>
+            </div>
+          </dl>
+
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-[var(--muted)] mb-2">
+              Teknologi &amp; Metode
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              {
+                data.teknologi.map((t) => (
+                  <span class="rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 text-xs font-medium text-[var(--text)]">
+                    {t}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+
+          <Button href={ctaHref} variant="primary" class="w-full">
+            Butuh yang serupa? Minta penawaran
+          </Button>
+        </Card>
+      </aside>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <Card padding="lg" class="space-y-2">
+        <h2 class="text-xl font-bold text-[var(--primary)]">Latar &amp; Masalah</h2>
+        <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">{data.masalah}</p>
+      </Card>
+      <Card padding="lg" class="space-y-2">
+        <h2 class="text-xl font-bold text-[var(--primary)]">Pendekatan Solusi</h2>
+        <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">{data.solusi}</p>
+      </Card>
+      <Card padding="lg" class="space-y-2">
+        <h2 class="text-xl font-bold text-[var(--primary)]">Cakupan Fitur / Pengujian</h2>
+        <ul class="space-y-1.5 text-sm sm:text-base text-[var(--text)] list-disc pl-5">
+          {data.fitur.map((f) => <li>{f}</li>)}
+        </ul>
+      </Card>
+      <Card padding="lg" class="space-y-2">
+        <h2 class="text-xl font-bold text-[var(--primary)]">Hasil (Target Rancangan)</h2>
+        <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">{data.hasilTarget}</p>
+      </Card>
+    </div>
+
+    <div class="mt-10 card-surface p-6 sm:p-8 prose-article">
+      <Content />
+    </div>
+  </Section>
+</BaseLayout>
