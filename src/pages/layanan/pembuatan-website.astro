@@ -1,0 +1,159 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import Card from '@/components/ui/Card.astro';
+import Button from '@/components/ui/Button.astro';
+import Badge from '@/components/ui/Badge.astro';
+import PackageCard from '@/components/PackageCard.astro';
+import ProcessSteps from '@/components/ProcessSteps.astro';
+import { websitePackages } from '@/data/packages';
+import { site } from '@/data/site';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Jasa Pembuatan Website CodeHast',
+    provider: { '@id': `${site.siteUrl}/#organization` },
+    areaServed: 'Kota Tegal dan Indonesia',
+    description:
+      'Pembuatan landing page, website profil usaha/sekolah, dan toko online sederhana yang responsif dan dilengkapi HTTPS.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Beranda', item: site.siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Layanan', item: `${site.siteUrl}/layanan` },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: 'Pembuatan Website',
+        item: `${site.siteUrl}/layanan/pembuatan-website`,
+      },
+    ],
+  },
+];
+
+const websiteTypes = [
+  {
+    title: 'Landing Page & Profil Usaha (Starter)',
+    desc: 'Satu hingga lima halaman ringkas berisi profil usaha, daftar layanan/menu, lokasi peta, dan tombol pesan WhatsApp. Cocok untuk UMKM kuliner, jasa lokal, atau acara.',
+  },
+  {
+    title: 'Website Profil dengan CMS (Business)',
+    desc: 'Hingga 10 halaman dengan panel pengelola konten (CMS) sehingga admin sekolah, organisasi, atau UMKM dapat menambah berita, artikel, atau katalog tanpa menyentuh kode.',
+  },
+  {
+    title: 'Toko Online Sederhana (E-Commerce)',
+    desc: 'Website dengan katalog produk, keranjang belanja, halaman checkout, dan integrasi pembayaran daring agar pencatatan pesanan lebih rapi.',
+  },
+];
+
+const techList = [
+  {
+    name: 'Website Statis Cepat (Astro + Tailwind)',
+    desc: 'Cocok untuk halaman profil dan landing page karena tidak membutuhkan basis data sehingga minim risiko diretas dan cepat dibuka di jaringan seluler.',
+  },
+  {
+    name: 'CMS atau Aplikasi Web (Laravel / WordPress Terkeraskan)',
+    desc: 'Digunakan saat Anda membutuhkan panel admin untuk memperbarui berita atau mengelola pesanan toko, disertai pengaturan keamanan dasar sebelum rilis.',
+  },
+  {
+    name: 'HTTPS (SSL) & Konfigurasi Header Keamanan',
+    desc: 'Memastikan jalur komunikasi antara pengunjung dan website terenkripsi sehingga tidak muncul peringatan "Tidak Aman" di peramban.',
+  },
+];
+
+const shortSteps = [
+  { title: 'Konsultasi & Materi', description: 'Bahas tujuan website, pilihan paket, dan kumpulkan teks/foto usaha.' },
+  { title: 'Rancangan Tampilan', description: 'Kami siapkan kerangka halaman agar mudah dilihat di ponsel dan desktop.' },
+  { title: 'Pengembangan & Cek', description: 'Website dibangun, diuji tampilan serta keamanan dasarnya sebelum tayang.' },
+  { title: 'Rilis & Pelatihan', description: 'Domain terhubung, website aktif, dan kami beri pelatihan singkat + garansi 14 hari.' },
+];
+---
+
+<BaseLayout
+  title="Jasa Pembuatan Website Tegal | CodeHast"
+  description="Pembuatan website profesional, cepat, dan aman untuk UMKM, sekolah, dan komunitas mulai Rp 1.500.000 dengan pelatihan pengelolaan."
+  jsonLd={jsonLd}
+>
+  <Section>
+    <div class="max-w-3xl space-y-4">
+      <Badge variant="accent">Layanan 1 · Pembuatan Website</Badge>
+      <h1>Website rapi, cepat dibuka di ponsel, dan aman sejak hari pertama</h1>
+      <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
+        Kami merancang website yang menjawab kebutuhan pengunjung dengan cepat: apa usaha Anda, berapa harganya, dan bagaimana cara menghubungi Anda.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <Button href="/kontak?layanan=website" variant="primary" size="lg">
+          Konsultasi Website
+        </Button>
+        <Button href="/portofolio" variant="secondary" size="lg">
+          Lihat Contoh Demo
+        </Button>
+      </div>
+    </div>
+  </Section>
+
+  <Section surface>
+    <h2 class="text-2xl font-bold text-[var(--text)] mb-6">Jenis Website yang Kami Kerjakan</h2>
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        websiteTypes.map((item) => (
+          <Card class="space-y-2">
+            <h3 class="text-lg font-bold text-[var(--primary)]">{item.title}</h3>
+            <p class="text-sm text-[var(--muted)] leading-relaxed">{item.desc}</p>
+          </Card>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section>
+    <div class="grid gap-8 lg:grid-cols-2 lg:items-start">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-[var(--text)]">Apa yang Anda Dapatkan?</h2>
+        <ul class="space-y-2.5 text-sm sm:text-base text-[var(--text)] list-disc pl-5">
+          <li>Tampilan responsif yang nyaman dibaca di layar ponsel maupun komputer.</li>
+          <li>Sertifikat keamanan SSL (HTTPS) agar website aman dan dipercaya peramban.</li>
+          <li>Integrasi tombol WhatsApp dengan pesan otomatis agar calon pelanggan langsung terhubung.</li>
+          <li>Struktur halaman ramah mesin pencari (SEO dasar pada paket Business &amp; E-Commerce).</li>
+          <li>Pelatihan singkat pengelolaan untuk pemilik atau admin usaha.</li>
+          <li>Garansi perbaikan kesalahan teknis selama 14 hari setelah serah terima.</li>
+        </ul>
+      </div>
+
+      <Card padding="lg" class="space-y-4">
+        <h2 class="text-xl font-bold text-[var(--text)]">Teknologi yang Kami Gunakan (Bahasa Sederhana)</h2>
+        <div class="space-y-4">
+          {
+            techList.map((t) => (
+              <div class="border-b border-[var(--border)] pb-3 last:border-b-0 last:pb-0">
+                <h3 class="text-base font-bold text-[var(--primary)]">{t.name}</h3>
+                <p class="mt-1 text-sm text-[var(--muted)] leading-relaxed">{t.desc}</p>
+              </div>
+            ))
+          }
+        </div>
+      </Card>
+    </div>
+  </Section>
+
+  <Section surface>
+    <h2 class="text-2xl font-bold text-[var(--text)] mb-6">Ringkasan Paket Pembuatan Website</h2>
+    <div class="grid gap-6 md:grid-cols-3">
+      {websitePackages.map((pkg) => <PackageCard pkg={pkg} />)}
+    </div>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-bold text-[var(--text)] mb-6">Alur Singkat Pengerjaan</h2>
+    <ProcessSteps steps={shortSteps} columns={4} />
+    <div class="mt-8 text-center">
+      <Button href="/kontak?layanan=website" variant="primary" size="lg">
+        Minta Penawaran Website
+      </Button>
+    </div>
+  </Section>
+</BaseLayout>

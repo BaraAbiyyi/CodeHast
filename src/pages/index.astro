@@ -1,0 +1,315 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import Card from '@/components/ui/Card.astro';
+import Button from '@/components/ui/Button.astro';
+import Badge from '@/components/ui/Badge.astro';
+import PackageCard from '@/components/PackageCard.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import ProcessSteps from '@/components/ProcessSteps.astro';
+import { featuredPackages } from '@/data/packages';
+import { buildWhatsAppUrl } from '@/data/site';
+
+const allProjects = await getCollection('projects');
+const topProjects = allProjects.sort((a, b) => a.data.urut - b.data.urut).slice(0, 3);
+
+const problems = [
+  {
+    problem: 'Belum punya website, jualan hanya mengandalkan media sosial',
+    solution:
+      'Kami buatkan website rapi dengan katalog, info lokasi, dan tombol WhatsApp agar usaha Anda mudah ditemukan lewat Google.',
+  },
+  {
+    problem: 'Sudah punya website tetapi khawatir diretas atau datanya bocor',
+    solution:
+      'Kami lakukan pengujian keamanan terkontrol dengan izin tertulis dan beri panduan perbaikan yang jelas tanpa istilah rumit.',
+  },
+  {
+    problem: 'Bingung memilih paket, takut biaya membengkak dan tidak tahu harus mulai dari mana',
+    solution:
+      'Harga paket kami terbuka sejak awal. Anda tinggal berkonsultasi singkat, lalu kami bantu memilih langkah yang paling sesuai anggaran.',
+  },
+];
+
+const reasons = [
+  {
+    title: 'Aman sejak awal',
+    desc: 'Website dibangun dengan HTTPS, header keamanan, dan minim permukaan serangan agar usaha Anda lebih tenang saat online.',
+  },
+  {
+    title: 'Harga terjangkau',
+    desc: 'Paket disusun jelas mulai Rp 1.500.000 untuk UMKM, sekolah, dan komunitas tanpa biaya tersembunyi.',
+  },
+  {
+    title: 'Lokal Tegal',
+    desc: 'Tim kami berbasis di Kota Tegal sehingga mudah diajak berdiskusi langsung, serta tetap melayani klien dari luar kota secara daring.',
+  },
+  {
+    title: 'Laporan jelas',
+    desc: 'Hasil pengujian keamanan dan panduan pengelolaan website ditulis dalam Bahasa Indonesia yang mudah dipahami pemilik usaha.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Konsultasi',
+    description: 'Ceritakan kebutuhan website atau aplikasi yang ingin diuji lewat formulir atau WhatsApp.',
+  },
+  {
+    title: 'Kesepakatan tertulis',
+    description: 'Ruang lingkup, jadwal, biaya, serta surat izin tertulis (khusus pentest) disepakati bersama.',
+  },
+  {
+    title: 'Pengerjaan',
+    description: 'Kami merancang, membangun, atau menguji keamanan website sesuai jadwal yang disepakati.',
+  },
+  {
+    title: 'Serah terima',
+    description: 'Website diluncurkan disertai pelatihan singkat, atau laporan pentest PDF terproteksi diserahkan.',
+  },
+];
+---
+
+<BaseLayout
+  title="CodeHast — Jasa Pembuatan Website & Pentest di Tegal"
+  description="Jasa pembuatan website profesional dan penetration testing website di Tegal untuk UMKM, sekolah, dan organisasi. Harga jelas dan aman."
+>
+  <!-- 1. Hero -->
+  <Section spacing="lg">
+    <div class="grid items-center gap-10 lg:grid-cols-12">
+      <div class="space-y-6 lg:col-span-7">
+        <Badge variant="accent">Kota Tegal &amp; Sekitarnya · Layanan Daring Indonesia</Badge>
+        <h1 class="text-[var(--text)]">
+          Website profesional dan aman untuk usaha Anda di Tegal.
+        </h1>
+        <p class="max-w-xl text-base sm:text-lg text-[var(--muted)] leading-relaxed">
+          CodeHast membuat website dan menguji keamanannya, dengan harga terjangkau dan laporan yang mudah dipahami.
+        </p>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <Button href="/paket" variant="primary" size="lg">
+            Lihat Paket
+          </Button>
+          <Button href="/kontak" variant="secondary" size="lg">
+            Minta Penawaran
+          </Button>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted)]">
+          Dikerjakan oleh tim mahasiswa Teknik Informatika · Pengujian keamanan hanya dilakukan dengan izin tertulis pemilik sistem.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="card-surface overflow-hidden p-3">
+          <img
+            src="/img/hero-mockup.svg"
+            alt="Ilustrasi tampilan website responsif di desktop dan ponsel disertai perlindungan keamanan"
+            width="640"
+            height="460"
+            class="h-auto w-full rounded-[12px]"
+          />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 2. Dua Layanan -->
+  <Section surface>
+    <div class="mb-8 max-w-2xl">
+      <h2 class="text-2xl sm:text-3xl font-bold text-[var(--text)]">Dua Layanan Utama CodeHast</h2>
+      <p class="mt-2 text-base text-[var(--muted)]">
+        Pilih layanan sesuai tahap usaha Anda: membangun kehadiran digital dari nol atau memastikan website yang sudah ada tetap aman.
+      </p>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-2">
+      <Card padding="lg" class="flex flex-col justify-between gap-5">
+        <div class="space-y-3">
+          <div class="inline-flex h-12 w-12 items-center justify-center rounded-[12px] bg-[var(--info-bg)] text-[var(--accent)]">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2" />
+              <path d="M8 21H16M12 18V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-[var(--text)]">Pembuatan Website</h3>
+          <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+            Landing page, website profil usaha/sekolah, hingga toko online sederhana yang rapi di ponsel dan dilengkapi HTTPS sejak hari pertama.
+          </p>
+        </div>
+        <div>
+          <a
+            href="/layanan/pembuatan-website"
+            class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
+          >
+            Pelajari Pembuatan Website <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </Card>
+
+      <Card padding="lg" class="flex flex-col justify-between gap-5">
+        <div class="space-y-3">
+          <div class="inline-flex h-12 w-12 items-center justify-center rounded-[12px] bg-[var(--info-bg)] text-[var(--primary)]">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 3L4 6.5V12C4 16.9 7.4 21.3 12 22.5C16.6 21.3 20 16.9 20 12V6.5L12 3Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M9 12L11 14L15 10"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-[var(--text)]">Penetration Testing Website</h3>
+          <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
+            Simulasi pemeriksaan keamanan terkontrol berpedoman OWASP Top 10 dengan izin tertulis untuk menemukan celah sebelum disalahgunakan.
+          </p>
+        </div>
+        <div>
+          <a
+            href="/layanan/penetration-testing"
+            class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
+          >
+            Pelajari Penetration Testing <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </Card>
+    </div>
+  </Section>
+
+  <!-- 3. Masalah -> Solusi -->
+  <Section>
+    <div class="mb-8 max-w-3xl">
+      <h2 class="text-2xl sm:text-3xl font-bold text-[var(--text)]">Masalah yang Sering Dihadapi Pemilik Usaha</h2>
+      <p class="mt-2 text-base text-[var(--muted)]">
+        Berdasarkan data Dinas Koperasi, UKM, dan Perdagangan Kota Tegal (2023, dikutip Hermayanti dkk., 2025), sekitar 40% UMKM di Kota Tegal belum memanfaatkan teknologi informasi. Berikut cara kami membantu menjawab kendala umum tersebut:
+      </p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-3">
+      {
+        problems.map((item) => (
+          <Card class="space-y-3">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[var(--danger)]">Masalah</p>
+            <h3 class="text-base font-bold text-[var(--text)]">{item.problem}</h3>
+            <div class="border-t border-[var(--border)] pt-3">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[var(--success)]">Solusi CodeHast</p>
+              <p class="mt-1 text-sm text-[var(--muted)] leading-relaxed">{item.solution}</p>
+            </div>
+          </Card>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- 4. Paket Unggulan -->
+  <Section surface>
+    <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[var(--text)]">Paket Unggulan</h2>
+        <p class="mt-2 text-base text-[var(--muted)]">
+          Biaya transparan sejak awal agar Anda mudah menyesuaikan dengan kebutuhan usaha.
+        </p>
+      </div>
+      <a href="/paket" class="text-sm font-semibold text-[var(--accent)] hover:underline min-h-[44px] inline-flex items-center">
+        Lihat semua paket &amp; kalkulator &rarr;
+      </a>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {featuredPackages.map((pkg) => <PackageCard pkg={pkg} showPrefix />)}
+    </div>
+  </Section>
+
+  <!-- 5. Kenapa CodeHast -->
+  <Section>
+    <div class="mb-8 max-w-2xl">
+      <h2 class="text-2xl sm:text-3xl font-bold text-[var(--text)]">Kenapa Memilih CodeHast?</h2>
+      <p class="mt-2 text-base text-[var(--muted)]">
+        Kami merancang layanan yang praktis untuk usaha kecil, sekolah, dan komunitas.
+      </p>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        reasons.map((item) => (
+          <Card class="space-y-2">
+            <h3 class="text-lg font-bold text-[var(--primary)]">{item.title}</h3>
+            <p class="text-sm text-[var(--muted)] leading-relaxed">{item.desc}</p>
+          </Card>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- 6. Portofolio -->
+  <Section surface>
+    <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[var(--text)]">Contoh Proyek Portofolio</h2>
+        <p class="mt-2 text-base text-[var(--muted)]">
+          Seluruh studi kasus di bawah ini berstatus <strong>Proyek Demo</strong> untuk menunjukkan rancangan solusi dan format laporan kami.
+        </p>
+      </div>
+      <a href="/portofolio" class="text-sm font-semibold text-[var(--accent)] hover:underline min-h-[44px] inline-flex items-center">
+        Lihat 6 proyek portofolio &rarr;
+      </a>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {topProjects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </Section>
+
+  <!-- 7. Alur 4 Langkah -->
+  <Section>
+    <div class="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[var(--text)]">Alur Kerja Ringkas</h2>
+        <p class="mt-2 text-base text-[var(--muted)]">
+          Empat langkah jelas dari diskusi pertama hingga serah terima hasil.
+        </p>
+      </div>
+      <a href="/proses" class="text-sm font-semibold text-[var(--accent)] hover:underline min-h-[44px] inline-flex items-center">
+        Lihat alur lengkap Website &amp; Pentest &rarr;
+      </a>
+    </div>
+
+    <ProcessSteps steps={steps} columns={4} />
+  </Section>
+
+  <!-- 8. CTA Akhir -->
+  <Section surface>
+    <div class="rounded-[16px] bg-[#0B2545] p-6 sm:p-10 text-white">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-2xl space-y-2">
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">
+            Ceritakan kebutuhan Anda, kami balas secepatnya.
+          </h2>
+          <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            Tidak perlu khawatir jika belum paham istilah teknis. Sampaikan tujuan usaha Anda, dan kami bantu merumuskan langkah yang paling pas.
+          </p>
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row shrink-0">
+          <Button href="/kontak" variant="primary" size="lg">
+            Minta Penawaran
+          </Button>
+          <Button
+            href={buildWhatsAppUrl()}
+            target="_blank"
+            variant="ghost"
+            size="lg"
+            class="border-white/30 text-white hover:bg-white/10"
+          >
+            Chat WhatsApp
+          </Button>
+        </div>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

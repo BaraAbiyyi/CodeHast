@@ -1,0 +1,204 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import Card from '@/components/ui/Card.astro';
+import Button from '@/components/ui/Button.astro';
+import Badge from '@/components/ui/Badge.astro';
+import PackageCard from '@/components/PackageCard.astro';
+import { pentestPackages, combinedOffering } from '@/data/packages';
+import { site } from '@/data/site';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Jasa Penetration Testing Website CodeHast',
+    provider: { '@id': `${site.siteUrl}/#organization` },
+    areaServed: 'Kota Tegal dan Indonesia',
+    description:
+      'Pengujian keamanan website terkontrol berbasis OWASP Top 10 dengan izin tertulis pemilik sistem dan laporan PDF terproteksi.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Beranda', item: site.siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Layanan', item: `${site.siteUrl}/layanan` },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: 'Penetration Testing',
+        item: `${site.siteUrl}/layanan/penetration-testing`,
+      },
+    ],
+  },
+];
+
+const owaspTopics = [
+  {
+    title: 'Kontrol Akses (Broken Access Control)',
+    desc: 'Memastikan pengguna biasa tidak bisa melihat atau mengubah data milik pengguna lain maupun halaman admin.',
+  },
+  {
+    title: 'Keamanan Autentikasi & Sesi',
+    desc: 'Memeriksa kekuatan mekanisme login, pembatasan percobaan masuk (brute force), serta pengelolaan sesi.',
+  },
+  {
+    title: 'Validasi Input & Injeksi',
+    desc: 'Menguji apakah formulir atau kolom pencarian aman dari skrip berbahaya (seperti XSS atau SQL injection).',
+  },
+  {
+    title: 'Konfigurasi Keamanan & HTTPS',
+    desc: 'Mengecek apakah HTTPS dipaksa aktif, header keamanan terpasang, dan komponen atau plugin tidak memakai versi usang.',
+  },
+];
+
+const riskLevels = [
+  { level: 'Kritis / Tinggi', meaning: 'Celah berpotensi membocorkan data atau mengambil alih kendali website. Perlu segera diperbaiki.' },
+  { level: 'Sedang', meaning: 'Celah membutuhkan kondisi tertentu untuk dimanfaatkan, tetapi tetap berisiko jika dibiarkan.' },
+  { level: 'Rendah / Informatif', meaning: 'Temuan konfigurasi atau praktik terbaik untuk memperkuat pertahanan jangka panjang.' },
+];
+
+const sampleFindings = [
+  {
+    kode: 'TEMUAN-01 (Anonim)',
+    kategori: 'Kontrol Akses / Konfigurasi Admin',
+    risiko: 'Tinggi',
+    dampak: 'Halaman pengelola dapat diakses tanpa pembatasan percobaan login yang memadai.',
+    rekomendasi: 'Aktifkan pembatasan percobaan login, ubah alamat panel admin standar, dan gunakan autentikasi dua langkah.',
+  },
+  {
+    kode: 'TEMUAN-02 (Anonim)',
+    kategori: 'Konfigurasi Keamanan HTTP',
+    risiko: 'Sedang',
+    dampak: 'Beberapa header keamanan peramban belum aktif sehingga perlindungan terhadap penyisipan skrip belum optimal.',
+    rekomendasi: 'Tambahkan header X-Content-Type-Options, frame-ancestors, dan Content-Security-Policy pada konfigurasi server.',
+  },
+];
+---
+
+<BaseLayout
+  title="Jasa Penetration Testing Website | CodeHast"
+  description="Pengujian keamanan website terkontrol berbasis izin tertulis dan acuan OWASP Top 10. Laporan jelas dalam Bahasa Indonesia."
+  jsonLd={jsonLd}
+>
+  <Section>
+    <div class="max-w-3xl space-y-4">
+      <Badge variant="primary">Layanan 2 · Penetration Testing Website</Badge>
+      <h1>Temukan celah keamanan website sebelum dimanfaatkan orang lain</h1>
+      <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
+        <strong>Penetration testing (pentest)</strong> adalah simulasi serangan yang dikendalikan untuk menemukan celah keamanan pada website sebelum pihak tidak bertanggung jawab memanfaatkannya.
+      </p>
+
+      <div
+        role="note"
+        class="rounded-[14px] border-2 border-[var(--accent)] bg-[var(--info-bg)] p-4 sm:p-5 text-sm sm:text-base text-[var(--text)]"
+      >
+        <p class="font-bold text-[var(--primary)]">Komitmen Legalitas &amp; Etika Wajib:</p>
+        <p class="mt-1">
+          Pengujian <strong>hanya</strong> dilakukan setelah adanya surat perjanjian dan izin tertulis dari pemilik atau pihak berwenang atas sistem tersebut.{' '}
+          <a href="/etika-pengujian" class="font-semibold text-[var(--accent)] underline">
+            Baca Etika Pengujian kami &rarr;
+          </a>
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3 pt-2">
+        <Button href="/kontak?layanan=pentest" variant="primary" size="lg">
+          Ajukan Pengujian
+        </Button>
+        <Button href="/portofolio/pentest-distro-kita" variant="secondary" size="lg">
+          Lihat Contoh Studi Kasus Demo
+        </Button>
+      </div>
+    </div>
+  </Section>
+
+  <Section surface>
+    <h2 class="text-2xl font-bold text-[var(--text)] mb-3">Apa yang Diuji? (Acuan OWASP Top 10)</h2>
+    <p class="text-sm sm:text-base text-[var(--muted)] mb-6 max-w-3xl">
+      OWASP Top 10 adalah daftar sepuluh risiko keamanan aplikasi web yang paling sering terjadi di dunia. BSSN juga mencatat lebih dari 5 miliar anomali trafik internet di Indonesia sepanjang 2025 (BSSN) — meski tidak semuanya serangan, pemeriksaan berkala membantu usaha Anda lebih siap.
+    </p>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {
+        owaspTopics.map((topic) => (
+          <Card class="space-y-2">
+            <h3 class="text-lg font-bold text-[var(--primary)]">{topic.title}</h3>
+            <p class="text-sm text-[var(--muted)] leading-relaxed">{topic.desc}</p>
+          </Card>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section>
+    <div class="grid gap-8 lg:grid-cols-2">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-[var(--text)]">Perbedaan Pemeriksaan Ringan vs Pentest Penuh</h2>
+        <Card class="space-y-3">
+          <h3 class="text-lg font-bold text-[var(--primary)]">{combinedOffering.lightCheckTitle}</h3>
+          <p class="text-sm text-[var(--muted)] leading-relaxed">
+            {combinedOffering.lightCheckDescription} Cocok sebagai peninjauan cepat kondisi dasar website tanpa simulasi pengujian mendalam. Biaya: <strong>{combinedOffering.lightCheckPrice}</strong>.
+          </p>
+        </Card>
+        <Card class="space-y-3 border-2 border-[var(--accent)]">
+          <h3 class="text-lg font-bold text-[var(--primary)]">Penetration Testing Penuh (Basic / Advanced)</h3>
+          <p class="text-sm text-[var(--muted)] leading-relaxed">
+            Menggabungkan pemindaian kerentanan dan pengujian manual menyeluruh pada alur fitur, formulir, sesi login, atau API sesuai ruang lingkup tertulis. Hasilnya berupa laporan risiko lengkap dan rekomendasi perbaikan teknis.
+          </p>
+        </Card>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-[var(--text)]">Tingkat Risiko dalam Laporan</h2>
+        <div class="space-y-3">
+          {
+            riskLevels.map((item) => (
+              <Card padding="sm" class="space-y-1">
+                <h3 class="text-base font-bold text-[var(--text)]">{item.level}</h3>
+                <p class="text-sm text-[var(--muted)]">{item.meaning}</p>
+              </Card>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section surface>
+    <div class="max-w-3xl space-y-2 mb-6">
+      <h2 class="text-2xl font-bold text-[var(--text)]">Contoh Isi Laporan (Dianonimkan)</h2>
+      <p class="text-sm sm:text-base text-[var(--muted)]">
+        Laporan akhir dikirim dalam bentuk PDF dilindungi kata sandi. Berikut cuplikan format kategori temuan (tanpa payload atau langkah eksploitasi):
+      </p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {
+        sampleFindings.map((item) => (
+          <Card class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{item.kode}</span>
+              <Badge variant={item.risiko === 'Tinggi' ? 'warning' : 'demo'}>Risiko {item.risiko}</Badge>
+            </div>
+            <h3 class="text-lg font-bold text-[var(--text)]">{item.kategori}</h3>
+            <p class="text-sm text-[var(--muted)]">
+              <strong>Dampak:</strong> {item.dampak}
+            </p>
+            <p class="text-sm text-[var(--text)]">
+              <strong>Rekomendasi perbaikan:</strong> {item.rekomendasi}
+            </p>
+          </Card>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section>
+    <h2 class="text-2xl font-bold text-[var(--text)] mb-6">Paket Penetration Testing</h2>
+    <div class="grid gap-6 md:grid-cols-2">
+      {pentestPackages.map((pkg) => <PackageCard pkg={pkg} />)}
+    </div>
+  </Section>
+</BaseLayout>
