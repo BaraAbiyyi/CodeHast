@@ -10,61 +10,69 @@ function isActive(href: string): boolean {
 }
 ---
 
-<header
-  class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-sm"
->
-  <div class="container-page flex h-16 items-center justify-between gap-4">
+<header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0D0D0D]/85 backdrop-blur-md">
+  <div class="container-page flex h-16 sm:h-[72px] items-center justify-between gap-4">
     <a
       href="/"
-      class="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-[var(--primary)] no-underline min-h-[44px]"
+      class="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-white no-underline min-h-[44px]"
       aria-label="Beranda CodeHast"
     >
-      <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path
-          d="M20 3L6 8.6V19.2C6 28.2 12 35.6 20 38C28 35.6 34 28.2 34 19.2V8.6L20 3Z"
-          fill="#0B2545"
-          stroke="#1D4ED8"
-          stroke-width="2"></path>
-        <path
-          d="M14.5 16L10.5 20L14.5 24"
-          stroke="#F59E0B"
-          stroke-width="2.4"
-          stroke-linecap="round"
-          stroke-linejoin="round"></path>
-        <path
-          d="M25.5 16L29.5 20L25.5 24"
-          stroke="#F59E0B"
-          stroke-width="2.4"
-          stroke-linecap="round"
-          stroke-linejoin="round"></path>
-        <path d="M21.8 14.5L18.2 25.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"
-        ></path>
-      </svg>
-      <span>Code<span class="text-[var(--accent)]">Hast</span></span>
+      <span
+        class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#18181B] border border-white/15 shadow-[0_0_20px_rgba(255,90,31,0.22)]"
+      >
+        <svg width="22" height="22" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path
+            d="M20 3L6 8.6V19.2C6 28.2 12 35.6 20 38C28 35.6 34 28.2 34 19.2V8.6L20 3Z"
+            fill="#111111"
+            stroke="#FF5A1F"
+            stroke-width="2.2"></path>
+          <path
+            d="M14.5 16L10.5 20L14.5 24"
+            stroke="#FF5A1F"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+          <path
+            d="M25.5 16L29.5 20L25.5 24"
+            stroke="#FF5A1F"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+          <path d="M21.8 14.5L18.2 25.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"
+          ></path>
+        </svg>
+      </span>
+      <span class="tracking-[-0.02em]">Code<span class="text-[#FF5A1F]">Hast</span></span>
     </a>
 
-    <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-1">
+    <nav
+      aria-label="Navigasi utama"
+      class="hidden lg:flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-1"
+    >
       {
         site.navItems.map((item) => (
           <a
             href={item.href}
             aria-current={isActive(item.href) ? 'page' : undefined}
             class:list={[
-              'rounded-[10px] px-3 py-2 text-sm font-medium no-underline transition-colors min-h-[40px] inline-flex items-center',
+              'rounded-full px-3.5 py-1.5 text-sm font-medium no-underline transition-colors min-h-[38px] inline-flex items-center',
               isActive(item.href)
-                ? 'bg-[var(--info-bg)] text-[var(--accent)] font-semibold'
-                : 'text-[var(--text)] hover:bg-[var(--bg)]',
+                ? 'bg-[#FF5A1F]/15 text-[#FF8559] font-semibold'
+                : 'text-zinc-300 hover:bg-white/[0.06] hover:text-white',
             ]}
           >
             {item.label}
           </a>
         ))
       }
-      <Button href="/kontak" variant="primary" class="ml-2"> Minta Penawaran </Button>
     </nav>
 
+    <div class="hidden lg:flex items-center">
+      <Button href="/kontak" variant="primary" withIcon> Minta Penawaran </Button>
+    </div>
+
     <div class="flex items-center gap-2 lg:hidden">
-      <Button href="/kontak" variant="primary" class="px-3.5 py-2 text-xs sm:text-sm">
+      <Button href="/kontak" variant="primary" class="px-4 py-2 text-xs sm:text-sm">
         Penawaran
       </Button>
       <button
@@ -73,12 +81,12 @@ function isActive(href: string): boolean {
         aria-expanded="false"
         aria-controls="mobile-nav"
         aria-label="Buka menu navigasi"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-[12px] border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--bg)] cursor-pointer"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white hover:bg-white/[0.1] cursor-pointer"
       >
         <svg
           id="menu-icon-open"
-          width="22"
-          height="22"
+          width="20"
+          height="20"
           viewBox="0 0 24 24"
           fill="none"
           aria-hidden="true"
@@ -91,8 +99,8 @@ function isActive(href: string): boolean {
         </svg>
         <svg
           id="menu-icon-close"
-          width="22"
-          height="22"
+          width="20"
+          height="20"
           viewBox="0 0 24 24"
           fill="none"
           aria-hidden="true"
@@ -108,18 +116,18 @@ function isActive(href: string): boolean {
     </div>
   </div>
 
-  <div id="mobile-nav" class="hidden border-t border-[var(--border)] bg-[var(--surface)] lg:hidden">
-    <nav aria-label="Navigasi seluler" class="container-page flex flex-col gap-1 py-3">
+  <div id="mobile-nav" class="hidden border-t border-white/[0.08] bg-[#121212] lg:hidden">
+    <nav aria-label="Navigasi seluler" class="container-page flex flex-col gap-1 py-4">
       {
         site.navItems.map((item) => (
           <a
             href={item.href}
             aria-current={isActive(item.href) ? 'page' : undefined}
             class:list={[
-              'rounded-[10px] px-3 py-3 text-base font-medium no-underline min-h-[44px] flex items-center',
+              'rounded-xl px-4 py-3 text-base font-medium no-underline min-h-[44px] flex items-center',
               isActive(item.href)
-                ? 'bg-[var(--info-bg)] text-[var(--accent)] font-semibold'
-                : 'text-[var(--text)] hover:bg-[var(--bg)]',
+                ? 'bg-[#FF5A1F]/15 text-[#FF8559] font-semibold'
+                : 'text-zinc-200 hover:bg-white/[0.06]',
             ]}
           >
             {item.label}
@@ -128,12 +136,12 @@ function isActive(href: string): boolean {
       }
       <a
         href="/faq"
-        class="rounded-[10px] px-3 py-3 text-base font-medium text-[var(--text)] no-underline hover:bg-[var(--bg)] min-h-[44px] flex items-center"
+        class="rounded-xl px-4 py-3 text-base font-medium text-zinc-200 no-underline hover:bg-white/[0.06] min-h-[44px] flex items-center"
       >
         FAQ
       </a>
-      <div class="pt-2">
-        <Button href="/kontak" variant="primary" class="w-full"> Minta Penawaran </Button>
+      <div class="pt-3">
+        <Button href="/kontak" variant="primary" withIcon class="w-full"> Minta Penawaran </Button>
       </div>
     </nav>
   </div>

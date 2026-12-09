@@ -9,9 +9,9 @@ interface Props {
 const { id, class: className = '', surface = false, spacing = 'md' } = Astro.props;
 
 const spaceClass = {
-  sm: 'py-8 sm:py-10',
-  md: 'py-12 sm:py-16',
-  lg: 'py-16 sm:py-20',
+  sm: 'py-10 sm:py-12',
+  md: 'py-14 sm:py-20',
+  lg: 'py-16 sm:py-24',
 }[spacing];
 ---
 
@@ -19,7 +19,7 @@ const spaceClass = {
   id={id}
   class:list={[
     spaceClass,
-    surface ? 'bg-[var(--surface)] border-y border-[var(--border)]' : '',
+    surface ? 'bg-[#121212] border-y border-white/[0.06]' : 'bg-[var(--bg)]',
     className,
   ]}
 >

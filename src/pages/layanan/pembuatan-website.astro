@@ -161,7 +161,11 @@ const shortSteps = [
   <Section surface>
     <h2 class="text-2xl font-bold text-[var(--text)] mb-6">Ringkasan Paket Pembuatan Website</h2>
     <div class="grid gap-6 md:grid-cols-3">
-      {websitePackages.map((pkg) => <PackageCard pkg={pkg} />)}
+      {
+        websitePackages.map((pkg) => (
+          <PackageCard pkg={pkg} featured={pkg.id === 'website-business'} />
+        ))
+      }
     </div>
   </Section>
 

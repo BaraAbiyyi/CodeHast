@@ -22,11 +22,11 @@ const jenisLabel =
 <article
   data-project-card
   data-jenis={data.jenis}
-  class="card-surface flex h-full flex-col overflow-hidden transition-shadow hover:shadow-md"
+  class="group card-surface flex h-full flex-col overflow-hidden transition-all duration-200 hover:border-[#FF5A1F]/40 hover:-translate-y-0.5"
 >
   <a
     href={`/portofolio/${slug}`}
-    class="block border-b border-[var(--border)] bg-[var(--bg)] focus-visible:outline-offset-[-2px]"
+    class="block overflow-hidden border-b border-white/[0.08] bg-[#111111] focus-visible:outline-offset-[-2px]"
   >
     <img
       src={data.gambar}
@@ -34,7 +34,7 @@ const jenisLabel =
       width="640"
       height="360"
       loading="lazy"
-      class="aspect-video w-full object-cover"
+      class="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
     />
   </a>
 
@@ -49,8 +49,8 @@ const jenisLabel =
         </Badge>
       </div>
 
-      <h3 class="text-lg sm:text-xl font-bold text-[var(--text)]">
-        <a href={`/portofolio/${slug}`} class="no-underline hover:text-[var(--accent)]">
+      <h3 class="text-lg sm:text-xl font-bold text-white">
+        <a href={`/portofolio/${slug}`} class="no-underline hover:text-[#FF8559] transition-colors">
           {data.judul}
         </a>
       </h3>
@@ -59,14 +59,14 @@ const jenisLabel =
         {data.ringkasan}
       </p>
 
-      <dl class="mt-4 grid grid-cols-2 gap-2 border-t border-[var(--border)] pt-3 text-xs">
+      <dl class="mt-4 grid grid-cols-2 gap-2 border-t border-white/[0.08] pt-3 text-xs">
         <div>
-          <dt class="text-[var(--muted)]">Sektor</dt>
-          <dd class="font-semibold text-[var(--text)]">{data.sektor}</dd>
+          <dt class="text-zinc-500">Sektor</dt>
+          <dd class="font-semibold text-zinc-200">{data.sektor}</dd>
         </div>
         <div>
-          <dt class="text-[var(--muted)]">Paket</dt>
-          <dd class="font-semibold text-[var(--text)]">
+          <dt class="text-zinc-500">Paket</dt>
+          <dd class="font-semibold text-zinc-200">
             {pkg ? `${pkg.kategori === 'website' ? 'Website' : 'Pentest'} ${pkg.nama}` : 'Internal'}
           </dd>
         </div>
@@ -77,7 +77,7 @@ const jenisLabel =
           data.teknologi
             .slice(0, 4)
             .map((tech) => (
-              <span class="rounded-md bg-[var(--bg)] px-2 py-0.5 text-xs font-medium text-[var(--muted)] border border-[var(--border)]">
+              <span class="rounded-full bg-white/[0.04] px-2.5 py-0.5 text-xs font-medium text-zinc-300 border border-white/[0.08]">
                 {tech}
               </span>
             ))
@@ -88,7 +88,7 @@ const jenisLabel =
     <div class="mt-5 pt-2">
       <a
         href={`/portofolio/${slug}`}
-        class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
+        class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#FF8559] hover:text-[#FF5A1F] hover:underline"
       >
         Lihat studi kasus
         <span aria-hidden="true">&rarr;</span>

@@ -2,7 +2,7 @@
 interface Props {
   href?: string;
   type?: 'button' | 'submit' | 'reset';
-  variant?: 'primary' | 'secondary' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'dark';
   size?: 'md' | 'lg';
   class?: string;
   target?: string;
@@ -10,6 +10,7 @@ interface Props {
   id?: string;
   disabled?: boolean;
   ariaLabel?: string;
+  withIcon?: boolean;
 }
 
 const {
@@ -23,20 +24,22 @@ const {
   id,
   disabled = false,
   ariaLabel,
+  withIcon = false,
 } = Astro.props;
 
 const baseStyles =
-  'inline-flex items-center justify-center gap-2 font-semibold rounded-[12px] min-h-[44px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer no-underline text-center';
+  'group inline-flex items-center justify-center gap-2.5 font-semibold rounded-full min-h-[44px] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer no-underline text-center';
 
-const sizeStyles = size === 'lg' ? 'px-6 py-3 text-base' : 'px-5 py-2.5 text-sm sm:text-base';
+const sizeStyles = size === 'lg' ? 'px-6 py-3 text-sm sm:text-base' : 'px-5 py-2.5 text-sm';
 
 const variantStyles = {
   primary:
-    'bg-[var(--cta)] text-[var(--cta-text)] hover:brightness-95 active:brightness-90 border border-transparent',
+    'bg-gradient-to-r from-[#E54B0B] to-[#D43D00] text-white hover:from-[#FF5A1F] hover:to-[#E54B0B] shadow-[0_8px_24px_-4px_rgba(255,90,31,0.42)] border border-[#FF7849]/30',
   secondary:
-    'bg-transparent text-[var(--primary)] border-2 border-[var(--primary)] hover:bg-[var(--primary)]/10',
+    'bg-white/[0.04] text-white border border-white/15 hover:bg-white/[0.1] hover:border-white/30',
   ghost:
-    'bg-transparent text-[var(--text)] border border-[var(--border)] hover:bg-[var(--surface)]',
+    'bg-transparent text-zinc-200 border border-white/10 hover:bg-white/[0.06] hover:text-white',
+  dark: 'bg-[#111111] text-white border border-white/15 hover:bg-[#1C1C1C] shadow-[0_10px_24px_rgba(0,0,0,0.45)]',
 }[variant];
 
 const computedRel = target === '_blank' ? rel || 'noopener noreferrer' : rel;
@@ -52,6 +55,22 @@ const computedRel = target === '_blank' ? rel || 'noopener noreferrer' : rel;
       aria-label={ariaLabel}
       class:list={[baseStyles, sizeStyles, variantStyles, className]}
     >
+      {withIcon && (
+        <span
+          aria-hidden="true"
+          class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[#111111] transition-transform duration-200 group-hover:translate-x-0.5"
+        >
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+            <path
+              d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+      )}
       <slot />
     </a>
   ) : (
@@ -68,6 +87,22 @@ const computedRel = target === '_blank' ? rel || 'noopener noreferrer' : rel;
         className,
       ]}
     >
+      {withIcon && (
+        <span
+          aria-hidden="true"
+          class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[#111111] transition-transform duration-200 group-hover:translate-x-0.5"
+        >
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+            <path
+              d="M3.5 8H12.5M9 4.5L12.5 8L9 11.5"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+      )}
       <slot />
     </button>
   )

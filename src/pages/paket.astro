@@ -90,7 +90,11 @@ const jsonLd = {
       </div>
 
       <div class="grid gap-6 md:grid-cols-3">
-        {websitePackages.map((pkg) => <PackageCard pkg={pkg} />)}
+        {
+          websitePackages.map((pkg) => (
+            <PackageCard pkg={pkg} featured={pkg.id === 'website-business'} />
+          ))
+        }
       </div>
 
       <PackageTable

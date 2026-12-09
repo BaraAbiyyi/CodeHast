@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 40" width="184" height="40" fill="none" role="img" aria-label="Logo CodeHast">
-  <path d="M18 3L4 8.6V19.2C4 28.2 10 35.6 18 38C26 35.6 32 28.2 32 19.2V8.6L18 3Z" fill="#0B2545" stroke="#1D4ED8" stroke-width="2"/>
-  <path d="M12.5 16L8.5 20L12.5 24" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M23.5 16L27.5 20L23.5 24" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M18 3L4 8.6V19.2C4 28.2 10 35.6 18 38C26 35.6 32 28.2 32 19.2V8.6L18 3Z" fill="#111111" stroke="#FF5A1F" stroke-width="2.2"/>
+  <path d="M12.5 16L8.5 20L12.5 24" stroke="#FF5A1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M23.5 16L27.5 20L23.5 24" stroke="#FF5A1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M19.8 14.5L16.2 25.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-  <text x="42" y="27" font-family="'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif" font-size="22" font-weight="700" fill="currentColor" letter-spacing="-0.02em">Code<tspan fill="#1D4ED8">Hast</tspan></text>
+  <text x="42" y="27" font-family="'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif" font-size="22" font-weight="700" fill="currentColor" letter-spacing="-0.02em">Code<tspan fill="#FF5A1F">Hast</tspan></text>
 </svg>
