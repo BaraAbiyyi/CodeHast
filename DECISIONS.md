@@ -119,3 +119,9 @@ Bagian 11 menjelaskan versi 3. Untuk versi 4, bagian ini yang berlaku.
   lencana risiko, halaman daftar temuan, dan halaman rincian. Kode, merek, dan data dari konsol itu
   tidak disalin. Isinya simulasi lab CodeHast di `src/data/security-reports.ts`.
 - Warna teks lencana dibuat lebih gelap dari acuannya supaya kontrasnya cukup.
+
+### Tombol "Minta penawaran" di header
+
+- Di halaman yang pembukanya punya tombol ke `/kontak`, tombol header baru ada setelah tombol itu
+  tersentuh header. Tombolnya tampak berpindah, jadi tidak pernah ada dua sekaligus di pembuka.
+- Halaman lain menampilkan tombol header sejak awal.

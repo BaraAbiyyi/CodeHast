@@ -10,6 +10,47 @@ function initScrolledHeader(header: HTMLElement) {
   update();
 }
 
+/** Tombol utama di pembuka halaman berpindah ke header begitu tersentuh header, dan sebaliknya. */
+function initHeaderCta(header: HTMLElement) {
+  const source = document.querySelector<HTMLElement>(
+    "main > section:first-of-type a.button-primary[href^='/kontak']",
+  );
+  const target = header.querySelector<HTMLElement>('.header-cta');
+  if (!source || !target) return;
+
+  function trackDistance(from: DOMRect, headerBox: DOMRect) {
+    if (!target || target.offsetWidth === 0) return;
+    // Saat melompat jauh, titik awalnya ditahan di tepi bawah header supaya geraknya tetap pendek.
+    const fromTop = Math.max(from.top, headerBox.bottom);
+    target.style.setProperty('--dx', `${from.left - headerBox.left - target.offsetLeft}px`);
+    target.style.setProperty('--dy', `${fromTop - headerBox.top - target.offsetTop}px`);
+    target.style.setProperty('--sx', String(from.width / target.offsetWidth));
+    target.style.setProperty('--sy', String(from.height / target.offsetHeight));
+  }
+
+  async function returnSource() {
+    await Promise.allSettled(target?.getAnimations().map((animation) => animation.finished) ?? []);
+    if (!header.hasAttribute('data-past-cta')) source?.removeAttribute('data-cta-away');
+  }
+
+  function update() {
+    if (!source || !target) return;
+    const from = source.getBoundingClientRect();
+    const headerBox = header.getBoundingClientRect();
+    const isPast = from.top < headerBox.bottom;
+    trackDistance(from, headerBox);
+    if (isPast === header.hasAttribute('data-past-cta')) return;
+    // Di layar tersempit tombol header tidak ada, jadi tombol asalnya tetap di tempat.
+    if (isPast && target.offsetWidth > 0) source.setAttribute('data-cta-away', '');
+    header.toggleAttribute('data-past-cta', isPast);
+    if (!isPast) void returnSource();
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
 function initDropdowns(header: HTMLElement) {
   const groups = Array.from(header.querySelectorAll<HTMLElement>('[data-nav-group]'));
 
@@ -87,6 +128,7 @@ function initDrawer() {
 const header = document.getElementById('site-header');
 if (header) {
   initScrolledHeader(header);
+  initHeaderCta(header);
   initDropdowns(header);
 }
 initDrawer();

@@ -60,11 +60,13 @@ const isActive = (item: NavEntry) =>
       </ul>
     </nav>
     <div class="flex items-center gap-2">
-      <Button
-        href="/kontak"
-        class="whitespace-nowrap max-[359px]:hidden! max-sm:min-h-11! max-sm:px-3.5! max-sm:text-[15px]!"
-        >Minta penawaran</Button
-      >
+      <span class="header-cta">
+        <Button
+          href="/kontak"
+          class="whitespace-nowrap max-[359px]:hidden! max-sm:min-h-11! max-sm:px-3.5! max-sm:text-[15px]!"
+          >Minta penawaran</Button
+        >
+      </span>
       <button
         type="button"
         id="mobile-menu-toggle"
@@ -103,6 +105,51 @@ const isActive = (item: NavEntry) =>
     box-shadow:
       0 1px 0 rgb(255 255 255 / 0.1),
       0 12px 24px -16px rgb(0 0 0 / 0.6);
+  }
+
+  /*
+   * 0 = di header, 1 = di tempat tombol pembuka halaman. Jaraknya (--dx, --dy, --sx, --sy) diisi
+   * navigation.ts dan ikut diperbarui saat menggulir, jadi gerak yang disela tetap menyambung.
+   */
+  @property --fly {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .header-cta {
+    --fly: 0;
+
+    display: flex;
+    transform: translate(
+        calc(var(--dx, 0px) * var(--fly) * var(--fly) * var(--fly)),
+        calc(var(--dy, 0px) * var(--fly))
+      )
+      scale(calc(1 + (var(--sx, 1) - 1) * var(--fly)), calc(1 + (var(--sy, 1) - 1) * var(--fly)));
+    transform-origin: left top;
+    transition:
+      --fly 350ms var(--ease-in-out),
+      visibility 0ms;
+  }
+
+  /* Kalau pembuka halaman punya tombol utama sendiri, tombol ini menunggu sampai tombol itu terlewati. */
+  @media (scripting: enabled) {
+    :global(body:has(main > section:first-of-type a.button-primary[href^='/kontak']))
+      .site-header:not([data-past-cta])
+      .header-cta {
+      --fly: 1;
+
+      visibility: hidden;
+      transition:
+        --fly 350ms var(--ease-in-out),
+        visibility 0ms 350ms;
+    }
+  }
+
+  /* Selama tombolnya berada di header, tempat asalnya kosong. Jadi hanya ada satu tombol. */
+  :global([data-cta-away]) {
+    opacity: 0;
+    pointer-events: none;
   }
 
   .nav-item {
@@ -208,6 +255,11 @@ const isActive = (item: NavEntry) =>
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .site-header .header-cta.header-cta {
+      transform: none !important;
+      transition: none !important;
+    }
+
     .nav-menu {
       transform: none;
     }
