@@ -124,4 +124,7 @@ Bagian 11 menjelaskan versi 3. Untuk versi 4, bagian ini yang berlaku.
 
 - Di halaman yang pembukanya punya tombol ke `/kontak`, tombol header baru ada setelah tombol itu
   tersentuh header. Tombolnya tampak berpindah, jadi tidak pernah ada dua sekaligus di pembuka.
+- Perpindahannya 250 ms dan hanya untuk guliran tangan. Muat ulang, tombol kembali, tautan jangkar,
+  dan papan ketik langsung menampilkan hasil akhirnya.
 - Halaman lain menampilkan tombol header sejak awal.
+- Di `/kontak`, tombol ini tidak ada di header maupun menu ponsel karena halamannya sudah terbuka.

@@ -42,7 +42,13 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       )
     }
   </nav>
-  <Button href="/kontak" size="lg" class="mt-6 w-full">Minta penawaran</Button>
+  {
+    currentPath !== '/kontak' && (
+      <Button href="/kontak" size="lg" class="mt-6 w-full">
+        Minta penawaran
+      </Button>
+    )
+  }
 </dialog>
 
 <style>

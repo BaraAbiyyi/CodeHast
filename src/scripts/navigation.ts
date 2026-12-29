@@ -1,5 +1,7 @@
 const CLOSE_DELAY_MS = 120;
 const SCROLLED_AFTER_PX = 8;
+/** Perubahan posisi gulir sebesar ini, dibanding tinggi layar, dianggap lompatan. */
+const JUMP_RATIO = 0.5;
 
 /** Klik dari papan ketik punya detail 0. Aksi papan ketik tampil tanpa gerak. */
 const isKeyboardClick = (event: MouseEvent) => event.detail === 0;
@@ -17,6 +19,9 @@ function initHeaderCta(header: HTMLElement) {
   );
   const target = header.querySelector<HTMLElement>('.header-cta');
   if (!source || !target) return;
+  let lastY = window.scrollY;
+  // Sebelum ada guliran dari pengunjung, perubahan posisi berasal dari peramban (muat ulang, kembali).
+  let isHandScroll = false;
 
   function trackDistance(from: DOMRect, headerBox: DOMRect) {
     if (!target || target.offsetWidth === 0) return;
@@ -38,14 +43,21 @@ function initHeaderCta(header: HTMLElement) {
     const from = source.getBoundingClientRect();
     const headerBox = header.getBoundingClientRect();
     const isPast = from.top < headerBox.bottom;
+    const isJump = Math.abs(window.scrollY - lastY) > window.innerHeight * JUMP_RATIO;
+    lastY = window.scrollY;
     trackDistance(from, headerBox);
     if (isPast === header.hasAttribute('data-past-cta')) return;
+    target.toggleAttribute('data-instant', isJump || !isHandScroll);
     // Di layar tersempit tombol header tidak ada, jadi tombol asalnya tetap di tempat.
     if (isPast && target.offsetWidth > 0) source.setAttribute('data-cta-away', '');
     header.toggleAttribute('data-past-cta', isPast);
     if (!isPast) void returnSource();
   }
 
+  ['wheel', 'touchstart', 'pointerdown'].forEach((name) =>
+    window.addEventListener(name, () => (isHandScroll = true), { passive: true }),
+  );
+  window.addEventListener('keydown', () => (isHandScroll = false));
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
   update();

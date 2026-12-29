@@ -5,6 +5,8 @@ import MobileNav from '@/components/layout/MobileNav.astro';
 import { mainNav, type NavEntry } from '@/data/navigation';
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+// Di halaman permintaan penawaran, tombolnya hanya menuju halaman yang sedang dibuka.
+const isContactPage = currentPath === '/kontak';
 const matches = (href: string) => currentPath === href || currentPath.startsWith(`${href}/`);
 const isActive = (item: NavEntry) =>
   matches(item.href) || Boolean(item.children?.some((child) => matches(child.href)));
@@ -60,7 +62,7 @@ const isActive = (item: NavEntry) =>
       </ul>
     </nav>
     <div class="flex items-center gap-2">
-      <span class="header-cta">
+      <span class:list={['header-cta', { 'is-current': isContactPage }]}>
         <Button
           href="/kontak"
           class="whitespace-nowrap max-[359px]:hidden! max-sm:min-h-11! max-sm:px-3.5! max-sm:text-[15px]!"
@@ -128,8 +130,13 @@ const isActive = (item: NavEntry) =>
       scale(calc(1 + (var(--sx, 1) - 1) * var(--fly)), calc(1 + (var(--sy, 1) - 1) * var(--fly)));
     transform-origin: left top;
     transition:
-      --fly 350ms var(--ease-in-out),
+      --fly 250ms var(--ease-in-out),
       visibility 0ms;
+  }
+
+  /* Ruangnya tetap ada supaya menu desktop tidak bergeser antarhalaman. */
+  .header-cta.is-current {
+    visibility: hidden;
   }
 
   /* Kalau pembuka halaman punya tombol utama sendiri, tombol ini menunggu sampai tombol itu terlewati. */
@@ -141,15 +148,19 @@ const isActive = (item: NavEntry) =>
 
       visibility: hidden;
       transition:
-        --fly 350ms var(--ease-in-out),
-        visibility 0ms 350ms;
+        --fly 250ms var(--ease-in-out),
+        visibility 0ms 250ms;
     }
   }
 
   /* Selama tombolnya berada di header, tempat asalnya kosong. Jadi hanya ada satu tombol. */
   :global([data-cta-away]) {
-    opacity: 0;
-    pointer-events: none;
+    visibility: hidden;
+  }
+
+  /* Halaman melompat atau digulir lewat papan ketik: tombol langsung berada di tempatnya. */
+  .header-cta[data-instant] {
+    transition: none !important;
   }
 
   .nav-item {
