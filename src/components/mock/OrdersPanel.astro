@@ -1,0 +1,182 @@
+---
+import './orders-panel.css';
+import MockFrame from './MockFrame.astro';
+import PanelIcon from './PanelIcon.astro';
+import {
+  categories,
+  orderActions,
+  orderGroups,
+  otherNav,
+  payments,
+  shopNav,
+  weekSales,
+} from '@/data/mock-shop';
+
+interface Props {
+  class?: string;
+  /** Menandai pesanan 1042 sebagai temuan uji keamanan. */
+  hasFinding?: boolean;
+}
+
+const { class: className, hasFinding = false } = Astro.props;
+const OPEN_ORDER = '1042';
+const CHART_MAX = Math.max(...weekSales.flatMap(([, now, before]) => [now, before]));
+const PHOTOS = '/img/demo/poci-tegal';
+const loading = hasFinding ? 'eager' : 'lazy';
+const barHeight = (value: number) => `height:${((value / CHART_MAX) * 100).toFixed(1)}%`;
+---
+
+<MockFrame
+  class={className}
+  tab="Poci Tegal"
+  path="/poci/pesanan/1042"
+  label="Contoh panel toko online Poci Tegal: daftar pesanan, rincian pesanan 1042, dan penjualan pekan ini. Data contoh."
+>
+  <div class="shop">
+    <div class="side">
+      <p class="brand">Poci Tegal</p>
+      <p class="item parent"><PanelIcon name="shop" />Toko<PanelIcon name="chevron" /></p>
+      <div class="tree">
+        {
+          shopNav.map((item, index) => (
+            <p class:list={['item', { on: index === 0 }]}>
+              <PanelIcon name={item.icon} />
+              {item.label}
+            </p>
+          ))
+        }
+      </div>
+      {
+        otherNav.map((item) => (
+          <p class="item">
+            <PanelIcon name={item.icon} />
+            {item.label}
+            {item.count && <b>{item.count}</b>}
+          </p>
+        ))
+      }
+      <div class="promo">
+        <img src={`${PHOTOS}/poci.webp`} alt="" width="400" height="320" loading={loading} />
+        <PanelIcon name="close" />
+        <p>Gratis ongkir akhir tahun</p>
+        <p class="dim">Toko Anda belum ikut. Berlaku sampai 31 Desember.</p>
+        <span class="ghost">Ikutkan toko</span>
+      </div>
+    </div>
+
+    <div class="orders-list">
+      {
+        orderGroups.map((group) => (
+          <div class:list={['set', { closed: !group.rows.length }]}>
+            <p class="heading">
+              {group.title}
+              <PanelIcon name="chevron" />
+            </p>
+            {group.rows.map((row) => (
+              <p
+                class:list={[
+                  'order-row',
+                  { current: row.id === OPEN_ORDER, found: hasFinding && row.id === OPEN_ORDER },
+                ]}
+              >
+                <span class="who">{row.name}</span>
+                <span class="num">{row.total}</span>
+                <img
+                  src={`${PHOTOS}/${row.product}.webp`}
+                  alt=""
+                  width="160"
+                  height="100"
+                  loading={loading}
+                />
+              </p>
+            ))}
+          </div>
+        ))
+      }
+      <span class="add"><PanelIcon name="plus" />Tambah pesanan</span>
+    </div>
+
+    <div class="detail">
+      <div>
+        <p class="amount">Rp 45.000</p>
+        <p class="buttons">
+          <span class="ghost"><PanelIcon name="up" />Kirim</span>
+          <span class="ghost"><PanelIcon name="down" />Cetak resi</span>
+        </p>
+        <div class="split">
+          <p><span>Barang</span>Rp 33.000</p>
+          <p><span>Ongkir</span>Rp 12.000</p>
+        </div>
+      </div>
+      <div class="pack">
+        <img src={`${PHOTOS}/pesanan.webp`} alt="" width="960" height="582" loading={loading} />
+      </div>
+      <div class="actions">
+        {
+          orderActions.map((item) => (
+            <p>
+              <PanelIcon name={item.icon} />
+              {item.label}
+            </p>
+          ))
+        }
+        <p>&middot;&middot;&middot;</p>
+      </div>
+    </div>
+
+    <div class="sales">
+      <p class="heading">Penjualan</p>
+      <div class="bars">
+        {
+          weekSales.map(([day, now, before]) => (
+            <div>
+              <i style={barHeight(now)} />
+              <i class="before" style={barHeight(before)} />
+              <span>{day}</span>
+            </div>
+          ))
+        }
+      </div>
+      <p class="legend"><span>Pekan ini</span><span class="before">Pekan lalu</span></p>
+    </div>
+
+    <div class="corner">
+      <p class="heading">Kategori</p>
+      <div class="share">
+        {categories.map((item) => <i style={`flex:${item.share};background:${item.color}`} />)}
+      </div>
+      <div class="chips">
+        {
+          categories.map((item) => (
+            <span>
+              <i style={`background:${item.color}`} />
+              {item.label} {item.share}%
+            </span>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="payments">
+      <p class="heading">Pembayaran<span>Urutkan: <b>Tanggal</b></span></p>
+      {
+        payments.map((item) => (
+          <p class="payment">
+            <img
+              src={`${PHOTOS}/${item.product}.webp`}
+              alt=""
+              width="160"
+              height="100"
+              loading={loading}
+            />
+            <span>{item.name}</span>
+            <span>{item.date}</span>
+            <span>{item.method}</span>
+            <span class="num">{item.total}</span>
+            <PanelIcon name={item.isPending ? 'loader' : 'check'} />
+          </p>
+        ))
+      }
+    </div>
+  </div>
+</MockFrame>

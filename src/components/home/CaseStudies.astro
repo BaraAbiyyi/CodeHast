@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import ArrowLink from '@/components/ui/ArrowLink.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+
+const FEATURED = ['poci-tegal-store', 'smk-nusa-mandiri', 'pentest-distro-kita'];
+const projects = await getCollection('projects');
+const featured = FEATURED.flatMap((slug) => projects.filter((project) => project.slug === slug));
+---
+
+<section class="bg-[var(--mist)] section-space" aria-labelledby="cases-title">
+  <div class="container-page">
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3" data-reveal>
+      <h2 id="cases-title">Tiga proyek demo, dari masalah sampai hasil</h2>
+      <ArrowLink href="/portofolio">Semua portofolio</ArrowLink>
+    </div>
+    <div class="cases">
+      {
+        featured.map((project) => (
+          <div data-reveal>
+            <ProjectCard project={project} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .cases {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .cases {
+      grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr);
+      column-gap: 2.5rem;
+    }
+
+    .cases > :first-child {
+      grid-row: span 2;
+    }
+
+    /* Dua contoh kecil cukup dengan judul supaya tingginya seimbang. */
+    .cases > :not(:first-child) :global(h3 + p),
+    .cases > :not(:first-child) :global(a + p) {
+      display: none;
+    }
+
+    .cases > :first-child :global(h3) {
+      font-size: 1.75rem;
+      letter-spacing: -0.03em;
+    }
+  }
+</style>

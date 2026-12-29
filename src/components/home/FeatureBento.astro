@@ -1,0 +1,306 @@
+---
+import ArrowLink from '@/components/ui/ArrowLink.astro';
+
+const WARRANTY_DAYS = 14;
+---
+
+<section class="section-space" aria-labelledby="feature-title">
+  <div class="container-page">
+    <h2 id="feature-title" class="max-w-[16em]" data-reveal>
+      Hal kecil yang biasanya baru terasa belakangan
+    </h2>
+    <div class="grid-bento mt-10">
+      <article class="big" data-reveal>
+        <div class="copy">
+          <h3>Dirancang dari layar ponsel dulu</h3>
+          <p>
+            Pembeli Anda membuka tautan dari chat. Karena itu tombol, harga, dan jam buka kami susun
+            untuk jempol, baru kemudian dilebarkan untuk laptop.
+          </p>
+          <ArrowLink href="/portofolio/warung-bahari-rasa" class="mt-2"
+            >Lihat contoh warung</ArrowLink
+          >
+        </div>
+        <img
+          src="/img/portofolio/bahari-rasa-ponsel.webp"
+          alt="Halaman demo Bahari Rasa di ponsel dengan tombol pesan yang besar."
+          width="600"
+          height="1231"
+          loading="lazy"
+        />
+      </article>
+
+      <article data-reveal style="--reveal-delay:60ms">
+        <div class="art address" aria-hidden="true">
+          <p>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <rect x="3" y="7" width="10" height="7" rx="1.5" fill="currentColor"></rect>
+              <path d="M5.25 7V5a2.75 2.75 0 0 1 5.5 0v2" stroke="currentColor" stroke-width="1.5"
+              ></path>
+            </svg>
+            <span>https://</span>usahaanda.id
+          </p>
+        </div>
+        <h3>Alamat sendiri dan HTTPS</h3>
+        <p>
+          HTTPS ada di semua paket. Domain .id dan hosting tahun pertama sudah termasuk di Starter.
+        </p>
+      </article>
+
+      <article data-reveal>
+        <div class="art days" aria-hidden="true">
+          {Array.from({ length: WARRANTY_DAYS }, (_, i) => <span style={`--i:${i}`}>{i + 1}</span>)}
+        </div>
+        <h3>Garansi perbaikan 14 hari</h3>
+        <p>Ada yang keliru setelah serah terima? Kami betulkan tanpa biaya selama 14 hari.</p>
+      </article>
+
+      <article data-reveal style="--reveal-delay:60ms">
+        <div class="art search" aria-hidden="true">
+          <p class="query">oleh-oleh khas tegal</p>
+          <p class="hit">Poci Tegal: teh dan camilan khas Tegal</p>
+          <p class="desc">Teh melati, pilus, kacang bogares. Kirim ke seluruh Indonesia.</p>
+        </div>
+        <h3>Siap dibaca mesin pencari</h3>
+        <p>SEO dasar sudah termasuk di paket Business dan E-Commerce.</p>
+      </article>
+
+      <article data-reveal style="--reveal-delay:120ms">
+        <div class="art lock" aria-hidden="true">
+          <p class="file">Laporan-uji.pdf</p>
+          <p class="pass">{Array.from({ length: 10 }, (_, i) => <i style={`--i:${i}`} />)}</p>
+        </div>
+        <h3>Laporan yang terkunci</h3>
+        <p>
+          Hasil uji dikirim sebagai PDF berkata sandi. Data uji kami hapus setelah proyek selesai.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  article {
+    padding: 1.5rem;
+    border-radius: 14px;
+    background-color: var(--mist);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  article > p,
+  .copy p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+
+  .big {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    padding-bottom: 0;
+    background-color: #ffd23f;
+    color: #0f1b30;
+    gap: 2rem;
+  }
+
+  .big h3 {
+    font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+  }
+
+  .copy p {
+    color: #3f3a22;
+  }
+
+  .copy :global(.arrow-link) {
+    color: #0f1b30;
+  }
+
+  .big img {
+    width: min(15rem, 70%);
+    height: 20rem;
+    justify-self: center;
+    border: 6px solid #0f1b30;
+    border-bottom: 0;
+    border-radius: 24px 24px 0 0;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 250ms var(--ease-out);
+  }
+
+  .art {
+    display: grid;
+    height: 9.5rem;
+    margin-bottom: 1.5rem;
+    align-content: center;
+  }
+
+  .address p {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: 999px;
+    background-color: #ffffff;
+    box-shadow: var(--shadow-raised);
+    font-size: 1.125rem;
+    font-weight: 550;
+  }
+
+  .address svg {
+    margin-right: 0.6rem;
+    color: var(--success);
+  }
+
+  .address span {
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .days {
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.4rem;
+  }
+
+  .days span {
+    display: grid;
+    height: 2.9rem;
+    place-items: center;
+    border-radius: 6px;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 1px var(--border);
+    font-size: 0.9375rem;
+    font-weight: 550;
+    transition:
+      background-color 150ms ease calc(var(--i) * 18ms),
+      color 150ms ease calc(var(--i) * 18ms);
+  }
+
+  .search {
+    align-content: center;
+  }
+
+  .query {
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 1px var(--border);
+  }
+
+  .hit {
+    color: var(--accent);
+    font-size: 1.0625rem;
+    font-weight: 550;
+    text-underline-offset: 3px;
+  }
+
+  .desc {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .file {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .pass {
+    display: flex;
+    align-items: center;
+    height: 2.9rem;
+    margin-top: 0.6rem;
+    padding-inline: 1rem;
+    border: 1.5px solid var(--accent);
+    border-radius: 8px;
+    background-color: #ffffff;
+    gap: 0.45rem;
+  }
+
+  .pass i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #0f1b30;
+    transition: background-color 150ms ease calc(var(--i) * 25ms);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .big:hover img {
+      transform: translateY(-10px);
+    }
+
+    article:hover .days span {
+      background-color: var(--cta);
+      color: #ffffff;
+    }
+
+    article:hover .hit {
+      text-decoration: underline;
+    }
+
+    article:hover .pass i {
+      background-color: var(--cta);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .big:hover img {
+      transform: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .grid-bento {
+      grid-template-columns: repeat(6, 1fr);
+    }
+
+    article {
+      grid-column: span 3;
+    }
+
+    .big {
+      grid-column: span 6;
+      grid-template-columns: 1fr 15rem;
+      padding: 2.5rem 3rem 0;
+    }
+
+    .big img {
+      width: 100%;
+      margin-top: 0.75rem;
+    }
+
+    .copy {
+      max-width: 26rem;
+      padding-bottom: 2.5rem;
+      align-self: end;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .big {
+      grid-column: span 4;
+    }
+
+    article:not(.big) {
+      grid-column: span 2;
+    }
+
+    article:nth-child(2) {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+  }
+</style>

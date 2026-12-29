@@ -6,33 +6,21 @@ export interface ProcessStep {
 
 interface Props {
   steps: ProcessStep[];
-  columns?: 2 | 3 | 4;
 }
 
-const { steps, columns = 4 } = Astro.props;
-
-const gridClass = {
-  2: 'md:grid-cols-2',
-  3: 'md:grid-cols-3',
-  4: 'sm:grid-cols-2 lg:grid-cols-4',
-}[columns];
+const { steps } = Astro.props;
 ---
 
-<ol class:list={['grid gap-5', gridClass]}>
+<ol class="panel">
   {
-    steps.map((step, index) => {
-      const num = String(index + 1).padStart(2, '0');
-      return (
-        <li class="card-surface flex flex-col justify-between gap-4 p-6 transition-colors hover:border-[#FF5A1F]/35">
-          <span class="text-3xl font-extrabold tracking-tight text-[#FF5A1F]" aria-hidden="true">
-            {num}
-          </span>
-          <div class="space-y-1.5">
-            <h3 class="text-base sm:text-lg font-bold text-white">{step.title}</h3>
-            <p class="text-sm text-[var(--muted)] leading-relaxed">{step.description}</p>
-          </div>
-        </li>
-      );
-    })
+    steps.map((step, index) => (
+      <li class="grid grid-cols-[2rem_1fr] gap-x-3 gap-y-1 border-b border-[var(--border)] py-5 md:grid-cols-[2rem_240px_1fr] md:gap-x-6">
+        <span class="text-lg font-semibold text-[var(--primary)]" aria-hidden="true">
+          {index + 1}.
+        </span>
+        <h3 class="text-lg">{step.title}</h3>
+        <p class="col-start-2 text-[var(--muted)] md:col-start-3">{step.description}</p>
+      </li>
+    ))
   }
 </ol>

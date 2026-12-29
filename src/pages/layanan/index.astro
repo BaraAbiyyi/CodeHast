@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Section from '@/components/ui/Section.astro';
-import Card from '@/components/ui/Card.astro';
-import Button from '@/components/ui/Button.astro';
-import Badge from '@/components/ui/Badge.astro';
+import OrdersPanel from '@/components/mock/OrdersPanel.astro';
+import FindingsPanel from '@/components/security/FindingsPanel.astro';
+import { distroReport } from '@/data/security-reports';
+import PageHero from '@/components/layout/PageHero.astro';
 import { site } from '@/data/site';
 
 const breadcrumbJsonLd = {
@@ -21,58 +22,57 @@ const breadcrumbJsonLd = {
   description="Ringkasan layanan CodeHast: pembuatan website responsif yang aman sejak awal dan penetration testing berbasis izin tertulis."
   jsonLd={breadcrumbJsonLd}
 >
-  <Section spacing="md">
-    <div class="max-w-3xl space-y-4">
-      <Badge variant="accent">Layanan CodeHast</Badge>
-      <h1>Dua layanan untuk membangun dan menjaga keamanan website Anda</h1>
-      <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
-        Kami membantu UMKM, sekolah, komunitas, dan toko online memiliki website yang rapi sekaligus
-        memastikan celah keamanannya diperiksa secara etis.
-      </p>
+  <PageHero>
+    <h1 class="max-w-[52rem]">Kami membuat website dan menguji keamanannya</h1>
+    <p class="lead mt-5">
+      Kami membantu UMKM, sekolah, komunitas, dan toko online memiliki website yang rapi, lalu
+      memastikan celah keamanannya diperiksa secara etis.
+    </p>
+  </PageHero>
+
+  <Section title="Pembuatan website">
+    <div class="grid items-center gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+      <div class="min-w-0 lg:order-1"><OrdersPanel /></div>
+      <div>
+        <p class="max-w-[42rem] text-[17px]">
+          Cocok untuk Anda yang belum memiliki website atau ingin mengganti website lama agar lebih
+          cepat, rapi di ponsel, dan mudah dikelola.
+        </p>
+        <ul class="plain-list mt-4">
+          <li>Landing page hingga toko online sederhana</li>
+          <li>Sudah dilengkapi HTTPS (SSL) sejak peluncuran</li>
+          <li>Pelatihan singkat pengelolaan dan garansi 14 hari</li>
+        </ul>
+        <p class="mt-4 flex flex-wrap gap-x-6">
+          <a href="/layanan/pembuatan-website" class="text-link text-link-block">
+            Detail pembuatan website
+          </a>
+          <a href="/paket#website" class="text-link text-link-block">Lihat paket website</a>
+        </p>
+      </div>
     </div>
+  </Section>
 
-    <div class="mt-10 grid gap-8 md:grid-cols-2">
-      <Card padding="lg" class="flex flex-col justify-between gap-6">
-        <div class="space-y-4">
-          <h2 class="text-2xl font-bold text-[var(--primary)]">Pembuatan Website</h2>
-          <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-            Cocok untuk Anda yang belum memiliki website atau ingin mengganti website lama agar
-            lebih cepat, rapi di ponsel, dan mudah dikelola.
-          </p>
-          <ul class="space-y-2 text-sm text-[var(--text)] list-disc pl-5">
-            <li>Landing page hingga toko online sederhana</li>
-            <li>Sudah dilengkapi HTTPS (SSL) sejak peluncuran</li>
-            <li>Pelatihan singkat pengelolaan dan garansi 14 hari</li>
-          </ul>
-        </div>
-        <div class="flex flex-wrap gap-3">
-          <Button href="/layanan/pembuatan-website" variant="primary">
-            Detail Pembuatan Website
-          </Button>
-          <Button href="/paket#website" variant="secondary"> Lihat Paket Website </Button>
-        </div>
-      </Card>
-
-      <Card padding="lg" class="flex flex-col justify-between gap-6">
-        <div class="space-y-4">
-          <h2 class="text-2xl font-bold text-[var(--primary)]">Penetration Testing Website</h2>
-          <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-            Simulasi pengujian keamanan yang terkendali dan hanya dilakukan atas izin tertulis
-            pemilik sistem untuk menemukan celah sebelum disalahgunakan pihak lain.
-          </p>
-          <ul class="space-y-2 text-sm text-[var(--text)] list-disc pl-5">
-            <li>Mengacu pada daftar risiko OWASP Top 10</li>
-            <li>Laporan PDF terproteksi kata sandi dalam bahasa sederhana</li>
-            <li>Tersedia paket untuk website profil hingga aplikasi login/API</li>
-          </ul>
-        </div>
-        <div class="flex flex-wrap gap-3">
-          <Button href="/layanan/penetration-testing" variant="primary">
-            Detail Penetration Testing
-          </Button>
-          <Button href="/paket#pentest" variant="secondary"> Lihat Paket Pentest </Button>
-        </div>
-      </Card>
+  <Section title="Uji keamanan website (pentest)">
+    <div class="grid items-center gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+      <div class="min-w-0"><FindingsPanel report={distroReport} /></div>
+      <div>
+        <p class="max-w-[42rem] text-[17px]">
+          Simulasi serangan yang terkendali untuk menemukan celah sebelum disalahgunakan pihak lain.
+          Hanya dilakukan atas izin tertulis pemilik sistem.
+        </p>
+        <ul class="plain-list mt-4">
+          <li>Mengacu pada daftar risiko OWASP Top 10</li>
+          <li>Laporan PDF terproteksi kata sandi dalam bahasa sederhana</li>
+          <li>Tersedia paket untuk website profil hingga aplikasi dengan login atau API</li>
+        </ul>
+        <p class="mt-4 flex flex-wrap gap-x-6">
+          <a href="/layanan/penetration-testing" class="text-link text-link-block">
+            Detail penetration testing
+          </a>
+          <a href="/paket#pentest" class="text-link text-link-block">Lihat paket pentest</a>
+        </p>
+      </div>
     </div>
   </Section>
 </BaseLayout>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Demo: Profil SMK Nusa Mandiri</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        font:
+          400 17px/1.5 'Source Sans 3',
+          sans-serif;
+        color: #1d2a24;
+        background: #fff;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 56px;
+      }
+      .nama {
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+      .nama small {
+        display: block;
+        font-size: 15px;
+        font-weight: 400;
+      }
+      nav {
+        background: #14532d;
+        color: #fff;
+        padding: 13px 56px;
+        display: flex;
+        gap: 34px;
+        font-weight: 600;
+      }
+      .cari {
+        border: 1px solid #93a59a;
+        padding: 8px 14px;
+        width: 260px;
+        color: #55665c;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 56px;
+        padding: 40px 56px;
+      }
+      h1 {
+        font-size: 46px;
+        line-height: 1.08;
+        letter-spacing: -0.01em;
+        max-width: 14em;
+      }
+      .lead {
+        font-size: 19px;
+        margin: 14px 0 30px;
+        max-width: 34em;
+      }
+      h2 {
+        font-size: 23px;
+        margin-bottom: 8px;
+      }
+      .berita div {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        gap: 18px;
+        border-top: 1px solid #c9d3cc;
+        padding: 13px 0;
+      }
+      .berita time {
+        color: #55665c;
+      }
+      .berita b {
+        display: block;
+        font-size: 18px;
+        line-height: 1.3;
+      }
+      aside {
+        background: #fde68a;
+        padding: 26px 28px;
+        align-self: start;
+      }
+      td {
+        padding: 9px 0;
+        border-top: 1px solid #b99b2d;
+        vertical-align: top;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0 18px;
+      }
+      td:last-child {
+        text-align: right;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .btn {
+        display: block;
+        background: #14532d;
+        color: #fff;
+        font-weight: 700;
+        text-align: center;
+        padding: 12px;
+      }
+      .jur {
+        margin-top: 26px;
+      }
+      .jur li {
+        margin-left: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="nama">SMK Nusa Mandiri<small>Sekolah menengah kejuruan</small></p>
+      <p class="cari">Cari di situs sekolah</p>
+    </header>
+    <nav>
+      <span>Beranda</span><span>Profil</span><span>Program keahlian</span><span>PPDB</span
+      ><span>Berita</span><span>Galeri</span><span>Kontak</span>
+    </nav>
+    <main>
+      <div>
+        <h1>Pendaftaran peserta didik baru 2027/2028</h1>
+        <p class="lead">
+          Pendaftaran dilakukan daring. Siapkan rapor semester 1–5, akta kelahiran, dan kartu
+          keluarga sebelum mengisi formulir.
+        </p>
+        <h2>Berita sekolah</h2>
+        <div class="berita">
+          <div>
+            <time>12 Des</time>
+            <p><b>Jadwal ujian akhir semester ganjil</b>Kelas X sampai XII, sesi pagi dan siang.</p>
+          </div>
+          <div>
+            <time>8 Des</time>
+            <p>
+              <b>Siswa teknik otomotif buka servis motor gratis</b>Terbuka untuk warga sekitar
+              sekolah, Sabtu ini.
+            </p>
+          </div>
+          <div>
+            <time>1 Des</time>
+            <p><b>Pengambilan rapor bersama wali murid</b>Pembagian jam per kelas.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <aside>
+          <h2>Jadwal PPDB</h2>
+          <table>
+            <tr>
+              <td>Pendaftaran</td>
+              <td>4 Jan – 28 Feb</td>
+            </tr>
+            <tr>
+              <td>Tes minat bakat</td>
+              <td>8–10 Mar</td>
+            </tr>
+            <tr>
+              <td>Pengumuman</td>
+              <td>22 Mar</td>
+            </tr>
+            <tr>
+              <td>Daftar ulang</td>
+              <td>23 Mar – 5 Apr</td>
+            </tr>
+          </table>
+          <span class="btn">Isi formulir pendaftaran</span>
+        </aside>
+        <div class="jur">
+          <h2>Program keahlian</h2>
+          <ul>
+            <li>Teknik komputer dan jaringan</li>
+            <li>Teknik otomotif</li>
+            <li>Akuntansi</li>
+            <li>Tata boga</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

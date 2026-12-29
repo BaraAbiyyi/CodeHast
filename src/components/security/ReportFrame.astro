@@ -1,0 +1,90 @@
+---
+import MockFrame from '@/components/mock/MockFrame.astro';
+import SecurityIcon from './SecurityIcon.astro';
+
+interface Props {
+  label: string;
+  tab: string;
+  path: string;
+  class?: string;
+}
+
+const nav = [
+  { label: 'Ringkasan', icon: 'grid' },
+  { label: 'Ruang lingkup', icon: 'target' },
+  { label: 'Temuan', icon: 'bug' },
+  { label: 'Uji ulang', icon: 'retest' },
+  { label: 'Laporan', icon: 'file' },
+] as const;
+---
+
+<MockFrame {...Astro.props}>
+  <aside class="sec-side">
+    <p class="name"><span class="logo">C</span>CodeHast</p>
+    <p class="group">Uji keamanan</p>
+    {
+      nav.map((item) => (
+        <p class:list={['link', { on: item.label === 'Temuan' }]}>
+          <SecurityIcon name={item.icon} />
+          {item.label}
+        </p>
+      ))
+    }
+  </aside>
+  <div class="m-main sec-main"><slot /></div>
+</MockFrame>
+
+<style>
+  .sec-side.sec-side {
+    margin: 0.6em 0 0.6em 0.6em;
+    padding: 1.1em 0.7em;
+    border: 1px solid #e5e5e5;
+    border-radius: 0.8em;
+    background-color: #fafafa;
+    color: #171717;
+  }
+
+  .sec-side .name,
+  .sec-side .link {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+  }
+
+  .sec-side .name {
+    padding-inline: 0.5em;
+    font-weight: 600;
+  }
+
+  .sec-side .logo {
+    display: grid;
+    width: 1.9em;
+    height: 1.9em;
+    place-items: center;
+    border-radius: 0.5em;
+    background-color: #171717;
+    color: #ffffff;
+    font-size: 0.86em;
+  }
+
+  .sec-side .group {
+    margin: 1.5em 0 0.4em;
+    padding-inline: 0.6em;
+    color: #6b6b6b;
+    font-size: 0.86em;
+  }
+
+  .sec-side .link {
+    padding: 0.55em 0.6em;
+    border-radius: 0.55em;
+  }
+
+  .sec-side .on {
+    background-color: #ededed;
+    font-weight: 500;
+  }
+
+  .sec-main {
+    color: #0a0a0a;
+  }
+</style>

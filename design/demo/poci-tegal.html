@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Demo: Toko Teh Poci Tegal</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        font:
+          400 16px/1.45 'Karla',
+          sans-serif;
+        color: #2a1a12;
+        background: #fff;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 44px;
+        border-bottom: 4px double #7a1f1a;
+      }
+      .merek {
+        font:
+          700 34px/1 'Rokkitt',
+          serif;
+        color: #7a1f1a;
+      }
+      nav {
+        display: flex;
+        gap: 28px;
+        font-weight: 700;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 330px;
+      }
+      .kat {
+        padding: 28px 36px 28px 44px;
+      }
+      h1 {
+        font:
+          700 30px/1.1 'Rokkitt',
+          serif;
+        margin-bottom: 18px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 26px 22px;
+      }
+      .bungkus {
+        height: 208px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-align: center;
+        font:
+          700 27px/0.95 'Rokkitt',
+          serif;
+      }
+      .bungkus i {
+        font:
+          700 13px/1.2 'Karla',
+          sans-serif;
+        border-block: 1px solid;
+        padding: 5px 0;
+      }
+      .nm {
+        font-weight: 700;
+        margin-top: 9px;
+        line-height: 1.25;
+      }
+      aside {
+        background: #f3ece2;
+        padding: 28px;
+        min-height: 717px;
+      }
+      aside h2 {
+        font:
+          700 25px/1 'Rokkitt',
+          serif;
+        margin-bottom: 14px;
+      }
+      .it {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        border-top: 1px solid #cbb9a3;
+        padding: 12px 0;
+      }
+      .it small {
+        display: block;
+        font-size: 15px;
+        color: #6a5444;
+      }
+      .tot {
+        border-top: 3px solid #2a1a12;
+        font-weight: 700;
+        font-size: 20px;
+      }
+      .btn {
+        display: block;
+        background: #7a1f1a;
+        color: #fff;
+        text-align: center;
+        font-weight: 700;
+        padding: 14px;
+        margin: 14px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="merek">Poci Tegal</span>
+      <nav>
+        <span>Teh</span><span>Camilan</span><span>Paket oleh-oleh</span><span>Cek pesanan</span>
+      </nav>
+      <b>Keranjang (3)</b>
+    </header>
+    <main>
+      <section class="kat">
+        <h1>Teh dan camilan khas Tegal</h1>
+        <div class="grid">
+          <div>
+            <div class="bungkus" style="background: #1f5b3a; color: #fbe9b0">
+              <i>Teh wangi</i>Melati Poci<i>Isi 80 gram</i>
+            </div>
+            <p class="nm">Teh Melati Poci</p>
+            <p>Rp 9.500</p>
+          </div>
+          <div>
+            <div class="bungkus" style="background: #7a1f1a; color: #fff">
+              <i>Teh hitam</i>Tubruk Kental<i>Isi 100 gram</i>
+            </div>
+            <p class="nm">Teh Tubruk Kental</p>
+            <p>Rp 11.000</p>
+          </div>
+          <div>
+            <div class="bungkus" style="background: #f0b429; color: #3b1d0c">
+              <i>Teh hijau</i>Pucuk Pagi<i>Isi 50 gram</i>
+            </div>
+            <p class="nm">Teh Hijau Pucuk Pagi</p>
+            <p>Rp 14.000</p>
+          </div>
+          <div>
+            <div class="bungkus" style="background: #dfe7ea; color: #1d3d4f">
+              <i>Pemanis</i>Gula Batu<i>Isi 250 gram</i>
+            </div>
+            <p class="nm">Gula Batu Kristal</p>
+            <p>Rp 12.500</p>
+          </div>
+          <div>
+            <div class="bungkus" style="background: #d9531e; color: #fff">
+              <i>Camilan</i>Pilus Pedas<i>Isi 200 gram</i>
+            </div>
+            <p class="nm">Pilus Pedas</p>
+            <p>Rp 10.000</p>
+          </div>
+          <div>
+            <div class="bungkus" style="background: #1d3d4f; color: #f0d9a8">
+              <i>Camilan</i>Kacang Bogares<i>Isi 250 gram</i>
+            </div>
+            <p class="nm">Kacang Bogares</p>
+            <p>Rp 18.000</p>
+          </div>
+          <div>
+            <div class="bungkus" style="background: #f6e3c5; color: #7a1f1a">
+              <i>Camilan</i>Kerupuk Antor<i>Isi 300 gram</i>
+            </div>
+            <p class="nm">Kerupuk Antor</p>
+            <p>Rp 13.000</p>
+          </div>
+          <div>
+            <div class="bungkus" style="background: #4a2c6d; color: #fff">
+              <i>Paket</i>Oleh-oleh Lengkap<i>5 macam</i>
+            </div>
+            <p class="nm">Paket Oleh-oleh</p>
+            <p>Rp 62.000</p>
+          </div>
+        </div>
+      </section>
+      <aside>
+        <h2>Keranjang</h2>
+        <div class="it">
+          <p>Teh Melati Poci<small>2 bungkus</small></p>
+          <b>19.000</b>
+        </div>
+        <div class="it">
+          <p>Kacang Bogares<small>1 bungkus</small></p>
+          <b>18.000</b>
+        </div>
+        <div class="it">
+          <p>Ongkos kirim<small>Kota Tegal</small></p>
+          <b>8.000</b>
+        </div>
+        <div class="it tot">
+          <p>Total</p>
+          <span>Rp 45.000</span>
+        </div>
+        <span class="btn">Lanjut ke pembayaran</span>
+        <p>Konfirmasi pesanan dikirim ke WhatsApp Anda.</p>
+      </aside>
+    </main>
+  </body>
+</html>

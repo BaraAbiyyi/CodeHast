@@ -1,0 +1,279 @@
+<!doctype html>
+<!-- Sumber foto produk Poci Tegal: kemasan 3D dirender dengan three.js. Panggil window.shoot(nama, lebar, tinggi). -->
+<html lang="id">
+  <body style="margin: 0; background: #ddd">
+    <script type="importmap">
+      { "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }
+    </script>
+    <script type="module">
+      import * as THREE from 'three';
+      import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+      import { TeapotGeometry } from 'three/addons/geometries/TeapotGeometry.js';
+      import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
+      renderer.toneMapping = THREE.NeutralToneMapping;
+      document.body.append(renderer.domElement);
+      const environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+
+      function texture(width, height, draw) {
+        const canvas = Object.assign(document.createElement('canvas'), { width, height });
+        draw(canvas.getContext('2d'), width, height);
+        const map = new THREE.CanvasTexture(canvas);
+        map.colorSpace = THREE.SRGBColorSpace;
+        map.anisotropy = 8;
+        return map;
+      }
+
+      const text = (c, value, x, y, font, color) => {
+        c.font = font;
+        c.fillStyle = color;
+        c.textAlign = 'center';
+        c.fillText(value, x, y);
+      };
+
+      function jasmine(c, x, y, r) {
+        for (let i = 0; i < 5; i++) {
+          c.save();
+          c.translate(x, y);
+          c.rotate((i * Math.PI * 2) / 5);
+          c.beginPath();
+          c.ellipse(0, -r * 0.62, r * 0.3, r * 0.6, 0, 0, 7);
+          c.fillStyle = '#fffdf4';
+          c.fill();
+          c.strokeStyle = '#d9cfae';
+          c.lineWidth = r * 0.03;
+          c.stroke();
+          c.restore();
+        }
+        c.beginPath();
+        c.arc(x, y, r * 0.17, 0, 7);
+        c.fillStyle = '#e0a92e';
+        c.fill();
+      }
+
+      function leaf(c, x, y, size, angle, color) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(angle);
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.quadraticCurveTo(size * 0.5, -size * 0.4, size, 0);
+        c.quadraticCurveTo(size * 0.5, size * 0.4, 0, 0);
+        c.fillStyle = color;
+        c.fill();
+        c.restore();
+      }
+
+      /** Label depan. `art` menggambar isi khas tiap produk di tengah label. */
+      function label({ paper, ink, band, name, sub, weight, art }) {
+        return texture(700, 1000, (c, w, h) => {
+          c.fillStyle = paper;
+          c.fillRect(0, 0, w, h);
+          c.strokeStyle = ink;
+          c.lineWidth = 5;
+          c.strokeRect(38, 38, w - 76, h - 76);
+          text(c, 'POCI TEGAL', w / 2, 122, '700 54px Rokkitt', ink);
+          art(c, w, h);
+          c.fillStyle = band;
+          c.fillRect(0, 610, w, 220);
+          text(c, name, w / 2, 712, '700 92px Rokkitt', '#fff8e6');
+          text(c, sub, w / 2, 786, '400 44px Karla', '#fff8e6');
+          text(c, weight, w / 2, 912, '700 42px Karla', ink);
+        });
+      }
+
+      const labels = {
+        melati: () =>
+          label({
+            paper: '#f3e6c4', ink: '#6d1f1a', band: '#7a1f1a', name: 'Teh Melati', sub: 'Teh wangi seduh', weight: '40 gram',
+            art: (c) => {
+              for (const [x, y, a] of [[330, 390, -2.7], [370, 390, -0.4], [340, 410, 2.6], [370, 420, 0.6]]) leaf(c, x, y, 210, a, '#3f6b3c');
+              jasmine(c, 265, 350, 105);
+              jasmine(c, 440, 330, 92);
+              jasmine(c, 360, 465, 112);
+            },
+          }),
+        kacang: () =>
+          label({
+            paper: '#f6e7cf', ink: '#8a3a12', band: '#c4541a', name: 'Kacang', sub: 'Bogares, sangrai pasir', weight: '150 gram',
+            art: (c) => {
+              for (const [x, y, a] of [[220, 300, 0.5], [430, 260, -0.4], [330, 400, 0.1], [510, 420, 0.9], [200, 480, -0.7], [400, 520, -0.2]]) {
+                c.save();
+                c.translate(x, y);
+                c.rotate(a);
+                c.fillStyle = '#c98f4e';
+                c.strokeStyle = '#9a6227';
+                c.lineWidth = 5;
+                c.beginPath();
+                c.ellipse(-42, 0, 54, 42, 0, 0, 7);
+                c.ellipse(46, 0, 50, 38, 0, 0, 7);
+                c.fill();
+                c.beginPath();
+                for (let i = -70; i <= 70; i += 28) { c.moveTo(i, -26); c.lineTo(i + 6, 26); }
+                c.stroke();
+                c.restore();
+              }
+            },
+          }),
+        pilus: () =>
+          label({
+            paper: '#fbe9a8', ink: '#7a2a12', band: '#b3261e', name: 'Pilus', sub: 'Pedas daun jeruk', weight: '100 gram',
+            art: (c) => {
+              for (let i = 0; i < 34; i++) {
+                const x = 160 + ((i * 97) % 390);
+                const y = 220 + ((i * 61) % 320);
+                c.beginPath();
+                c.arc(x, y, 30, 0, 7);
+                c.fillStyle = ['#d9913c', '#e3a24b', '#c97e2c'][i % 3];
+                c.fill();
+                c.lineWidth = 3;
+                c.strokeStyle = '#a5611c';
+                c.stroke();
+              }
+              leaf(c, 210, 330, 150, 0.4, '#3c7a3a');
+              leaf(c, 420, 450, 140, -0.7, '#3c7a3a');
+            },
+          }),
+        tubruk: () =>
+          label({
+            paper: '#e9dcc0', ink: '#2f4a34', band: '#2f4a34', name: 'Teh Tubruk', sub: 'Kental, daun kasar', weight: '80 gram',
+            art: (c) => {
+              for (let i = 0; i < 9; i++) leaf(c, 350, 500, 260, -Math.PI + (i * Math.PI) / 8, i % 2 ? '#47704a' : '#5d8a57');
+            },
+          }),
+      };
+
+      const paperMaterial = (map, color = '#ffffff') =>
+        new THREE.MeshPhysicalMaterial({ map, color, roughness: 0.52, clearcoat: 0.18, clearcoatRoughness: 0.5 });
+
+      /** Kotak karton dengan label di sisi depan dan warna merek di sisi lain. */
+      function carton(map, side, [w, h, d]) {
+        const group = new THREE.Group();
+        const body = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 4, 0.018), paperMaterial(null, side));
+        const front = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.03, h - 0.03), paperMaterial(map));
+        front.position.z = d / 2 + 0.002;
+        group.add(body, front);
+        group.position.y = h / 2;
+        return group;
+      }
+
+      /** Kantong berdiri: tebal di bawah, menipis ke segel atas, dengan kerutan halus. */
+      function pouch(map, back, [w, h, d]) {
+        const make = (sign, material) => {
+          const geometry = new THREE.PlaneGeometry(w, h, 80, 110);
+          const p = geometry.attributes.position;
+          for (let i = 0; i < p.count; i++) {
+            const u = (p.getX(i) / w) * 2;
+            const v = Math.max(0, p.getY(i) / h + 0.5);
+            const across = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 2.6)), 0.6);
+            const along = Math.pow(Math.max(0, 1 - Math.pow(v / 0.9, 2.4)), 0.7) * Math.min(1, 0.72 + v * 1.6);
+            const crease = Math.sin(u * 13 + v * 5) * 0.006 * (1 - across) + Math.sin(u * 22) * 0.004 * Math.max(0, v - 0.7);
+            p.setZ(i, sign * (across * along * d * 0.5 + 0.004) + crease);
+            p.setX(i, p.getX(i) * (1 - 0.05 * across * along * (1 - Math.abs(u))));
+          }
+          geometry.computeVertexNormals();
+          return new THREE.Mesh(geometry, material);
+        };
+        const group = new THREE.Group();
+        const glossy = (m, color = '#ffffff') =>
+          new THREE.MeshPhysicalMaterial({ map: m, color, roughness: 0.34, clearcoat: 0.5, clearcoatRoughness: 0.3, side: THREE.DoubleSide });
+        group.add(make(1, glossy(map)), make(-1, glossy(null, back)));
+        group.position.y = h / 2;
+        return group;
+      }
+
+      const place = (object, x, z, turn) => {
+        object.position.x = x;
+        object.position.z = z;
+        object.rotation.y = turn;
+        return object;
+      };
+
+      /** Warna kertas latar tiap foto. */
+      const backdrops = { pesanan: '#ffcf00', melati: '#ffcf00', pilus: '#3560d8', kacang: '#f3f1ec', oleh: '#e2460f', tubruk: '#f3a11f' };
+
+      const teapot = (color, x, y, z, turn) => {
+        const mesh = new THREE.Mesh(
+          new TeapotGeometry(0.44, 24),
+          new THREE.MeshPhysicalMaterial({ color, roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.2, side: THREE.DoubleSide }),
+        );
+        mesh.position.set(x, y, z);
+        mesh.rotation.set(0.12, turn, 0);
+        return mesh;
+      };
+
+      const products = {
+        poci: () => [teapot('#ff8a00', 0.42, 1.08, -0.7, 0.5), teapot('#ffd400', -0.28, 0.58, 0.2, 0.3)],
+        melati: () => [place(carton(labels.melati(), '#7a1f1a', [0.98, 1.4, 0.5]), 0, 0, -0.42)],
+        kacang: () => [place(pouch(labels.kacang(), '#c4541a', [1.02, 1.46, 0.5]), 0, 0, -0.25)],
+        pilus: () => [place(pouch(labels.pilus(), '#b3261e', [1.02, 1.46, 0.46]), 0, 0, 0.25)],
+        tubruk: () => [place(pouch(labels.tubruk(), '#2f4a34', [1.02, 1.46, 0.5]), 0, 0, -0.2)],
+        oleh: () => [
+          place(carton(labels.melati(), '#7a1f1a', [0.8, 1.14, 0.42]), -0.46, -0.12, 0.3),
+          place(pouch(labels.pilus(), '#b3261e', [0.84, 1.2, 0.4]), 0.42, 0.16, -0.28),
+        ],
+        pesanan: () => [
+          place(carton(labels.melati(), '#7a1f1a', [0.98, 1.4, 0.5]), -0.98, -0.42, 0.34),
+          place(carton(labels.melati(), '#7a1f1a', [0.98, 1.4, 0.5]), -0.1, 0.06, 0.16),
+          place(pouch(labels.kacang(), '#c4541a', [1.0, 1.42, 0.5]), 0.98, 0.18, -0.3),
+        ],
+      };
+
+      window.shoot = async (name, width, height) => {
+        await Promise.all(['700 54px Rokkitt', '400 44px Karla', '700 42px Karla'].map((f) => document.fonts.load(f)));
+        renderer.setPixelRatio(1);
+        renderer.setSize(width, height);
+        const scene = new THREE.Scene();
+        const isCutout = name === 'poci';
+        if (!isCutout) scene.background = new THREE.Color(backdrops[name]);
+        scene.environment = environment;
+        scene.environmentIntensity = 0.5;
+
+        // Kertas latar studio yang melengkung dari lantai ke dinding.
+        const curve = [];
+        for (let i = 0; i <= 20; i++) {
+          const a = (i / 20) * (Math.PI / 2);
+          curve.push([-2.4 - Math.sin(a) * 1.6, 1.6 - Math.cos(a) * 1.6]);
+        }
+        const profile = [[5, 0], ...curve, [-4, 8]];
+        const sweep = new THREE.PlaneGeometry(24, 1, 1, profile.length - 1);
+        profile.forEach(([z, y], row) => {
+          for (const col of [0, 1]) sweep.attributes.position.setXYZ(row * 2 + col, col ? 12 : -12, y, z);
+        });
+        sweep.computeVertexNormals();
+        const floor = new THREE.Mesh(sweep, new THREE.MeshStandardMaterial({ color: backdrops[name] ?? '#ffffff', roughness: 0.95, side: THREE.DoubleSide }));
+        floor.receiveShadow = true;
+        if (!isCutout) scene.add(floor);
+
+        const key = new THREE.DirectionalLight('#fff2df', 2.6);
+        key.position.set(-3.4, 5, 3.6);
+        key.castShadow = true;
+        key.shadow.mapSize.set(2048, 2048);
+        key.shadow.radius = 9;
+        key.shadow.blurSamples = 20;
+        key.shadow.bias = -0.0006;
+        key.shadow.normalBias = 0.02;
+        Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3 });
+        scene.add(key);
+
+        for (const item of products[name]()) {
+          item.traverse((o) => {
+            o.castShadow = true;
+            o.receiveShadow = true;
+          });
+          scene.add(item);
+        }
+        const wide = name === 'pesanan';
+        const camera = new THREE.PerspectiveCamera(wide ? 24.5 : isCutout ? 27 : 20, width / height, 0.1, 50);
+        camera.position.set(0.25, 1.55, wide ? 5 : 4.6);
+        camera.lookAt(0.02, wide ? 0.68 : 0.7, 0);
+        renderer.render(scene, camera);
+        return true;
+      };
+      window.ready = true;
+    </script>
+  </body>
+</html>

@@ -2,28 +2,22 @@
 interface Props {
   id?: string;
   class?: string;
-  surface?: boolean;
-  spacing?: 'sm' | 'md' | 'lg';
+  title?: string;
 }
 
-const { id, class: className = '', surface = false, spacing = 'md' } = Astro.props;
-
-const spaceClass = {
-  sm: 'py-10 sm:py-12',
-  md: 'py-14 sm:py-20',
-  lg: 'py-16 sm:py-24',
-}[spacing];
+const { id, class: className = '', title } = Astro.props;
 ---
 
-<section
-  id={id}
-  class:list={[
-    spaceClass,
-    surface ? 'bg-[#121212] border-y border-white/[0.06]' : 'bg-[var(--bg)]',
-    className,
-  ]}
->
+<section id={id} class:list={['py-10 sm:py-14', className]}>
   <div class="container-page">
+    {
+      title && (
+        <div class="mb-7 max-w-[42rem] space-y-2">
+          <h2>{title}</h2>
+          <slot name="intro" />
+        </div>
+      )
+    }
     <slot />
   </div>
 </section>

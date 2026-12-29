@@ -1,0 +1,256 @@
+---
+import FindingBadge from '@/components/security/FindingBadge.astro';
+import SecurityIcon from '@/components/security/SecurityIcon.astro';
+
+const order = [
+  { label: 'Penerima', value: 'Rina A.' },
+  { label: 'Alamat', value: 'Jl. Melati 14, Tegal' },
+  { label: 'Telepon', value: '0812 0000 0000' },
+];
+---
+
+<section class="band section-space" aria-labelledby="before-after-title">
+  <div
+    class="container-page grid items-center gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16"
+  >
+    <div class="copy">
+      <h2 id="before-after-title">Celah yang tidak memunculkan pesan galat</h2>
+      <p class="mt-3 text-[var(--muted)]">
+        Di simulasi toko Distro Kita, Budi bisa membuka pesanan milik Rina. Tidak ada pesan galat,
+        jadi celah seperti ini mudah terlewat.
+      </p>
+      <p class="mt-3 text-[var(--muted)]">
+        Laporan kami menuliskan celahnya, tingkat risikonya, dan cara menutupnya.
+      </p>
+      <a href="/portofolio/pentest-distro-kita" class="text-link text-link-block mt-2">
+        Baca laporan simulasinya
+      </a>
+    </div>
+
+    <figure>
+      <div class="compare" id="before-after">
+        <div class="bar">
+          <SecurityIcon name="bug" />
+          <b>Pesanan orang lain bisa dibuka</b>
+          <FindingBadge value="Tinggi" />
+        </div>
+        <div class="sub">
+          <span>Halaman <code>/pesanan/1042</code></span>
+          <span>Masuk sebagai <code>Budi</code></span>
+        </div>
+        <div class="panes">
+          <div class="pane before">
+            <div class="half">
+              <p class="state"><FindingBadge value="Belum ditutup" /></p>
+              <dl>
+                {
+                  order.map((row) => (
+                    <div>
+                      <dt>{row.label}</dt>
+                      <dd>{row.value}</dd>
+                    </div>
+                  ))
+                }
+              </dl>
+            </div>
+          </div>
+          <div class="pane after">
+            <div class="half ml-auto">
+              <p class="state"><FindingBadge value="Tertutup" /></p>
+              <p class="text-lg font-semibold">Pesanan tidak ditemukan</p>
+              <p class="mt-1 text-[var(--muted)]">Server memeriksa pemilik pesanan lebih dulu.</p>
+            </div>
+          </div>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Geser untuk membandingkan sebelum dan sesudah celah ditutup"
+          />
+          <span class="handle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path
+                d="M7.5 6L3.5 10L7.5 14M12.5 6L16.5 10L12.5 14"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path>
+            </svg>
+          </span>
+        </div>
+      </div>
+      <figcaption class="mt-3 text-[15px] text-[var(--muted)]">
+        Geser untuk membandingkan. Data pada contoh ini fiktif.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  import '@/scripts/before-after';
+</script>
+
+<style>
+  .band {
+    background-color: var(--mist);
+  }
+
+  .copy {
+    order: 1;
+  }
+
+  .compare {
+    overflow: hidden;
+    border: 1px solid #e5e5e5;
+    border-radius: 14px;
+    background-color: #ffffff;
+    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.18);
+  }
+
+  .bar,
+  .sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid #e5e5e5;
+    gap: 0.5rem 0.625rem;
+  }
+
+  .bar b {
+    margin-right: 0.25rem;
+    font-weight: 600;
+  }
+
+  .sub {
+    justify-content: space-between;
+    padding-block: 0.625rem;
+    color: #525252;
+    font-size: 0.9375rem;
+  }
+
+  code {
+    padding: 0.1em 0.45em;
+    border-radius: 6px;
+    background-color: #f5f5f5;
+    color: #0a0a0a;
+    font-family: inherit;
+    font-weight: 500;
+  }
+
+  .panes {
+    position: relative;
+    display: grid;
+  }
+
+  .pane {
+    display: flex;
+    grid-area: 1 / 1;
+    min-height: 300px;
+    align-items: center;
+    background-color: #ffffff;
+  }
+
+  .after {
+    background-color: #fafafa;
+    clip-path: inset(0 0 0 50%);
+  }
+
+  .half {
+    width: 50%;
+    padding: 1.5rem 1.75rem;
+  }
+
+  .state {
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+
+  dl > div + div {
+    margin-top: 0.625rem;
+  }
+
+  dt {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  dd {
+    font-weight: 500;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+
+  /* Mengikuti jari satu banding satu, jadi tanpa transisi. */
+  .handle {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform: translateX(50%);
+  }
+
+  .handle::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -1px;
+    width: 2px;
+    background-color: #171717;
+    content: '';
+  }
+
+  .handle svg {
+    position: absolute;
+    bottom: 1rem;
+    left: -20px;
+    width: 40px;
+    height: 40px;
+    padding: 9px;
+    border-radius: 999px;
+    background-color: #171717;
+    color: #ffffff;
+    box-shadow: var(--shadow-button);
+    transition: transform 160ms var(--ease-out);
+  }
+
+  input:active + .handle svg {
+    transform: scale(0.95);
+  }
+
+  input:focus-visible + .handle svg {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 1023px) {
+    .copy {
+      order: 0;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .half {
+      padding: 1.25rem 1rem 4.5rem;
+    }
+
+    .pane {
+      align-items: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    input:active + .handle svg {
+      transform: none;
+    }
+  }
+</style>

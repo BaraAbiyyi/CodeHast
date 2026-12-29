@@ -52,7 +52,7 @@ export const faqItems: FaqItem[] = [
   {
     question: 'Bagaimana pembayaran dan revisi?',
     answer:
-      'Skema pembayaran disepakati di awal sebelum pengerjaan dimulai, yaitu [ISI: skema DP, usulan DP 50% dan pelunasan saat serah terima]. Untuk menjaga jadwal pengerjaan tetap tepat waktu, perubahan tampilan diberikan sesuai kuota revisi yaitu [ISI: jumlah revisi minor] sebelum masuk tahap finalisasi.',
+      'Skema pembayaran disepakati di awal sebelum pengerjaan dimulai dan ditulis di penawaran. Untuk menjaga jadwal pengerjaan tetap tepat waktu, perubahan tampilan diberikan sesuai kuota revisi yang tertulis di penawaran sebelum masuk tahap finalisasi.',
   },
   {
     question: 'Apakah CodeHast bisa mengerjakan dari luar Tegal?',

@@ -2,7 +2,7 @@
 
 Website resmi **CodeHast**, usaha jasa mahasiswa Teknik Informatika (Eko Saputro & Bara Abiyyi Muslimin) di Kota Tegal untuk **Pembuatan Website** dan **Penetration Testing Website**.
 
-Dibangun dengan **Astro 5** (output statis), **Tailwind CSS v4**, **TypeScript strict**, font self-hosted (`@fontsource-variable/plus-jakarta-sans`), tanpa permintaan jaringan pihak ketiga saat halaman dimuat, serta header keamanan ketat (`public/_headers`).
+Dibangun dengan **Astro 5** (output statis), **Tailwind CSS v4**, **TypeScript strict**, font self-hosted (`@fontsource-variable/geist`), tanpa permintaan jaringan pihak ketiga saat halaman dimuat, serta header keamanan ketat (`public/_headers`).
 
 ## Menjalankan Secara Lokal
 
@@ -55,7 +55,7 @@ Seluruh konten dipisahkan dari kode tata letak agar mudah diperbarui:
 - **Daftar FAQ:** `src/data/faq.ts`
 - **Portofolio / studi kasus:** berkas Markdown di `src/content/projects/*.md`
 - **Artikel blog:** berkas Markdown di `src/content/articles/*.md`
-- **Ilustrasi mockup & aset visual:** `public/img/portofolio/*.svg`, `public/img/hero-mockup.svg`, `src/assets/logo.svg`, dan `public/favicon.svg`
+- **Ilustrasi mockup & aset visual:** `public/img/portofolio/*.webp` (sumber di `design/demo/`), `src/assets/logo.svg`, dan `public/favicon.svg`
 
 ## Deploy ke Cloudflare Pages atau Netlify
 

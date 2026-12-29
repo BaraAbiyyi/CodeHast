@@ -1,0 +1,130 @@
+---
+import { getPackageById } from '@/data/packages';
+import { formatRupiah } from '@/data/site';
+
+const items = ['website-business', 'pentest-basic'].map((id) => {
+  const pkg = getPackageById(id);
+  if (!pkg) throw new Error(`Paket ${id} untuk contoh penawaran tidak ditemukan`);
+  return pkg;
+});
+const total = items.reduce((sum, pkg) => sum + pkg.harga, 0);
+---
+
+<div
+  class="sheet"
+  role="img"
+  aria-label={`Contoh lembar penawaran: Website Business dan Uji Basic, total ${formatRupiah(total)}.`}
+>
+  <p class="title">Penawaran <span>Contoh</span></p>
+  <dl class="meta">
+    <div>
+      <dt>Untuk</dt>
+      <dd>Usaha Anda</dd>
+    </div>
+    <div>
+      <dt>Disiapkan</dt>
+      <dd>CodeHast, Tegal</dd>
+    </div>
+  </dl>
+  {
+    items.map((pkg) => (
+      <div class="line">
+        <p>
+          <b>
+            {pkg.kategori === 'website' ? 'Website' : 'Uji'} {pkg.nama}
+          </b>
+          <span>{pkg.durasi}</span>
+        </p>
+        <b>{formatRupiah(pkg.harga)}</b>
+        <p class="scope">{pkg.fitur.slice(0, 3).join(', ')}</p>
+      </div>
+    ))
+  }
+  <p class="total">
+    <span>Total</span>{formatRupiah(total)}
+  </p>
+</div>
+
+<style>
+  .sheet {
+    max-width: 34rem;
+    padding: 2rem 2.25rem 2.5rem;
+    border-radius: 10px 10px 0 0;
+    background-color: #ffffff;
+    box-shadow: var(--shadow-lifted);
+    color: #0f1b30;
+  }
+
+  .title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: 1.625rem;
+    font-weight: 620;
+    letter-spacing: -0.035em;
+  }
+
+  .title span,
+  dt,
+  .line span,
+  .scope {
+    color: #52617a;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .meta {
+    display: flex;
+    gap: 2.5rem;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .line {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 1rem;
+    padding-block: 0.9rem;
+    border-top: 1px solid #dfe5ee;
+  }
+
+  .line b {
+    font-weight: 600;
+  }
+
+  .line span {
+    margin-left: 0.5rem;
+  }
+
+  .scope {
+    grid-column: 1 / -1;
+    line-height: 1.45;
+  }
+
+  .total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 2px solid #0f1b30;
+    font-size: 1.625rem;
+    font-weight: 620;
+    letter-spacing: -0.035em;
+  }
+
+  .total span {
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  @media (max-width: 479px) {
+    .sheet {
+      padding: 1.5rem 1.25rem 2rem;
+    }
+
+    .line span {
+      display: block;
+      margin-left: 0;
+    }
+  }
+</style>

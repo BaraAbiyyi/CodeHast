@@ -41,7 +41,6 @@ const organizationSchema = {
     addressLocality: 'Kota Tegal',
     addressRegion: 'Jawa Tengah',
     addressCountry: 'ID',
-    streetAddress: site.officeAddress,
   },
   areaServed: [
     { '@type': 'City', name: 'Kota Tegal' },
@@ -63,7 +62,7 @@ const schemas = [organizationSchema, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalUrl} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<meta name="theme-color" content="#0D0D0D" />
+<meta name="theme-color" content="#0a1424" />
 
 {
   noindex ? (

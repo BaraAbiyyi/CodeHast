@@ -19,7 +19,7 @@ teknologi:
   - 'Hosting Statis'
 durasi: '±5 hari kerja'
 hasilTarget: 'Target rancangan: informasi menu dan lokasi mudah ditemukan di Google serta pelanggan dapat memesan dengan satu klik tanpa menunggu balasan chat manual.'
-gambar: '/img/portofolio/bahari-rasa.svg'
+gambar: '/img/portofolio/bahari-rasa.webp'
 tanggal: '2026-12-01'
 urut: 1
 ---

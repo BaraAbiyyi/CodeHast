@@ -1,0 +1,45 @@
+---
+interface Props {
+  parent?: { label: string; href: string };
+}
+
+const { parent } = Astro.props;
+const hasVisual = Astro.slots.has('visual');
+---
+
+<section class="page-hero on-ink">
+  <div
+    class:list={[
+      'container-page py-14 sm:py-20',
+      hasVisual && 'grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]',
+    ]}
+  >
+    <div class="min-w-0">
+      {
+        parent && (
+          <a href={parent.href} class="text-link text-link-block mb-3">
+            {parent.label}
+          </a>
+        )
+      }
+      <slot />
+    </div>
+    {
+      hasVisual && (
+        <div class="min-w-0">
+          <slot name="visual" />
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    background-image: radial-gradient(
+      60rem 26rem at 88% 120%,
+      rgb(36 97 245 / 0.32),
+      transparent 70%
+    );
+  }
+</style>

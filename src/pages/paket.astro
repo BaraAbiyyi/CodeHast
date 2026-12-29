@@ -1,11 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Section from '@/components/ui/Section.astro';
-import Card from '@/components/ui/Card.astro';
-import Button from '@/components/ui/Button.astro';
-import Badge from '@/components/ui/Badge.astro';
-import PackageCard from '@/components/PackageCard.astro';
+import PageHero from '@/components/layout/PageHero.astro';
 import PackageTable from '@/components/PackageTable.astro';
+import FaqSection from '@/components/marketing/FaqSection.astro';
+import PricingPlans from '@/components/marketing/PricingPlans.astro';
 import CostEstimator from '@/components/CostEstimator.astro';
 import { websitePackages, pentestPackages, combinedOffering, generalTerms } from '@/data/packages';
 import { site } from '@/data/site';
@@ -25,183 +24,113 @@ const jsonLd = {
   description="Daftar harga lengkap pembuatan website (mulai Rp 1.500.000), penetration testing (mulai Rp 2.000.000), paket gabungan, dan kalkulator estimasi."
   jsonLd={jsonLd}
 >
+  <PageHero>
+    <h1>Paket dan harga</h1>
+    <p class="lead mt-5">
+      Pilih paket pembuatan website atau penetration testing sesuai skala usaha Anda. Semua biaya
+      disampaikan terbuka sejak awal.
+    </p>
+  </PageHero>
   <Section>
-    <div class="max-w-3xl space-y-4">
-      <Badge variant="accent">Harga Transparan</Badge>
-      <h1>Paket &amp; Harga Layanan CodeHast</h1>
-      <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
-        Pilih paket pembuatan website atau penetration testing sesuai skala usaha Anda. Semua biaya
-        disampaikan secara terbuka sejak awal.
+    <PricingPlans />
+  </Section>
+  <Section>
+    <div
+      role="group"
+      aria-label="Filter kategori paket"
+      class="mt-6 flex flex-wrap gap-2"
+      id="package-tabs"
+    >
+      <button type="button" class="filter-button" aria-pressed="true" data-tab-target="all">
+        Semua paket
+      </button>
+      <button type="button" class="filter-button" aria-pressed="false" data-tab-target="website">
+        Website
+      </button>
+      <button type="button" class="filter-button" aria-pressed="false" data-tab-target="pentest">
+        Pentest
+      </button>
+      <button type="button" class="filter-button" aria-pressed="false" data-tab-target="gabungan">
+        Gabungan
+      </button>
+    </div>
+
+    <div id="website" data-package-panel="website" class="mt-14 scroll-mt-24">
+      <h2>Isi paket website</h2>
+      <p class="mt-2 mb-6 max-w-[42rem] text-[17px] text-[var(--muted)]">
+        Seluruh paket website sudah termasuk HTTPS (SSL), pelatihan singkat pengelolaan, dan garansi
+        perbaikan 14 hari.
       </p>
-
-      <div
-        role="tablist"
-        aria-label="Filter kategori paket"
-        class="flex flex-wrap gap-2 pt-2"
-        id="package-tabs"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected="true"
-          data-tab-target="all"
-          class="min-h-[44px] rounded-[12px] border border-[var(--accent)] bg-[var(--info-bg)] px-4 py-2 text-sm font-semibold text-[var(--accent)] cursor-pointer"
-        >
-          Semua Paket
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-tab-target="website"
-          class="min-h-[44px] rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--text)] hover:bg-[var(--bg)] cursor-pointer"
-        >
-          Website
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-tab-target="pentest"
-          class="min-h-[44px] rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--text)] hover:bg-[var(--bg)] cursor-pointer"
-        >
-          Pentest
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-tab-target="gabungan"
-          class="min-h-[44px] rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--text)] hover:bg-[var(--bg)] cursor-pointer"
-        >
-          Gabungan
-        </button>
-      </div>
+      <PackageTable caption="Perbandingan paket pembuatan website" items={websitePackages} />
     </div>
 
-    <!-- Website section -->
-    <div id="website" data-package-panel="website" class="mt-10 space-y-8">
+    <div id="pentest" data-package-panel="pentest" class="mt-16 scroll-mt-24">
+      <h2>Isi paket uji keamanan</h2>
+      <p class="mt-2 mb-6 max-w-[42rem] text-[17px] text-[var(--muted)]">
+        Dilakukan hanya setelah surat perjanjian, izin pengujian tertulis, dan NDA ditandatangani
+        pemilik sistem.
+      </p>
+      <PackageTable caption="Perbandingan paket penetration testing" items={pentestPackages} />
+    </div>
+
+    <div
+      id="gabungan"
+      data-package-panel="gabungan"
+      class="mt-16 grid scroll-mt-24 gap-10 md:grid-cols-2 md:gap-16"
+    >
       <div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-[var(--text)]">Pembuatan Website</h2>
-        <p class="mt-1 text-sm sm:text-base text-[var(--muted)]">
-          Seluruh paket website sudah termasuk HTTPS (SSL), pelatihan singkat pengelolaan, dan
-          garansi perbaikan 14 hari.
-        </p>
+        <h2 class="text-2xl">Website sekaligus pentest</h2>
+        <p class="mt-3">{combinedOffering.description}</p>
+        <p class="mt-2 text-[var(--muted)]">{combinedOffering.discountNote}.</p>
+        <a href="/kontak?layanan=keduanya" class="text-link text-link-block mt-2">
+          Tanya paket gabungan
+        </a>
       </div>
-
-      <div class="grid gap-6 md:grid-cols-3">
-        {
-          websitePackages.map((pkg) => (
-            <PackageCard pkg={pkg} featured={pkg.id === 'website-business'} />
-          ))
-        }
-      </div>
-
-      <PackageTable
-        title="Perbandingan Paket Pembuatan Website"
-        items={websitePackages}
-        type="website"
-      />
-    </div>
-
-    <!-- Pentest section -->
-    <div id="pentest" data-package-panel="pentest" class="mt-14 space-y-8">
       <div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-[var(--text)]">
-          Penetration Testing Website
-        </h2>
-        <p class="mt-1 text-sm sm:text-base text-[var(--muted)]">
-          Dilakukan hanya setelah surat perjanjian, izin pengujian tertulis, dan NDA ditandatangani
-          pemilik sistem.
-        </p>
+        <h2 class="text-2xl">{combinedOffering.lightCheckTitle}</h2>
+        <p class="mt-3">{combinedOffering.lightCheckDescription}</p>
+        <p class="mt-2 text-[var(--muted)]">Biaya: {combinedOffering.lightCheckPrice}</p>
+        <a href="/kontak?layanan=pentest" class="text-link text-link-block mt-2">
+          Ajukan pemeriksaan ringan
+        </a>
       </div>
-
-      <div class="grid gap-6 md:grid-cols-2">
-        {pentestPackages.map((pkg) => <PackageCard pkg={pkg} />)}
-      </div>
-
-      <PackageTable
-        title="Perbandingan Paket Penetration Testing"
-        items={pentestPackages}
-        type="pentest"
-      />
-    </div>
-
-    <!-- Combined section -->
-    <div id="gabungan" data-package-panel="gabungan" class="mt-14 grid gap-6 lg:grid-cols-2">
-      <Card
-        padding="lg"
-        class="border-2 border-[var(--accent)] flex flex-col justify-between gap-4"
-      >
-        <div class="space-y-3">
-          <Badge variant="success">Hemat Paket Gabungan</Badge>
-          <h2 class="text-2xl font-bold text-[var(--primary)]">{combinedOffering.headline}</h2>
-          <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-            {combinedOffering.description}
-          </p>
-          <p class="text-xs sm:text-sm text-[var(--muted)]">
-            Besaran potongan harga gabungan: <strong>{combinedOffering.discountNote}</strong>.
-          </p>
-        </div>
-        <div>
-          <Button href="/kontak?layanan=keduanya" variant="primary"> Tanya paket gabungan </Button>
-        </div>
-      </Card>
-
-      <Card padding="lg" class="flex flex-col justify-between gap-4">
-        <div class="space-y-3">
-          <Badge variant="accent">Penawaran Awal</Badge>
-          <h2 class="text-2xl font-bold text-[var(--primary)]">
-            {combinedOffering.lightCheckTitle}
-          </h2>
-          <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">
-            {combinedOffering.lightCheckDescription}
-          </p>
-          <p class="text-sm font-semibold text-[var(--text)]">
-            Biaya pemeriksaan ringan: {combinedOffering.lightCheckPrice}
-          </p>
-        </div>
-        <div>
-          <Button href="/kontak?layanan=pentest" variant="secondary">
-            Ajukan Pemeriksaan Ringan
-          </Button>
-        </div>
-      </Card>
     </div>
   </Section>
 
-  <!-- Calculator -->
-  <Section surface>
+  <Section id="kalkulator" title="Hitung perkiraan biaya" class="scroll-mt-16">
+    <p slot="intro" class="text-[var(--muted)]">
+      Ini perkiraan awal. Harga final ditentukan setelah konsultasi kebutuhan.
+    </p>
     <CostEstimator />
   </Section>
 
-  <!-- General terms -->
-  <Section>
-    <Card padding="lg">
-      <h2 class="text-2xl font-bold text-[var(--text)]">Ketentuan Umum</h2>
-      <ul class="mt-4 space-y-2.5 text-sm sm:text-base text-[var(--muted)] list-disc pl-5">
-        {generalTerms.map((term) => <li>{term}</li>)}
-      </ul>
-    </Card>
+  <Section title="Ketentuan umum">
+    <ul class="plain-list max-w-[46rem]">
+      {generalTerms.map((term) => <li>{term}</li>)}
+    </ul>
   </Section>
+  <div class="container-page"><hr class="border-[var(--border)]" /></div>
+  <FaqSection
+    title="Soal harga dan pembayaran"
+    questions={[
+      'Apa beda paket Starter, Business, dan E-Commerce?',
+      'Apakah harga sudah termasuk domain dan hosting?',
+      'Bagaimana pembayaran dan revisi?',
+      'Mengapa harga CodeHast terjangkau?',
+    ]}
+  />
 </BaseLayout>
 
 <script>
   const tabButtons = Array.from(
-    document.querySelectorAll<HTMLButtonElement>('#package-tabs [role="tab"]'),
+    document.querySelectorAll<HTMLButtonElement>('#package-tabs [data-tab-target]'),
   );
   const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-package-panel]'));
 
   function applyTab(target: string) {
     tabButtons.forEach((btn) => {
       const active = btn.dataset.tabTarget === target;
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
-      btn.classList.toggle('border-[var(--accent)]', active);
-      btn.classList.toggle('bg-[var(--info-bg)]', active);
-      btn.classList.toggle('text-[var(--accent)]', active);
-      btn.classList.toggle('border-[var(--border)]', !active);
-      btn.classList.toggle('bg-[var(--surface)]', !active);
-      btn.classList.toggle('text-[var(--text)]', !active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
     panels.forEach((panel) => {

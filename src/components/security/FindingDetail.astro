@@ -1,0 +1,152 @@
+---
+import FindingBadge from './FindingBadge.astro';
+import ReportFrame from './ReportFrame.astro';
+import SecurityIcon from './SecurityIcon.astro';
+
+interface Props {
+  class?: string;
+}
+
+const steps = [
+  'Cocokkan pemilik pesanan di server sebelum data dikirim.',
+  'Tolak permintaan dari akun lain dengan jawaban "tidak ditemukan".',
+  'Catat setiap akses yang ditolak.',
+];
+---
+
+<ReportFrame
+  class={Astro.props.class}
+  tab="Temuan 1"
+  path="/uji/distro-kita/1"
+  label="Contoh rincian temuan uji keamanan, simulasi toko Distro Kita: pesanan orang lain bisa dibuka, risiko tinggi, sudah tertutup, beserta langkah perbaikannya. Data contoh."
+>
+  <div class="head">
+    <SecurityIcon name="back" />
+    <p class="title">Pesanan orang lain bisa dibuka</p>
+    <FindingBadge value="Tinggi" />
+    <FindingBadge value="Tertutup" />
+  </div>
+  <div class="cols">
+    <div class="card">
+      <p class="name">Ringkasan</p>
+      <p>
+        Nama, alamat, dan nomor telepon pembeli bisa dilihat akun lain yang sedang masuk, karena
+        server tidak memeriksa pemilik pesanan.
+      </p>
+    </div>
+    <div class="card status">
+      <p class="name">Status</p>
+      <dl>
+        <div><dt>Nomor</dt><dd><span class="chip">#1</span></dd></div>
+        <div><dt>Jenis celah</dt><dd><span class="chip">Kontrol akses</span></dd></div>
+        <div><dt>Halaman</dt><dd><span class="chip">/pesanan/1042</span></dd></div>
+        <div><dt>Uji ulang</dt><dd>Lolos</dd></div>
+      </dl>
+    </div>
+    <div class="card steps">
+      <p class="name">Langkah perbaikan <span class="chip">{steps.length} langkah</span></p>
+      {
+        steps.map((step, index) => (
+          <p class="step">
+            <span class="no">Langkah {index + 1}</span>
+            <span>{step}</span>
+          </p>
+        ))
+      }
+    </div>
+  </div>
+</ReportFrame>
+
+<style>
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-bottom: 1.2em;
+    border-bottom: 1px solid #e5e5e5;
+    gap: 0.6em;
+  }
+
+  .title {
+    margin-right: 0.3em;
+    font-size: 1.15em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .cols {
+    display: grid;
+    align-items: start;
+    margin-top: 1.2em;
+    gap: 0.9em;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+
+  .card {
+    padding: 1.15em 1.25em;
+    border: 1px solid #e5e5e5;
+    border-radius: 1em;
+  }
+
+  .status {
+    grid-row: span 2;
+  }
+
+  .name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.7em;
+    font-weight: 600;
+  }
+
+  .chip,
+  .no {
+    padding: 0.15em 0.6em;
+    border-radius: 0.5em;
+    background-color: #f5f5f5;
+    font-size: 0.9em;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .no {
+    justify-self: start;
+    border: 1px solid #e5e5e5;
+    border-radius: 999px;
+    background-color: transparent;
+  }
+
+  dl div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.65em;
+    border-top: 1px solid #ededed;
+    gap: 0.8em;
+  }
+
+  dt {
+    color: #6b6b6b;
+  }
+
+  .step {
+    display: grid;
+    align-items: start;
+    padding-block: 0.65em;
+    border-top: 1px solid #ededed;
+    gap: 0.9em;
+    grid-template-columns: 5.8em minmax(0, 1fr);
+  }
+
+  @container (max-width: 799px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .status {
+      grid-row: auto;
+      order: 1;
+    }
+  }
+</style>

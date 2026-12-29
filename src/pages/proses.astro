@@ -1,9 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Section from '@/components/ui/Section.astro';
-import Card from '@/components/ui/Card.astro';
-import Badge from '@/components/ui/Badge.astro';
-import Button from '@/components/ui/Button.astro';
+import PageHero from '@/components/layout/PageHero.astro';
 import ProcessSteps from '@/components/ProcessSteps.astro';
 import { site } from '@/data/site';
 
@@ -93,72 +91,44 @@ const jsonLd = {
   description="Tahapan kerja transparan CodeHast dari konsultasi, desain, pengembangan, izin tertulis pentest, hingga serah terima dan penghapusan data."
   jsonLd={jsonLd}
 >
-  <Section>
-    <div class="max-w-3xl space-y-4">
-      <Badge variant="accent">Alur Kerja Jelas</Badge>
-      <h1>Proses Kerja CodeHast</h1>
-      <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
-        Setiap proyek dikerjakan bertahap agar Anda tahu perkembangan pekerjaan dari awal sampai
-        serah terima.
-      </p>
-    </div>
+  <PageHero>
+    <h1>Proses kerja</h1>
+    <p class="lead mt-5">
+      Setiap proyek dikerjakan bertahap agar Anda tahu perkembangan pekerjaan dari awal sampai serah
+      terima.
+    </p>
+  </PageHero>
 
-    <div class="mt-10 space-y-12">
-      <div class="space-y-5">
-        <div>
-          <h2 class="text-2xl font-bold text-[var(--primary)]">1. Alur Pembuatan Website</h2>
-          <p class="mt-1 text-sm sm:text-base text-[var(--muted)]">
-            Dari diskusi kebutuhan hingga website aktif dan siap dikelola sendiri.
-          </p>
-        </div>
-        <ProcessSteps steps={websiteSteps} columns={3} />
-      </div>
-
-      <div class="space-y-5">
-        <div>
-          <h2 class="text-2xl font-bold text-[var(--primary)]">
-            2. Alur Penetration Testing Website
-          </h2>
-          <p class="mt-1 text-sm sm:text-base text-[var(--muted)]">
-            Mengutamakan legalitas izin tertulis, pengujian terkontrol, dan kerahasiaan data klien.
-          </p>
-        </div>
-        <ProcessSteps steps={pentestSteps} columns={4} />
-      </div>
-    </div>
+  <Section title="Membuat website">
+    <p slot="intro" class="text-[var(--muted)]">
+      Dari diskusi kebutuhan hingga website aktif dan siap dikelola sendiri.
+    </p>
+    <ProcessSteps steps={websiteSteps} />
   </Section>
 
-  <Section surface>
-    <Card padding="lg" class="border-2 border-[var(--accent)]">
-      <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
-        <div class="space-y-3 lg:col-span-8">
-          <Badge variant="primary">Komitmen Kerahasiaan</Badge>
-          <h2 class="text-2xl font-bold text-[var(--text)]">
-            Keamanan &amp; Kerahasiaan Data Klien
-          </h2>
-          <ul class="space-y-2 text-sm sm:text-base text-[var(--muted)] list-disc pl-5">
-            <li>
-              Perjanjian kerahasiaan (NDA) dan izin pengujian tertulis ditandatangani sebelum
-              pekerjaan dimulai.
-            </li>
-            <li>
-              Laporan hasil pentest dikirim dalam format <strong>PDF dilindungi kata sandi</strong> melalui
-              saluran terpisah.
-            </li>
-            <li>Akses ke sistem dan dokumen uji dibatasi hanya untuk tim yang menangani proyek.</li>
-            <li>
-              Seluruh berkas pengujian dan bukti sementara dihapus dari perangkat CodeHast setelah
-              proyek selesai.
-            </li>
-          </ul>
-        </div>
-        <div class="flex flex-col gap-3 lg:col-span-4">
-          <Button href="/etika-pengujian" variant="secondary" class="w-full">
-            Baca Etika Pengujian
-          </Button>
-          <Button href="/kontak" variant="primary" class="w-full"> Mulai Konsultasi </Button>
-        </div>
-      </div>
-    </Card>
+  <Section title="Menguji keamanan">
+    <p slot="intro" class="text-[var(--muted)]">
+      Dimulai dari izin tertulis, dilakukan terkontrol, dan data klien dirahasiakan.
+    </p>
+    <ProcessSteps steps={pentestSteps} />
+  </Section>
+
+  <Section title="Kerahasiaan data klien">
+    <ul class="plain-list max-w-[42rem] text-[17px]">
+      <li>
+        Perjanjian kerahasiaan (NDA) dan izin pengujian tertulis ditandatangani sebelum pekerjaan
+        dimulai.
+      </li>
+      <li>
+        Laporan hasil pentest dikirim dalam format <strong>PDF dilindungi kata sandi</strong> melalui
+        saluran terpisah.
+      </li>
+      <li>Akses ke sistem dan dokumen uji dibatasi hanya untuk tim yang menangani proyek.</li>
+      <li>
+        Seluruh berkas pengujian dan bukti sementara dihapus dari perangkat CodeHast setelah proyek
+        selesai.
+      </li>
+    </ul>
+    <a href="/etika-pengujian" class="text-link text-link-block mt-4">Baca Etika Pengujian</a>
   </Section>
 </BaseLayout>
