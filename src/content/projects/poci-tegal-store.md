@@ -19,7 +19,7 @@ teknologi:
   - 'HTTPS & Validasi Input'
 durasi: '±14–21 hari kerja'
 hasilTarget: 'Target rancangan: pesanan tercatat otomatis di panel admin dan pelanggan dapat menyelesaikan pembayaran tanpa chat panjang bolak-balik.'
-gambar: '/img/portofolio/poci-tegal.svg'
+gambar: '/img/portofolio/poci-tegal.webp'
 tanggal: '2026-12-03'
 urut: 3
 ---

@@ -1,0 +1,45 @@
+---
+import Button from '@/components/ui/Button.astro';
+import QuoteSheet from '@/components/mock/QuoteSheet.astro';
+---
+
+<section class="cta" aria-labelledby="cta-title">
+  <div
+    class="container-page grid gap-10 pt-16 sm:pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
+  >
+    <div class="pb-4 lg:pb-24">
+      <h2 id="cta-title" class="max-w-[14em] text-[clamp(2rem,4.4vw,3.25rem)]! leading-[1.08]!">
+        Ceritakan websitenya. Kami hitung biayanya.
+      </h2>
+      <p class="lead mt-5 max-w-[32rem]!">
+        Konsultasi gratis. Anda menerima cakupan kerja, harga, dan perkiraan jadwal sebelum
+        memutuskan apa pun.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Button href="/kontak" size="lg">Minta penawaran</Button>
+        <a href="/paket#kalkulator" class="text-link text-link-block">Hitung sendiri dulu</a>
+      </div>
+    </div>
+    <div class="peek" data-reveal><QuoteSheet /></div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background-image: radial-gradient(
+      48rem 30rem at 78% 110%,
+      rgb(36 97 245 / 0.5),
+      transparent 70%
+    );
+  }
+
+  /* Lembar penawaran terpotong tepi bawah, seolah baru ditarik keluar. */
+  .peek {
+    display: grid;
+    min-width: 0;
+    justify-content: center;
+    align-items: end;
+  }
+</style>

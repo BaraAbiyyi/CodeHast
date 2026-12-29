@@ -1,0 +1,216 @@
+---
+import '@fontsource/federo/latin-400.css';
+import '@fontsource/marcellus/latin-400.css';
+import '@/demo/komunitas-hijau/base.css';
+import '@/demo/komunitas-hijau/sections.css';
+import Leaf from '@/demo/komunitas-hijau/Leaf.astro';
+import { activities, headline, menu, questions, schedule } from '@/demo/komunitas-hijau/content';
+
+const CASE_STUDY = '/portofolio/pentest-komunitas-hijau';
+const RAYS = 20;
+const marquee = ['Tanam', 'Rawat', 'Pilah', 'Panen', 'Tanam', 'Rawat', 'Pilah', 'Panen'];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Komunitas Hijau | Situs demo CodeHast</title>
+    <meta
+      name="description"
+      content="Situs demo buatan CodeHast untuk komunitas lingkungan fiktif di Tegal."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#121212" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip" href="#isi">Langsung ke isi</a>
+    <p class="demo-bar">
+      Situs demo buatan CodeHast. Komunitas dan kegiatannya fiktif.
+      <a href={CASE_STUDY}>Kembali ke studi kasus</a>
+    </p>
+
+    <div class="opening">
+      <header class="top">
+        <a class="brand" href="#isi"><Leaf />Komunitas Hijau</a>
+        <a class="join" href="#ikut">Ikut menanam</a>
+        <button type="button" id="menu-open" aria-haspopup="dialog" aria-label="Buka menu">
+          <span></span><span></span>
+        </button>
+      </header>
+
+      <main id="isi" class="hero">
+        <h1>
+          {
+            headline.map((line, index) => (
+              <span class="line" style={`--i:${index}`}>
+                <span>{line} </span>
+              </span>
+            ))
+          }
+        </h1>
+        <img
+          class="tilted"
+          src="/img/demo/komunitas-hijau/bibit.webp"
+          alt="Ilustrasi deretan bibit di polybag, siap ditanam."
+          width="1000"
+          height="1300"
+        />
+        <svg class="burst" viewBox="-50 -50 100 100" aria-hidden="true">
+          {
+            Array.from({ length: RAYS }, (_, i) => (
+              <path
+                d={`M0 -2.6L${i % 2 ? 36 : 49} 0L0 2.6Z`}
+                transform={`rotate(${(360 / RAYS) * i})`}
+              />
+            ))
+          }
+        </svg>
+        <p class="hero-text">
+          Kami warga biasa yang menanam bakau, memilah sampah, dan merawat kebun kampung. Datang
+          sekali dulu, lihat apakah cocok.
+        </p>
+      </main>
+      <svg class="curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0Q720 200 1440 0V120H0Z"></path>
+      </svg>
+    </div>
+
+    <section class="dark" id="kegiatan" aria-labelledby="kegiatan-judul">
+      <div class="wrap">
+        <div class="split-head">
+          <h2 id="kegiatan-judul">Yang kami kerjakan</h2>
+          <p>Tiga kegiatan rutin. Pilih satu yang paling dekat dengan rumah atau minat Anda.</p>
+        </div>
+        <ul class="stack">
+          {
+            activities.map((item) => (
+              <li>
+                <article>
+                  <img src={item.image} alt={item.alt} width="1600" height="1000" loading="lazy" />
+                  <div class="caption">
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.text}</p>
+                    </div>
+                    <a class="oval" href="#jadwal">
+                      Lihat jadwal<span class="sr-only"> {item.title}</span>
+                    </a>
+                  </div>
+                </article>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <p>{marquee.map((word) => <span>{word}</span>)}</p>
+      </div>
+      <svg class="curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0Q720 200 1440 0V120H0Z"></path>
+      </svg>
+    </section>
+
+    <section class="wrap block" id="jadwal" aria-labelledby="jadwal-judul">
+      <div class="split-head">
+        <h2 id="jadwal-judul">Jadwal Januari</h2>
+        <p>Semua kegiatan gratis dan selesai sebelum tengah hari.</p>
+      </div>
+      <ul class="schedule">
+        {
+          schedule.map((item) => (
+            <li>
+              <p class="date">{item.date}</p>
+              <div>
+                <h3>{item.title}</h3>
+                <p>
+                  {item.day}, {item.place}
+                </p>
+              </div>
+              <a class="oval" href="#ikut" data-activity={`${item.title}, ${item.date}`}>
+                Ikut
+                <span class="sr-only">
+                  {' '}
+                  {item.title} {item.date}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="wrap block questions" id="tanya" aria-labelledby="tanya-judul">
+      <h2 id="tanya-judul">Yang sering ditanyakan warga</h2>
+      <div>
+        {
+          questions.map((item) => (
+            <details>
+              <summary>
+                {item.question}
+                <span class="plus" aria-hidden="true" />
+              </summary>
+              <p>{item.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <footer class="closing" id="ikut">
+      <svg class="curve" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0Q720 200 1440 0V120H0Z"></path>
+      </svg>
+      <div class="wrap closing-grid">
+        <div>
+          <h2>Sampai ketemu di pesisir.</h2>
+          <p>Tulis nama dan kegiatan yang mau diikuti. Koordinator akan mengabari titik kumpul.</p>
+        </div>
+        <form id="join-form" novalidate>
+          <label for="join-name">Nama</label>
+          <input id="join-name" name="nama" autocomplete="name" aria-describedby="join-status" />
+          <label for="join-activity">Kegiatan</label>
+          <select id="join-activity" name="kegiatan">
+            {
+              schedule.map((item) => (
+                <option>
+                  {item.title}, {item.date}
+                </option>
+              ))
+            }
+          </select>
+          <button type="submit" class="oval solid">Daftar</button>
+          <p id="join-status" role="status"></p>
+        </form>
+      </div>
+      <div class="wrap foot">
+        <p class="brand"><Leaf />Komunitas Hijau</p>
+        <p>Dirancang dan dibangun oleh <a href="/">CodeHast</a> sebagai situs demo.</p>
+      </div>
+    </footer>
+
+    <dialog id="menu" aria-label="Menu">
+      <button type="button" id="menu-close" aria-label="Tutup menu"
+        ><span></span><span></span></button
+      >
+      <nav aria-label="Menu utama">
+        {
+          menu.map((item) => (
+            <a href={item.href}>
+              <span class="roll" data-text={item.label}>
+                {item.label}
+              </span>
+            </a>
+          ))
+        }
+      </nav>
+      <p>Kumpul tiap Minggu pagi<br />di pesisir utara Tegal</p>
+    </dialog>
+
+    <script>
+      import '@/demo/komunitas-hijau/demo';
+    </script>
+  </body>
+</html>

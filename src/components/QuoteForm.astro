@@ -11,20 +11,13 @@ const defaultWaUrl = buildWhatsAppUrl();
   data-endpoint={site.formEndpoint}
   data-whatsapp={site.whatsappNumber}
   novalidate
-  class="card-surface p-6 sm:p-8 space-y-5"
+  class="panel space-y-6 py-6 sm:py-8"
 >
-  <div>
-    <h2 class="text-2xl font-bold text-[var(--text)]">Formulir Permintaan Penawaran</h2>
-    <p class="mt-1 text-sm text-[var(--muted)]">
-      Isi rincian singkat kebutuhan Anda. Data hanya digunakan untuk menindaklanjuti permintaan ini.
-    </p>
-  </div>
-
   <div
     id="qf-error-summary"
     role="alert"
     aria-live="polite"
-    class="hidden rounded-[12px] border border-[var(--danger)] bg-[var(--danger-bg)] p-4 text-sm font-medium text-[var(--danger)]"
+    class="hidden rounded-[10px] border border-[var(--danger)] bg-[var(--danger-bg)] p-4 text-base font-medium text-[var(--danger)]"
   >
   </div>
 
@@ -36,7 +29,7 @@ const defaultWaUrl = buildWhatsAppUrl();
 
   <div class="grid gap-5 sm:grid-cols-2">
     <div>
-      <label for="qf-nama" class="block text-sm font-semibold text-[var(--text)] mb-1.5">
+      <label for="qf-nama" class="mb-1.5 block font-semibold">
         Nama lengkap / panggilan <span class="text-[var(--danger)]">*</span>
       </label>
       <input
@@ -47,13 +40,13 @@ const defaultWaUrl = buildWhatsAppUrl();
         minlength="2"
         maxlength="80"
         placeholder="Mis. Bu Sari"
-        class="w-full min-h-[44px] rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm sm:text-base text-[var(--text)]"
+        class="form-control"
       />
-      <p id="err-nama" class="mt-1 text-xs text-[var(--danger)]" aria-live="polite"></p>
+      <p id="err-nama" class="mt-1 text-[15px] text-[var(--danger)]" aria-live="polite"></p>
     </div>
 
     <div>
-      <label for="qf-kontak" class="block text-sm font-semibold text-[var(--text)] mb-1.5">
+      <label for="qf-kontak" class="mb-1.5 block font-semibold">
         Nomor WhatsApp atau Email <span class="text-[var(--danger)]">*</span>
       </label>
       <input
@@ -62,14 +55,14 @@ const defaultWaUrl = buildWhatsAppUrl();
         name="kontak"
         required
         placeholder="Mis. 0812xxxxxxxx atau nama@email.com"
-        class="w-full min-h-[44px] rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm sm:text-base text-[var(--text)]"
+        class="form-control"
       />
-      <p id="err-kontak" class="mt-1 text-xs text-[var(--danger)]" aria-live="polite"></p>
+      <p id="err-kontak" class="mt-1 text-[15px] text-[var(--danger)]" aria-live="polite"></p>
     </div>
   </div>
 
   <div>
-    <label for="qf-usaha" class="block text-sm font-semibold text-[var(--text)] mb-1.5">
+    <label for="qf-usaha" class="mb-1.5 block font-semibold">
       Jenis usaha / lembaga (opsional)
     </label>
     <input
@@ -78,37 +71,26 @@ const defaultWaUrl = buildWhatsAppUrl();
       name="jenis_usaha"
       maxlength="120"
       placeholder="Mis. Kuliner UMKM, SMK, Toko Online, Komunitas"
-      class="w-full min-h-[44px] rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm sm:text-base text-[var(--text)]"
+      class="form-control"
     />
   </div>
 
   <div class="grid gap-5 sm:grid-cols-2">
     <div>
-      <label for="qf-layanan" class="block text-sm font-semibold text-[var(--text)] mb-1.5">
+      <label for="qf-layanan" class="mb-1.5 block font-semibold">
         Layanan yang dibutuhkan <span class="text-[var(--danger)]">*</span>
       </label>
-      <select
-        id="qf-layanan"
-        name="layanan"
-        required
-        class="w-full min-h-[44px] rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm sm:text-base text-[var(--text)]"
-      >
+      <select id="qf-layanan" name="layanan" required class="form-control">
         <option value="website">Pembuatan Website</option>
         <option value="pentest">Penetration Testing</option>
         <option value="keduanya">Keduanya (Website + Pentest)</option>
       </select>
-      <p id="err-layanan" class="mt-1 text-xs text-[var(--danger)]" aria-live="polite"></p>
+      <p id="err-layanan" class="mt-1 text-[15px] text-[var(--danger)]" aria-live="polite"></p>
     </div>
 
     <div>
-      <label for="qf-paket" class="block text-sm font-semibold text-[var(--text)] mb-1.5">
-        Pilihan paket (opsional)
-      </label>
-      <select
-        id="qf-paket"
-        name="paket"
-        class="w-full min-h-[44px] rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm sm:text-base text-[var(--text)]"
-      >
+      <label for="qf-paket" class="mb-1.5 block font-semibold"> Pilihan paket (opsional) </label>
+      <select id="qf-paket" name="paket" class="form-control">
         <option value="">Belum yakin / konsultasikan dulu</option>
       </select>
     </div>
@@ -117,10 +99,10 @@ const defaultWaUrl = buildWhatsAppUrl();
   <!-- Conditional Pentest Fields -->
   <div
     id="qf-pentest-fields"
-    class="hidden space-y-4 rounded-[14px] border border-[var(--accent)]/40 bg-[var(--info-bg)] p-4 sm:p-5"
+    class="hidden space-y-4 border-l-2 border-[var(--primary)] pl-4 sm:pl-6"
   >
     <div>
-      <label for="qf-url" class="block text-sm font-semibold text-[var(--text)] mb-1.5">
+      <label for="qf-url" class="mb-1.5 block font-semibold">
         URL website yang akan diuji <span class="text-[var(--danger)]">*</span>
       </label>
       <input
@@ -128,10 +110,10 @@ const defaultWaUrl = buildWhatsAppUrl();
         id="qf-url"
         name="url_target"
         placeholder="https://contohwebsite.id"
-        class="w-full min-h-[44px] rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm sm:text-base text-[var(--text)]"
+        class="form-control"
       />
-      <p class="mt-1 text-xs text-[var(--muted)]">Harus diawali https:// atau http://.</p>
-      <p id="err-url" class="mt-1 text-xs text-[var(--danger)]" aria-live="polite"></p>
+      <p class="mt-1 text-[15px] text-[var(--muted)]">Harus diawali https:// atau http://.</p>
+      <p id="err-url" class="mt-1 text-[15px] text-[var(--danger)]" aria-live="polite"></p>
     </div>
 
     <div>
@@ -140,21 +122,21 @@ const defaultWaUrl = buildWhatsAppUrl();
           type="checkbox"
           id="qf-wewenang"
           name="pernyataan_wewenang"
-          class="mt-1 h-5 w-5 shrink-0 rounded border-[var(--border)] accent-[var(--accent)]"
+          class="mt-1 h-5 w-5 shrink-0 rounded border-[var(--control-border)] accent-[var(--primary)]"
         />
-        <span class="text-sm text-[var(--text)] leading-relaxed">
+        <span>
           Saya pemilik atau berwenang atas sistem ini dan mengizinkan pengujian secara tertulis.{
             ' '
           }
           <span class="text-[var(--danger)]">*</span>
         </span>
       </label>
-      <p id="err-wewenang" class="mt-1 text-xs text-[var(--danger)]" aria-live="polite"></p>
+      <p id="err-wewenang" class="mt-1 text-[15px] text-[var(--danger)]" aria-live="polite"></p>
     </div>
   </div>
 
   <div>
-    <label for="qf-pesan" class="block text-sm font-semibold text-[var(--text)] mb-1.5">
+    <label for="qf-pesan" class="mb-1.5 block font-semibold">
       Pesan atau kebutuhan singkat (opsional)
     </label>
     <textarea
@@ -163,9 +145,8 @@ const defaultWaUrl = buildWhatsAppUrl();
       rows="4"
       maxlength="1000"
       placeholder="Ceritakan singkat jenis usaha, fitur yang diinginkan, atau pertanyaan Anda..."
-      class="w-full rounded-[12px] border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 text-sm sm:text-base text-[var(--text)]"
-    ></textarea>
-    <p id="err-pesan" class="mt-1 text-xs text-[var(--danger)]" aria-live="polite"></p>
+      class="form-control"></textarea>
+    <p id="err-pesan" class="mt-1 text-[15px] text-[var(--danger)]" aria-live="polite"></p>
   </div>
 
   <div>
@@ -175,17 +156,15 @@ const defaultWaUrl = buildWhatsAppUrl();
         id="qf-privasi"
         name="persetujuan_privasi"
         required
-        class="mt-1 h-5 w-5 shrink-0 rounded border-[var(--border)] accent-[var(--accent)]"
+        class="mt-1 h-5 w-5 shrink-0 rounded border-[var(--control-border)] accent-[var(--primary)]"
       />
-      <span class="text-sm text-[var(--muted)] leading-relaxed">
+      <span>
         Saya menyetujui data pada formulir ini diproses untuk menindaklanjuti permintaan sesuai{' '}
-        <a href="/kebijakan-privasi" class="text-[var(--accent)] underline">Kebijakan Privasi</a>.{
-          ' '
-        }
+        <a href="/kebijakan-privasi" class="text-link">Kebijakan Privasi</a>.{' '}
         <span class="text-[var(--danger)]">*</span>
       </span>
     </label>
-    <p id="err-privasi" class="mt-1 text-xs text-[var(--danger)]" aria-live="polite"></p>
+    <p id="err-privasi" class="mt-1 text-[15px] text-[var(--danger)]" aria-live="polite"></p>
   </div>
 
   {
@@ -201,15 +180,14 @@ const defaultWaUrl = buildWhatsAppUrl();
           size="lg"
           class="w-full sm:w-auto"
         >
-          Atau Kirim lewat WhatsApp
+          Kirim lewat WhatsApp
         </Button>
       </div>
     ) : (
-      <div class="space-y-3 rounded-[14px] border border-[var(--border)] bg-[var(--bg)] p-4">
-        <p class="text-sm text-[var(--muted)]">
-          Endpoint pengiriman formulir langsung sedang menunggu konfigurasi (
-          <code>[ISI: endpoint formulir]</code>). Anda tetap dapat mengisi rincian di atas lalu klik
-          tombol di bawah untuk mengirim langsung lewat WhatsApp atau kirim melalui email.
+      <div class="space-y-4">
+        <p class="text-base text-[var(--muted)]">
+          Isi rincian di atas, lalu tekan tombol ini. Data Anda akan disusun menjadi pesan WhatsApp
+          yang bisa diperiksa sebelum dikirim.
         </p>
         <div class="flex flex-col gap-3 sm:flex-row">
           <Button
@@ -219,7 +197,7 @@ const defaultWaUrl = buildWhatsAppUrl();
             size="lg"
             class="w-full sm:w-auto"
           >
-            Kirim Lewat WhatsApp
+            Kirim lewat WhatsApp
           </Button>
           {site.contactEmail && (
             <Button
@@ -238,15 +216,15 @@ const defaultWaUrl = buildWhatsAppUrl();
 
   <div
     id="qf-fallback-box"
-    class="hidden rounded-[12px] border border-[var(--accent)] bg-[var(--info-bg)] p-4 space-y-2"
+    class="hidden rounded-[10px] border border-[var(--border)] bg-[var(--surface)] p-4 space-y-2"
   >
-    <p class="text-sm font-semibold text-[var(--text)]">Kirim lewat jalur alternatif WhatsApp:</p>
+    <p class="text-base font-semibold text-[var(--text)]">Kirim lewat jalur alternatif WhatsApp:</p>
     <a
       id="qf-fallback-wa"
       href={defaultWaUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="inline-flex min-h-[44px] items-center justify-center rounded-[12px] bg-[#15803D] px-5 py-2.5 text-sm font-semibold text-white no-underline hover:bg-[#166534]"
+      class="pressable inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-[#15803D] px-5 py-2.5 text-base font-semibold text-white no-underline hover:bg-[#166534]"
     >
       Buka WhatsApp dengan Data Terisi
     </a>

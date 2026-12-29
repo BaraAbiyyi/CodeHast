@@ -9,7 +9,7 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<div class="space-y-3">
+<div class="panel">
   {
     items.map((item, idx) => (
       <Accordion question={item.question} open={idx === 0}>

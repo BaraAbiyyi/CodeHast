@@ -1,176 +1,282 @@
 ---
-import { site } from '@/data/site';
 import Button from '@/components/ui/Button.astro';
+import Logo from '@/components/layout/Logo.astro';
+import MobileNav from '@/components/layout/MobileNav.astro';
+import { mainNav, type NavEntry } from '@/data/navigation';
 
-const currentPath = Astro.url.pathname;
-
-function isActive(href: string): boolean {
-  if (href === '/') return currentPath === '/';
-  return currentPath === href || currentPath.startsWith(`${href}/`);
-}
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+// Di halaman permintaan penawaran, tombolnya hanya menuju halaman yang sedang dibuka.
+const isContactPage = currentPath === '/kontak';
+const matches = (href: string) => currentPath === href || currentPath.startsWith(`${href}/`);
+const isActive = (item: NavEntry) =>
+  matches(item.href) || Boolean(item.children?.some((child) => matches(child.href)));
 ---
 
-<header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0D0D0D]/85 backdrop-blur-md">
-  <div class="container-page flex h-16 sm:h-[72px] items-center justify-between gap-4">
-    <a
-      href="/"
-      class="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-white no-underline min-h-[44px]"
-      aria-label="Beranda CodeHast"
-    >
-      <span
-        class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#18181B] border border-white/15 shadow-[0_0_20px_rgba(255,90,31,0.22)]"
-      >
-        <svg width="22" height="22" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <path
-            d="M20 3L6 8.6V19.2C6 28.2 12 35.6 20 38C28 35.6 34 28.2 34 19.2V8.6L20 3Z"
-            fill="#111111"
-            stroke="#FF5A1F"
-            stroke-width="2.2"></path>
-          <path
-            d="M14.5 16L10.5 20L14.5 24"
-            stroke="#FF5A1F"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"></path>
-          <path
-            d="M25.5 16L29.5 20L25.5 24"
-            stroke="#FF5A1F"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"></path>
-          <path d="M21.8 14.5L18.2 25.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"
-          ></path>
-        </svg>
-      </span>
-      <span class="tracking-[-0.02em]">Code<span class="text-[#FF5A1F]">Hast</span></span>
-    </a>
-
-    <nav
-      aria-label="Navigasi utama"
-      class="hidden lg:flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-1"
-    >
-      {
-        site.navItems.map((item) => (
-          <a
-            href={item.href}
-            aria-current={isActive(item.href) ? 'page' : undefined}
-            class:list={[
-              'rounded-full px-3.5 py-1.5 text-sm font-medium no-underline transition-colors min-h-[38px] inline-flex items-center',
-              isActive(item.href)
-                ? 'bg-[#FF5A1F]/15 text-[#FF8559] font-semibold'
-                : 'text-zinc-300 hover:bg-white/[0.06] hover:text-white',
-            ]}
-          >
-            {item.label}
-          </a>
-        ))
-      }
+<header class="site-header on-ink" id="site-header">
+  <div class="container-page flex h-[4.5rem] items-center justify-between gap-4">
+    <Logo />
+    <nav aria-label="Navigasi utama" class="hidden lg:block">
+      <ul class="flex items-center">
+        {
+          mainNav.map((item, index) => (
+            <li class="relative" data-nav-group={item.children ? '' : undefined}>
+              {item.children ? (
+                <>
+                  <button
+                    type="button"
+                    class:list={['nav-item', { active: isActive(item) }]}
+                    aria-expanded="false"
+                    aria-controls={`nav-menu-${index}`}
+                  >
+                    {item.label}
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                      <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                  </button>
+                  <ul class="nav-menu" id={`nav-menu-${index}`}>
+                    {item.children.map((child) => (
+                      <li>
+                        <a
+                          href={child.href}
+                          aria-current={currentPath === child.href ? 'page' : undefined}
+                        >
+                          {child.label}
+                          <span>{child.note}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <a
+                  href={item.href}
+                  class:list={['nav-item', { active: isActive(item) }]}
+                  aria-current={isActive(item) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
     </nav>
-
-    <div class="hidden lg:flex items-center">
-      <Button href="/kontak" variant="primary" withIcon> Minta Penawaran </Button>
-    </div>
-
-    <div class="flex items-center gap-2 lg:hidden">
-      <Button href="/kontak" variant="primary" class="px-4 py-2 text-xs sm:text-sm">
-        Penawaran
-      </Button>
+    <div class="flex items-center gap-2">
+      <span class:list={['header-cta', { 'is-current': isContactPage }]}>
+        <Button
+          href="/kontak"
+          class="whitespace-nowrap max-[359px]:hidden! max-sm:min-h-11! max-sm:px-3.5! max-sm:text-[15px]!"
+          >Minta penawaran</Button
+        >
+      </span>
       <button
         type="button"
         id="mobile-menu-toggle"
-        aria-expanded="false"
+        aria-haspopup="dialog"
         aria-controls="mobile-nav"
         aria-label="Buka menu navigasi"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white hover:bg-white/[0.1] cursor-pointer"
+        class="pressable inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[10px] text-white shadow-[var(--shadow-ring)] lg:hidden"
       >
-        <svg
-          id="menu-icon-open"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M4 7H20M4 12H20M4 17H20"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"></path>
-        </svg>
-        <svg
-          id="menu-icon-close"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-          class="hidden"
-        >
-          <path
-            d="M6 6L18 18M6 18L18 6"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"></path>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 8H20M4 16H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          ></path>
         </svg>
       </button>
     </div>
   </div>
-
-  <div id="mobile-nav" class="hidden border-t border-white/[0.08] bg-[#121212] lg:hidden">
-    <nav aria-label="Navigasi seluler" class="container-page flex flex-col gap-1 py-4">
-      {
-        site.navItems.map((item) => (
-          <a
-            href={item.href}
-            aria-current={isActive(item.href) ? 'page' : undefined}
-            class:list={[
-              'rounded-xl px-4 py-3 text-base font-medium no-underline min-h-[44px] flex items-center',
-              isActive(item.href)
-                ? 'bg-[#FF5A1F]/15 text-[#FF8559] font-semibold'
-                : 'text-zinc-200 hover:bg-white/[0.06]',
-            ]}
-          >
-            {item.label}
-          </a>
-        ))
-      }
-      <a
-        href="/faq"
-        class="rounded-xl px-4 py-3 text-base font-medium text-zinc-200 no-underline hover:bg-white/[0.06] min-h-[44px] flex items-center"
-      >
-        FAQ
-      </a>
-      <div class="pt-3">
-        <Button href="/kontak" variant="primary" withIcon class="w-full"> Minta Penawaran </Button>
-      </div>
-    </nav>
-  </div>
 </header>
+<MobileNav />
 
 <script>
-  const toggleBtn = document.getElementById('mobile-menu-toggle');
-  const mobileNav = document.getElementById('mobile-nav');
-  const iconOpen = document.getElementById('menu-icon-open');
-  const iconClose = document.getElementById('menu-icon-close');
+  import '@/scripts/navigation';
+</script>
 
-  function setMenuOpen(open: boolean) {
-    if (!toggleBtn || !mobileNav) return;
-    toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    toggleBtn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
-    mobileNav.classList.toggle('hidden', !open);
-    iconOpen?.classList.toggle('hidden', open);
-    iconClose?.classList.toggle('hidden', !open);
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 1px 0 transparent;
+    transition:
+      background-color 200ms ease,
+      box-shadow 200ms ease;
   }
 
-  toggleBtn?.addEventListener('click', () => {
-    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
-    setMenuOpen(!isOpen);
-  });
+  .site-header[data-scrolled] {
+    background-color: #101c30;
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.1),
+      0 12px 24px -16px rgb(0 0 0 / 0.6);
+  }
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && toggleBtn?.getAttribute('aria-expanded') === 'true') {
-      setMenuOpen(false);
-      toggleBtn.focus();
+  /*
+   * 0 = di header, 1 = di tempat tombol pembuka halaman. Jaraknya (--dx, --dy, --sx, --sy) diisi
+   * navigation.ts dan ikut diperbarui saat menggulir, jadi gerak yang disela tetap menyambung.
+   */
+  @property --fly {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  .header-cta {
+    --fly: 0;
+
+    display: flex;
+    transform: translate(
+        calc(var(--dx, 0px) * var(--fly) * var(--fly) * var(--fly)),
+        calc(var(--dy, 0px) * var(--fly))
+      )
+      scale(calc(1 + (var(--sx, 1) - 1) * var(--fly)), calc(1 + (var(--sy, 1) - 1) * var(--fly)));
+    transform-origin: left top;
+    transition:
+      --fly 250ms var(--ease-in-out),
+      visibility 0ms;
+  }
+
+  /* Ruangnya tetap ada supaya menu desktop tidak bergeser antarhalaman. */
+  .header-cta.is-current {
+    visibility: hidden;
+  }
+
+  /* Kalau pembuka halaman punya tombol utama sendiri, tombol ini menunggu sampai tombol itu terlewati. */
+  @media (scripting: enabled) {
+    :global(body:has(main > section:first-of-type a.button-primary[href^='/kontak']))
+      .site-header:not([data-past-cta])
+      .header-cta {
+      --fly: 1;
+
+      visibility: hidden;
+      transition:
+        --fly 250ms var(--ease-in-out),
+        visibility 0ms 250ms;
     }
-  });
-</script>
+  }
+
+  /* Selama tombolnya berada di header, tempat asalnya kosong. Jadi hanya ada satu tombol. */
+  :global([data-cta-away]) {
+    visibility: hidden;
+  }
+
+  /* Halaman melompat atau digulir lewat papan ketik: tombol langsung berada di tempatnya. */
+  .header-cta[data-instant] {
+    transition: none !important;
+  }
+
+  .nav-item {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.35rem;
+    padding-inline: 0.875rem;
+    color: var(--muted);
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .nav-item.active,
+  .nav-item[aria-expanded='true'] {
+    color: #ffffff;
+  }
+
+  .nav-item svg {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .nav-item[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 21rem;
+    padding: 0.5rem;
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: var(--shadow-lifted);
+    transform: scale(0.97);
+    transform-origin: 2.5rem top;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      transform 150ms var(--ease-out),
+      opacity 150ms var(--ease-out),
+      visibility 150ms;
+  }
+
+  /* Menjembatani jarak antara tombol dan menu supaya kursor tidak keluar di tengah jalan. */
+  .nav-menu::before {
+    position: absolute;
+    inset: -8px 0 auto;
+    height: 8px;
+    content: '';
+  }
+
+  .nav-item[aria-expanded='true'] + .nav-menu {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      transform 200ms var(--ease-out),
+      opacity 200ms var(--ease-out),
+      visibility 0ms;
+  }
+
+  .nav-menu a {
+    display: block;
+    padding: 0.7rem 0.875rem;
+    border-radius: 8px;
+    color: #0f1b30;
+    font-weight: 550;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+  }
+
+  .nav-menu a span {
+    display: block;
+    color: #52617a;
+    font-size: 0.9375rem;
+    font-weight: 400;
+  }
+
+  .nav-menu a[aria-current] {
+    background-color: #f2f5fa;
+  }
+
+  .nav-menu a:focus-visible {
+    outline-color: #1d55d8;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nav-item:hover {
+      color: #ffffff;
+    }
+
+    .nav-menu a:hover {
+      background-color: #edf1f7;
+    }
+  }
+
+  [data-instant] :is(.nav-menu, .nav-item svg) {
+    transition-duration: 0ms !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header .header-cta.header-cta {
+      transform: none !important;
+      transition: none !important;
+    }
+
+    .nav-menu {
+      transform: none;
+    }
+
+    .nav-item svg {
+      transition: none;
+    }
+  }
+</style>

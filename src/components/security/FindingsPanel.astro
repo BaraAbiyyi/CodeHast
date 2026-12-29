@@ -1,0 +1,252 @@
+---
+import FindingBadge from './FindingBadge.astro';
+import ReportFrame from './ReportFrame.astro';
+import SecurityIcon from './SecurityIcon.astro';
+import { RISK_LEVELS, type SecurityReport } from '@/data/security-reports';
+
+interface Props {
+  report: SecurityReport;
+  class?: string;
+}
+
+const { report, class: className } = Astro.props;
+const count = (level: string) => report.findings.filter((item) => item.level === level).length;
+const stats = [
+  { label: 'Semua temuan', icon: 'bug', tone: '', value: report.findings.length },
+  { label: 'Tinggi', icon: 'shield', tone: 'high', value: count('Tinggi') },
+  { label: 'Sedang', icon: 'warning', tone: 'medium', value: count('Sedang') },
+  { label: 'Rendah', icon: 'info', tone: 'low', value: count('Rendah') },
+] as const;
+---
+
+<ReportFrame
+  class={className}
+  tab="Temuan uji"
+  path={`/uji/${report.slug}`}
+  label={`Contoh daftar temuan uji keamanan, simulasi ${report.name}: ${report.findings.map((item) => `${item.title}, risiko ${item.level.toLowerCase()}`).join('; ')}. Data contoh.`}
+>
+  <div class="head">
+    <div>
+      <p class="title">Temuan</p>
+      <p class="dim">Simulasi lab, {report.name}</p>
+    </div>
+    <p class="segment views"><span class="on">Per temuan</span><span>Per halaman</span></p>
+  </div>
+
+  <div class="stats">
+    {
+      stats.map((item) => (
+        <div class="card">
+          <p class="dim">{item.label}</p>
+          <p class:list={['value', item.tone]}>
+            <SecurityIcon name={item.icon} />
+            {item.value}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="tools">
+    <p class="field"><SecurityIcon name="search" />Cari temuan</p>
+    <p class="segment">
+      <span class="on">Semua</span>
+      {RISK_LEVELS.map((level) => <span>{level}</span>)}
+    </p>
+    <p class="button"><SecurityIcon name="download" />Unduh PDF</p>
+  </div>
+
+  {
+    report.findings.map((item, index) => (
+      <div class="card row">
+        <FindingBadge value={item.level} />
+        <div>
+          <p class="name">
+            #{index + 1} {item.title}
+          </p>
+          <p class="dim">{item.note}</p>
+        </div>
+        <FindingBadge value={item.status} />
+        <p class="open">Lihat laporan</p>
+      </div>
+    ))
+  }
+  <p class="foot dim">{report.findings.length} dari {report.findings.length} temuan</p>
+</ReportFrame>
+
+<style>
+  .dim {
+    color: #6b6b6b;
+  }
+
+  .head,
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8em;
+  }
+
+  .title {
+    font-size: 1.45em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  .segment {
+    display: flex;
+    padding: 0.2em;
+    border-radius: 0.65em;
+    background-color: #f5f5f5;
+    color: #525252;
+    font-weight: 500;
+  }
+
+  .segment span {
+    padding: 0.3em 0.75em;
+    border-radius: 0.5em;
+    white-space: nowrap;
+  }
+
+  .segment .on {
+    background-color: #ffffff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+    color: #0a0a0a;
+  }
+
+  .card {
+    border: 1px solid #e5e5e5;
+    border-radius: 1em;
+    background-color: #ffffff;
+  }
+
+  .stats {
+    display: grid;
+    margin-block: 1.4em;
+    gap: 0.9em;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .stats .card {
+    padding: 1em 1.15em;
+  }
+
+  .value {
+    display: flex;
+    align-items: center;
+    margin-top: 0.25em;
+    font-size: 1.7em;
+    font-weight: 500;
+    gap: 0.4em;
+    line-height: 1.3;
+  }
+
+  .value.high {
+    color: #dc2626;
+  }
+
+  .value.medium {
+    color: #c26a05;
+  }
+
+  .value.low {
+    color: #64748b;
+  }
+
+  .field,
+  .button {
+    display: flex;
+    align-items: center;
+    padding: 0.5em 0.85em;
+    border: 1px solid #e5e5e5;
+    border-radius: 0.65em;
+    gap: 0.6em;
+    white-space: nowrap;
+  }
+
+  .field {
+    min-width: 0;
+    flex: 1 1 12em;
+    color: #6b6b6b;
+  }
+
+  .button {
+    font-weight: 500;
+  }
+
+  .row {
+    display: grid;
+    align-items: center;
+    margin-top: 0.8em;
+    padding: 1em 1.15em;
+    gap: 1.1em;
+    grid-template-columns: 4.6em minmax(0, 1fr) auto auto;
+  }
+
+  .tools + .row {
+    margin-top: 1.4em;
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  .row > :global(.finding-badge) {
+    justify-self: start;
+  }
+
+  .open {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .foot {
+    margin-top: 1.4em;
+    padding-top: 1em;
+    border-top: 1px solid #ededed;
+  }
+
+  @container (max-width: 599px) {
+    .views,
+    .button,
+    .open {
+      display: none;
+    }
+
+    .stats {
+      gap: 0.5em;
+    }
+
+    .stats .card {
+      padding: 0.7em 0.75em;
+    }
+
+    .stats .card:first-child .dim {
+      font-size: 0;
+    }
+
+    .stats .card:first-child .dim::after {
+      font-size: 13px;
+      content: 'Semua';
+    }
+
+    .row {
+      align-items: start;
+      gap: 0.5em 0.7em;
+      grid-template-columns: auto 1fr;
+    }
+
+    .row > div {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+  }
+
+  @container (max-width: 339px) {
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

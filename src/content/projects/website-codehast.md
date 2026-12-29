@@ -20,7 +20,7 @@ teknologi:
   - 'Cloudflare Pages / Netlify Headers'
 durasi: 'Proyek Internal Berkelanjutan'
 hasilTarget: 'Bukti nyata standar rekayasa dan keamanan yang diterapkan CodeHast untuk proyek klien.'
-gambar: '/img/portofolio/website-codehast.svg'
+gambar: '/img/portofolio/website-codehast.webp'
 tanggal: '2026-12-08'
 urut: 6
 ---
@@ -32,7 +32,7 @@ CodeHast percaya bahwa standar keamanan dan kualitas tampilan harus dibuktikan t
 ## Arsitektur Keamanan & Privasi
 
 - **Minim Permukaan Serangan**: situs dihasilkan secara statis sehingga tidak memiliki panel login admin terbuka atau basis data SQL di server web.
-- **Tanpa Permintaan Pihak Ketiga**: font (`Plus Jakarta Sans`) dan seluruh ilustrasi disimpan lokal sehingga tidak ada pelacak maupun panggilan jaringan ke domain luar saat halaman dimuat.
+- **Tanpa Permintaan Pihak Ketiga**: font (`Geist`) dan seluruh ilustrasi disimpan lokal sehingga tidak ada pelacak maupun panggilan jaringan ke domain luar saat halaman dimuat.
 - **Header Keamanan**: dikonfigurasi melalui berkas `_headers` termasuk `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, dan `Content-Security-Policy` (`script-src 'self'`).
 
 ## Ringkasan Hasil Uji Mandiri

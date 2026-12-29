@@ -1,0 +1,41 @@
+---
+import ArrowLink from '@/components/ui/ArrowLink.astro';
+
+const reasons = [
+  {
+    title: 'Anda bicara dengan yang mengerjakan',
+    text: 'CodeHast dijalankan berdua. Bara membangun, Eko menguji dan menjadi kontak Anda. Tidak ada perantara.',
+  },
+  {
+    title: 'Harga terlihat sebelum bertanya',
+    text: 'Semua paket mencantumkan harga, isi, dan hal yang tidak termasuk. Pekerjaan tambahan disepakati dulu.',
+  },
+  {
+    title: 'Tidak ada uji tanpa izin',
+    text: 'Pengujian baru dimulai setelah izin tertulis dan perjanjian kerahasiaan ditandatangani pemilik sistem.',
+  },
+  {
+    title: 'Contoh diberi label apa adanya',
+    text: 'Portofolio kami masih proyek demo dan simulasi lab. Kami menuliskannya begitu, tanpa klien karangan.',
+  },
+];
+---
+
+<section class="border-t border-[var(--border)] section-space" aria-labelledby="why-title">
+  <div class="container-page grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:gap-20">
+    <div class="lg:sticky lg:top-32 lg:self-start" data-reveal>
+      <h2 id="why-title">Kecil, terbuka, dan bisa dihubungi langsung</h2>
+      <ArrowLink href="/tentang" class="mt-4">Kenalan dengan kami</ArrowLink>
+    </div>
+    <dl>
+      {
+        reasons.map((item) => (
+          <div class="border-t border-[var(--border)] py-7 first:border-t-0 first:pt-0" data-reveal>
+            <dt class="text-2xl leading-tight font-semibold tracking-[-0.03em]">{item.title}</dt>
+            <dd class="mt-2.5 max-w-[36rem] text-[17px] text-[var(--muted)]">{item.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

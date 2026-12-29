@@ -1,0 +1,267 @@
+---
+import ArrowLink from '@/components/ui/ArrowLink.astro';
+
+const steps = [
+  {
+    title: 'Cerita dulu',
+    text: 'Anda jelaskan usahanya, kami susun cakupan, harga, dan jadwal. Belum ada biaya.',
+  },
+  {
+    title: 'Sepakati tampilannya',
+    text: 'Kerangka halaman dan desain Anda setujui sebelum kami menulis kode.',
+  },
+  {
+    title: 'Kami bangun dan uji',
+    text: 'Tautan, formulir, ukuran layar, kecepatan, dan HTTPS diperiksa sebelum tayang.',
+  },
+  {
+    title: 'Serah terima',
+    text: 'Website aktif, Anda dilatih mengelolanya, dan garansi 14 hari mulai berjalan.',
+  },
+];
+const checks = ['Tautan', 'Formulir', 'Layar 360 px', 'HTTPS'];
+---
+
+<section class="bg-[var(--mist)] section-space" aria-labelledby="steps-title">
+  <div class="container-page">
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-3" data-reveal>
+      <h2 id="steps-title">Empat langkah sampai tayang</h2>
+      <ArrowLink href="/proses">Proses lengkap</ArrowLink>
+    </div>
+    <ol class="steps">
+      {
+        steps.map((step, index) => (
+          <li class="step">
+            <span class="dot" aria-hidden="true">
+              {index + 1}
+            </span>
+            <div class="visual" aria-hidden="true">
+              {index === 0 && (
+                <div class="chat">
+                  <p>Saya jualan camilan, pesanan masih lewat chat.</p>
+                  <p class="reply">Berapa produk yang mau ditampilkan?</p>
+                </div>
+              )}
+              {index === 1 && (
+                <svg viewBox="0 0 220 120" fill="none">
+                  <rect x="1" y="1" width="148" height="118" rx="7" fill="#fff" stroke="#b9c6da" />
+                  <path d="M1 20H149M14 40H92M14 50H74" stroke="#b9c6da" stroke-width="2" />
+                  <rect x="14" y="62" width="34" height="11" rx="3" fill="#2461f5" />
+                  <path d="M14 88H50V110H14ZM58 88H94V110H58ZM102 88H138V110H102Z" fill="#dfe7f3" />
+                  <rect
+                    x="164"
+                    y="15"
+                    width="55"
+                    height="104"
+                    rx="8"
+                    fill="#fff"
+                    stroke="#b9c6da"
+                  />
+                  <path d="M174 34H209M174 43H198" stroke="#b9c6da" stroke-width="2" />
+                  <rect x="174" y="53" width="35" height="10" rx="3" fill="#2461f5" />
+                  <path d="M174 73H209V87H174ZM174 93H209V107H174Z" fill="#dfe7f3" />
+                </svg>
+              )}
+              {index === 2 && (
+                <ul class="checks">
+                  {checks.map((item) => (
+                    <li>
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2" />
+                      </svg>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {index === 3 && (
+                <div class="live">
+                  <p>pocitegal.id</p>
+                  <p>
+                    <b>Aktif</b> sejak hari ini
+                  </p>
+                </div>
+              )}
+            </div>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+
+  .steps::before,
+  .steps::after {
+    position: absolute;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    width: 2px;
+    margin-left: -1px;
+    background-color: #cfd9e8;
+    content: '';
+  }
+
+  .steps::after {
+    background-color: var(--cta);
+    transform-origin: top left;
+  }
+
+  .step {
+    position: relative;
+    padding-left: 4rem;
+  }
+
+  .dot {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--cta);
+    box-shadow: 0 0 0 6px var(--mist);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  h3 + p {
+    margin-top: 0.4rem;
+    color: var(--muted);
+  }
+
+  .visual {
+    display: grid;
+    height: 8rem;
+    margin-bottom: 1.25rem;
+    align-content: center;
+    font-size: 0.9375rem;
+  }
+
+  .visual > svg {
+    width: 100%;
+    max-width: 14rem;
+    height: auto;
+  }
+
+  .chat p {
+    width: fit-content;
+    max-width: 92%;
+    padding: 0.55rem 0.85rem;
+    border-radius: 12px 12px 12px 3px;
+    background-color: #ffffff;
+    box-shadow: var(--shadow-raised);
+    line-height: 1.4;
+  }
+
+  .chat .reply {
+    margin-top: 0.5rem;
+    margin-left: auto;
+    border-radius: 12px 12px 3px;
+    background-color: var(--cta);
+    color: #ffffff;
+  }
+
+  .checks li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.25rem 0;
+    font-weight: 550;
+  }
+
+  .checks svg {
+    color: var(--success);
+  }
+
+  .live {
+    padding: 1rem 1.15rem;
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: var(--shadow-raised);
+  }
+
+  .live p:first-child {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .live b {
+    color: var(--success);
+  }
+
+  @media (min-width: 1024px) {
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2.5rem;
+    }
+
+    .steps::before,
+    .steps::after {
+      top: 1.25rem;
+      right: 0;
+      bottom: auto;
+      left: 0;
+      width: auto;
+      height: 2px;
+      margin: -1px 0 0;
+    }
+
+    .step {
+      padding: 4rem 0 0;
+    }
+  }
+
+  /* Garis terisi mengikuti posisi gulir. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .steps {
+        view-timeline: --steps block;
+      }
+
+      .steps::after {
+        animation: fill-down linear both;
+        animation-range: entry 40% cover 60%;
+        animation-timeline: --steps;
+      }
+
+      @media (min-width: 1024px) {
+        .steps::after {
+          animation-name: fill-right;
+          animation-range: entry 60% cover 50%;
+        }
+      }
+    }
+  }
+
+  @keyframes fill-down {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes fill-right {
+    from {
+      transform: scaleX(0);
+    }
+  }
+</style>

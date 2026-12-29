@@ -9,7 +9,10 @@ export default defineConfig({
   output: 'static',
   integrations: [
     sitemap({
-      filter: (page) => !page.endsWith('/terima-kasih/') && !page.endsWith('/terima-kasih'),
+      filter: (page) =>
+        !page.includes('/demo/') &&
+        !page.endsWith('/terima-kasih/') &&
+        !page.endsWith('/terima-kasih'),
     }),
   ],
   vite: {

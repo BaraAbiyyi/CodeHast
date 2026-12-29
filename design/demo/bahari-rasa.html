@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Demo: Warung Makan Bahari Rasa</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        font:
+          500 17px/1.45 'Barlow',
+          sans-serif;
+        color: #12303b;
+        background: #ffd43b;
+      }
+      header {
+        background: #0b4a5e;
+        color: #fff;
+        display: flex;
+        justify-content: space-between;
+        padding: 16px 48px;
+        font-weight: 600;
+      }
+      nav {
+        display: flex;
+        gap: 28px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 600px;
+        min-height: 744px;
+      }
+      .muka {
+        padding: 52px 40px 40px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      h1 {
+        font:
+          800 132px/0.82 'Barlow Condensed',
+          sans-serif;
+        text-transform: uppercase;
+        color: #c8281e;
+        letter-spacing: -0.01em;
+      }
+      .sub {
+        font:
+          700 30px/1.1 'Barlow Condensed',
+          sans-serif;
+        margin-bottom: 14px;
+      }
+      .lead {
+        font-size: 20px;
+        max-width: 25em;
+        margin-top: 26px;
+      }
+      .pesan {
+        display: inline-block;
+        background: #0b4a5e;
+        color: #fff;
+        font-weight: 700;
+        font-size: 19px;
+        padding: 14px 22px;
+        margin-top: 24px;
+      }
+      .jam {
+        display: flex;
+        gap: 40px;
+        border-top: 3px solid #12303b;
+        padding-top: 16px;
+      }
+      .jam b {
+        display: block;
+      }
+      .menu {
+        background: #fff;
+        padding: 36px 48px 32px 40px;
+      }
+      h2 {
+        font:
+          800 40px/1 'Barlow Condensed',
+          sans-serif;
+        text-transform: uppercase;
+        color: #0b4a5e;
+        margin-bottom: 10px;
+      }
+      h2 + dl {
+        margin-bottom: 26px;
+      }
+      dl div {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        border-bottom: 1px solid #cfd8da;
+        padding: 10px 0;
+      }
+      dt {
+        font-weight: 700;
+        font-size: 19px;
+      }
+      dt small {
+        display: block;
+        font-weight: 500;
+        font-size: 15px;
+        color: #4c646c;
+      }
+      dd {
+        font:
+          700 25px/1.2 'Barlow Condensed',
+          sans-serif;
+        white-space: nowrap;
+      }
+      @media (max-width: 600px) {
+        header {
+          padding: 14px 20px;
+        }
+        nav {
+          display: none;
+        }
+        main {
+          display: block;
+        }
+        .muka {
+          padding: 28px 20px 24px;
+        }
+        h1 {
+          font-size: 92px;
+        }
+        .sub {
+          font-size: 25px;
+        }
+        .lead {
+          font-size: 18px;
+          margin-top: 18px;
+        }
+        .pesan {
+          display: block;
+          text-align: center;
+        }
+        .jam {
+          margin-top: 26px;
+          gap: 24px;
+          font-size: 16px;
+        }
+        .menu {
+          padding: 26px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span>Bahari Rasa</span>
+      <nav><span>Menu</span><span>Lokasi</span><span>Jam buka</span><span>Kontak</span></nav>
+    </header>
+    <main>
+      <section class="muka">
+        <div>
+          <p class="sub">Warung makan khas Tegal</p>
+          <h1>Bahari Rasa</h1>
+          <p class="lead">
+            Nasi lengko, kupat glabed, dan sate kambing. Pesan dulu lewat WhatsApp, ambil tanpa
+            antre.
+          </p>
+          <span class="pesan">Pesan lewat WhatsApp</span>
+        </div>
+        <div class="jam">
+          <p><b>Senin–Sabtu</b>09.00–21.00</p>
+          <p><b>Minggu</b>10.00–17.00</p>
+          <p><b>Lokasi</b>Buka peta</p>
+        </div>
+      </section>
+      <section class="menu">
+        <h2>Makanan</h2>
+        <dl>
+          <div>
+            <dt>Nasi lengko<small>Tahu, tempe, taoge, bumbu kacang</small></dt>
+            <dd>12.000</dd>
+          </div>
+          <div>
+            <dt>Kupat glabed<small>Kuah kental kuning, sate kerang</small></dt>
+            <dd>15.000</dd>
+          </div>
+          <div>
+            <dt>Soto tauco<small>Ayam atau babat</small></dt>
+            <dd>18.000</dd>
+          </div>
+          <div>
+            <dt>Sate kambing<small>10 tusuk, sambal kecap</small></dt>
+            <dd>45.000</dd>
+          </div>
+          <div>
+            <dt>Tahu aci<small>Isi lima, digoreng saat dipesan</small></dt>
+            <dd>10.000</dd>
+          </div>
+        </dl>
+        <h2>Minuman</h2>
+        <dl>
+          <div>
+            <dt>Teh poci gula batu</dt>
+            <dd>8.000</dd>
+          </div>
+          <div>
+            <dt>Es teh</dt>
+            <dd>4.000</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+  </body>
+</html>

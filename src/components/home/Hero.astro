@@ -1,0 +1,261 @@
+---
+import Button from '@/components/ui/Button.astro';
+import FindingBadge from '@/components/security/FindingBadge.astro';
+import OrdersPanel from '@/components/mock/OrdersPanel.astro';
+
+const WORD_STAGGER_MS = 60;
+/** Kalimat kedua menyusul setelah kalimat pertama terbaca. */
+const SECOND_SENTENCE_MS = 420;
+const build = ['Kami', 'bangun', 'websitenya.'];
+const attack = ['Lalu', 'kami', 'coba', 'membobolnya.'];
+const words = [
+  ...build.map((text, i) => ({ text, delay: i * WORD_STAGGER_MS })),
+  ...attack.map((text, i) => ({ text, delay: SECOND_SENTENCE_MS + i * WORD_STAGGER_MS })),
+];
+---
+
+<section class="hero on-ink">
+  <div class="container-page">
+    <div class="intro">
+      <h1>
+        {
+          words.map(({ text, delay }) => (
+            <>
+              <span class="word">
+                <span style={`animation-delay: ${delay}ms`}>{text}</span>
+              </span>{' '}
+            </>
+          ))
+        }
+      </h1>
+      <div>
+        <p class="lead">
+          CodeHast membuat website untuk usaha, sekolah, dan organisasi. Uji keamanan bisa
+          ditambahkan, selalu dengan izin tertulis Anda.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <Button href="/kontak" size="lg">Minta penawaran</Button>
+          <a href="/paket" class="text-link text-link-block">Lihat harga</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="note">Contoh dari proyek demo. Toko, pembeli, dan angkanya fiktif.</p>
+    <div class="scene">
+      <div class="panel-wrap">
+        <OrdersPanel hasFinding />
+        <span class="scan-area" aria-hidden="true"><span class="scan"></span></span>
+      </div>
+      <div class="finding">
+        <div>
+          <p class="level"><FindingBadge value="Tinggi" label="Risiko tinggi" /></p>
+          <p class="name">Pesanan 1042 bisa dibuka akun lain</p>
+          <p>Server belum memeriksa pemilik pesanan.</p>
+        </div>
+        <p class="fixed-note">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2"></path>
+          </svg>
+          Cara menutupnya ada di laporan
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* overflow-anchor: gerak pembuka jangan dianggap peramban sebagai isi yang bergeser saat dimuat ulang. */
+  .hero {
+    overflow-anchor: none;
+    position: relative;
+    overflow: hidden;
+    padding-top: clamp(2.25rem, 4vw, 3.5rem);
+    background-image: radial-gradient(
+      70rem 34rem at 60% 105%,
+      rgb(36 97 245 / 0.55),
+      transparent 72%
+    );
+  }
+
+  .intro {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  h1 {
+    max-width: 13em;
+    font-size: clamp(2.625rem, 5.4vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .word {
+    display: inline-block;
+  }
+
+  /* Tiap kata naik dari balik garis dasarnya. Ruang bawahnya menjaga ekor huruf y dan g. */
+  .word > span {
+    display: inline-block;
+    padding-bottom: 0.2em;
+    margin-bottom: -0.2em;
+    animation: word-up 700ms var(--ease-out) backwards;
+  }
+
+  @keyframes word-up {
+    from {
+      clip-path: inset(0 0 100%);
+      transform: translateY(100%);
+    }
+
+    to {
+      clip-path: inset(0 -0.1em);
+      transform: none;
+    }
+  }
+
+  .scene {
+    position: relative;
+  }
+
+  /* Panel sengaja dipotong di bawah, dan di kanan pada layar sempit, lalu menempel ke ujung hero. */
+  .panel-wrap {
+    position: relative;
+    overflow: hidden;
+    height: 34.5rem;
+    border-radius: 12px 12px 0 0;
+    animation: rise 800ms var(--ease-out) backwards;
+  }
+
+  .panel-wrap :global(.mock) {
+    border-radius: 0;
+  }
+
+  .scan-area {
+    position: absolute;
+    overflow: hidden;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .note {
+    margin: clamp(2.25rem, 3.6vw, 3rem) 0 0.75rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(12%);
+    }
+  }
+
+  /* Garis pindai lewat satu kali. Temuan baru muncul setelah garis melewati barisnya. */
+  .scan {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100%;
+    background: linear-gradient(to top, rgb(36 97 245 / 0.28), transparent 9rem);
+    border-bottom: 2px solid #5b8bff;
+    opacity: 0;
+    transform: translateY(-100%);
+    animation: scan 1400ms var(--ease-in-out) 700ms;
+  }
+
+  @keyframes scan {
+    from {
+      opacity: 1;
+      transform: translateY(-100%);
+    }
+
+    90% {
+      opacity: 1;
+    }
+
+    to {
+      opacity: 0;
+      transform: translateY(0);
+    }
+  }
+
+  .panel-wrap :global(.found::before) {
+    animation: mark 200ms var(--ease-out) 1650ms backwards;
+  }
+
+  @keyframes mark {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Melayang di sudut bawah, di luar baris pesanan yang ditandai. */
+  .finding {
+    position: absolute;
+    right: -0.5rem;
+    bottom: 1rem;
+    width: min(19rem, 100%);
+    padding: 1.125rem 1.25rem;
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow:
+      0 0 0 1px rgb(15 27 48 / 0.1),
+      0 32px 64px -16px rgb(10 20 36 / 0.6);
+    color: #0f1b30;
+    font-size: 0.9375rem;
+    transform-origin: left bottom;
+    animation: land 400ms var(--ease-out) 1850ms backwards;
+  }
+
+  @keyframes land {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+    }
+  }
+
+  .name {
+    margin: 0.5rem 0 0.35rem;
+    font-size: 1.125rem;
+    font-weight: 620;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+
+  .fixed-note {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.875rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #dfe5ee;
+    color: #17703a;
+    font-weight: 550;
+  }
+
+  @media (min-width: 1024px) {
+    .intro {
+      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+      align-items: end;
+      gap: 4rem;
+    }
+  }
+
+  @media (min-width: 608px) {
+    .panel-wrap {
+      height: clamp(29.5rem, 40vw, 33rem);
+    }
+
+    .panel-wrap :global(.mock) {
+      width: max(100%, 900px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .word > span,
+    .panel-wrap,
+    .scan,
+    .finding,
+    .panel-wrap :global(.found::before) {
+      animation: none;
+    }
+  }
+</style>

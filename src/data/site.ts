@@ -1,8 +1,3 @@
-export interface NavItem {
-  label: string;
-  href: string;
-}
-
 const rawSiteUrl = import.meta.env.PUBLIC_SITE_URL?.trim() || 'https://codehast.id';
 const rawWhatsapp = (import.meta.env.PUBLIC_WHATSAPP_NUMBER?.trim() || '').replace(/\D/g, '');
 const rawEmail = import.meta.env.PUBLIC_CONTACT_EMAIL?.trim() || '';
@@ -17,30 +12,19 @@ export const site = {
     'CodeHast membantu UMKM, sekolah, dan organisasi memiliki website profesional yang aman serta layanan penetration testing berbasis izin tertulis.',
   siteUrl: rawSiteUrl.replace(/\/+$/, ''),
   whatsappNumber: rawWhatsapp,
-  whatsappDisplay: rawWhatsapp ? `+${rawWhatsapp}` : '[ISI: nomor WhatsApp resmi CodeHast]',
+  whatsappDisplay: rawWhatsapp ? `+${rawWhatsapp}` : '',
   contactEmail: rawEmail,
-  emailDisplay: rawEmail || '[ISI: email resmi CodeHast]',
+  emailDisplay: rawEmail || '',
   formEndpoint: rawFormEndpoint,
   analyticsSrc: rawAnalyticsSrc,
   analyticsId: rawAnalyticsId,
-  responseHours:
-    '[ISI: jam dan estimasi waktu respons, mis. Senin–Sabtu 09.00–17.00 WIB, balas maks. 1x24 jam]',
-  responseTimeShort: '[ISI: estimasi waktu respons, mis. maksimal 1x24 jam kerja]',
+  responseHours: '',
+  responseTimeShort: '',
   serviceArea: 'Kota Tegal dan sekitarnya (layanan daring menjangkau seluruh Indonesia)',
-  officeAddress: '[ISI: alamat atau area layanan resmi]',
+  officeAddress: 'Kota Tegal, Jawa Tengah',
   defaultWhatsappMessage: 'Halo CodeHast, saya ingin bertanya tentang layanan Anda.',
-  navItems: [
-    { label: 'Layanan', href: '/layanan' },
-    { label: 'Paket', href: '/paket' },
-    { label: 'Portofolio', href: '/portofolio' },
-    { label: 'Proses', href: '/proses' },
-    { label: 'Artikel', href: '/artikel' },
-    { label: 'Tentang', href: '/tentang' },
-  ] satisfies NavItem[],
   social: {
-    instagramLabel: '[ISI: akun Instagram CodeHast]',
     instagramUrl: '',
-    githubLabel: '[ISI: akun GitHub CodeHast]',
     githubUrl: '',
   },
   founders: [
@@ -48,7 +32,7 @@ export const site = {
       name: 'Eko Saputro',
       initials: 'ES',
       nim: '23215050',
-      role: 'Ketua · Hubungan Klien, Pemasaran & Penetration Testing',
+      role: 'Ketua, Hubungan Klien, Pemasaran & Penetration Testing',
       bio: 'Mahasiswa Teknik Informatika yang memimpin komunikasi klien, perencanaan strategi pemasaran edukatif, dan pelaksanaan pengujian keamanan aplikasi web berbasis metodologi OWASP Top 10.',
     },
     {

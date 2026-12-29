@@ -4,15 +4,13 @@ import { formatRupiah } from '@/data/site';
 import Button from '@/components/ui/Button.astro';
 
 interface Props {
-  title: string;
+  caption: string;
   items: PackageItem[];
-  type: 'website' | 'pentest';
 }
 
-const { title, items, type } = Astro.props;
+const { caption, items } = Astro.props;
 
 const websiteRows = [
-  { label: 'Harga', values: (p: PackageItem) => formatRupiah(p.harga) },
   {
     label: 'Jumlah halaman',
     values: (p: PackageItem) =>
@@ -52,7 +50,6 @@ const websiteRows = [
 ];
 
 const pentestRows = [
-  { label: 'Harga', values: (p: PackageItem) => formatRupiah(p.harga) },
   {
     label: 'Cakupan',
     values: (p: PackageItem) =>
@@ -80,76 +77,91 @@ const pentestRows = [
   { label: 'Estimasi pengerjaan', values: (p: PackageItem) => p.durasi },
 ];
 
-const rows = type === 'website' ? websiteRows : pentestRows;
+const isWebsite = items[0]?.kategori === 'website';
+const rows = [
+  { label: 'Cocok untuk', values: (p: PackageItem) => p.cocokUntuk },
+  ...(isWebsite ? websiteRows : pentestRows),
+  { label: 'Tidak termasuk', values: (p: PackageItem) => p.tidakTermasuk.join('; ') },
+];
 ---
 
-<div class="space-y-4">
-  <h3 class="text-xl font-bold text-[var(--text)]">{title}</h3>
-
-  <!-- Desktop / Tablet table -->
-  <div class="hidden md:block overflow-x-auto card-surface">
-    <table class="w-full border-collapse text-left text-sm">
-      <thead>
-        <tr class="border-b border-[var(--border)] bg-[var(--bg)]">
-          <th class="p-4 font-semibold text-[var(--muted)] w-1/4">Spesifikasi</th>
-          {
-            items.map((pkg) => (
-              <th class="p-4 font-bold text-base text-[var(--primary)]">{pkg.nama}</th>
-            ))
-          }
-        </tr>
-      </thead>
-      <tbody>
+<div class="panel hidden py-6 md:block">
+  <table class="w-full table-fixed border-collapse text-left">
+    <caption class="sr-only">{caption}</caption>
+    <thead>
+      <tr class="border-b border-[var(--border)] align-bottom">
+        <td class="w-1/5"></td>
         {
-          rows.map((row) => (
-            <tr class="border-b border-[var(--border)] last:border-b-0">
-              <th scope="row" class="p-4 font-medium text-[var(--text)] align-top">
-                {row.label}
-              </th>
-              {items.map((pkg) => (
-                <td class="p-4 text-[var(--muted)] align-top">{row.values(pkg)}</td>
-              ))}
-            </tr>
+          items.map((pkg) => (
+            <th scope="col" class="pr-6 pb-4">
+              <span class="block text-lg">{pkg.nama}</span>
+              <span class="block text-xl font-semibold tracking-[-0.02em] text-[var(--primary)]">
+                {formatRupiah(pkg.harga)}
+              </span>
+            </th>
           ))
         }
-        <tr class="bg-[var(--bg)]/50">
-          <td class="p-4"></td>
-          {
-            items.map((pkg) => (
-              <td class="p-4">
-                <Button href={`/kontak?paket=${pkg.id}`} variant="secondary" class="w-full text-sm">
-                  Pilih {pkg.nama}
-                </Button>
-              </td>
-            ))
-          }
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- Mobile stacked cards -->
-  <div class="grid gap-4 md:hidden">
-    {
-      items.map((pkg) => (
-        <div class="card-surface p-4 space-y-3">
-          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
-            <h4 class="font-bold text-lg text-[var(--primary)]">{pkg.nama}</h4>
-            <span class="font-bold text-[var(--text)]">{formatRupiah(pkg.harga)}</span>
-          </div>
-          <dl class="space-y-2 text-sm">
-            {rows.slice(1).map((row) => (
-              <div class="flex justify-between gap-3">
-                <dt class="text-[var(--muted)]">{row.label}</dt>
-                <dd class="text-right font-medium text-[var(--text)]">{row.values(pkg)}</dd>
-              </div>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr class="border-b border-[var(--border)] align-top">
+            <th scope="row" class="py-3.5 pr-6 font-semibold">
+              {row.label}
+            </th>
+            {items.map((pkg) => (
+              <td class="py-3.5 pr-6">{row.values(pkg)}</td>
             ))}
-          </dl>
-          <Button href={`/kontak?paket=${pkg.id}`} variant="secondary" class="w-full text-sm">
-            Pilih {pkg.nama}
-          </Button>
-        </div>
-      ))
-    }
-  </div>
+          </tr>
+        ))
+      }
+      <tr>
+        <td></td>
+        {
+          items.map((pkg) => (
+            <td class="pt-5 pr-6">
+              <Button href={`/kontak?paket=${pkg.id}`} variant="secondary">
+                Pilih {pkg.nama}
+              </Button>
+            </td>
+          ))
+        }
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="panel md:hidden">
+  {
+    items.map((pkg) => (
+      <details class="accordion group border-b border-[var(--border)] last:border-b-0">
+        <summary class="flex min-h-[56px] cursor-pointer list-none items-center gap-3 py-3 select-none [&::-webkit-details-marker]:hidden">
+          <h3 class="grow">{pkg.nama}</h3>
+          <span class="font-semibold">{formatRupiah(pkg.harga)}</span>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            aria-hidden="true"
+            class="shrink-0 transition-transform duration-200 ease-[var(--ease-out)] group-open:rotate-180 motion-reduce:transition-none"
+          >
+            <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </summary>
+        <dl class="mb-5">
+          {rows.map((row) => (
+            <div class="grid grid-cols-[2fr_3fr] gap-4 border-t border-[var(--border)] py-3">
+              <dt class="text-[var(--muted)]">{row.label}</dt>
+              <dd>{row.values(pkg)}</dd>
+            </div>
+          ))}
+        </dl>
+        <Button href={`/kontak?paket=${pkg.id}`} variant="secondary" class="mb-5 w-full">
+          Pilih {pkg.nama}
+        </Button>
+      </details>
+    ))
+  }
 </div>

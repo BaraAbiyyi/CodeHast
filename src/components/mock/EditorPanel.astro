@@ -1,0 +1,175 @@
+---
+import MockFrame from './MockFrame.astro';
+
+interface Props {
+  class?: string;
+}
+
+const nav = ['Beranda', 'Profil', 'Jurusan', 'Berita', 'PPDB', 'Galeri'];
+const settings = [
+  ['Status', 'Siap terbit'],
+  ['Tanggal', '29 Des 2026'],
+  ['Kategori', 'Pengumuman'],
+  ['Alamat', '/berita/jadwal-ujian'],
+];
+---
+
+<MockFrame
+  class={Astro.props.class}
+  tab="Tulis berita"
+  path="/smk/berita/baru"
+  label="Contoh panel pengelola konten website SMK Nusa Mandiri: menulis berita dan melihat pratinjaunya di ponsel. Data contoh."
+>
+  <aside>
+    <p class="m-brand"><span class="m-logo" style="background:#14532d">N</span>Nusa Mandiri</p>
+    <div class="m-nav">
+      {nav.map((item) => <span class:list={{ 'm-on': item === 'Berita' }}>{item}</span>)}
+    </div>
+  </aside>
+  <div class="m-main">
+    <div class="m-head">
+      <div>
+        <p class="m-title">Tulis berita</p>
+        <p class="m-muted">Tersimpan otomatis pukul 09.14</p>
+      </div>
+      <span class="m-btn">Terbitkan</span>
+    </div>
+    <div class="cols">
+      <div>
+        <p class="field-label">Judul</p>
+        <p class="field">Jadwal ujian akhir semester ganjil</p>
+        <p class="field-label">Isi</p>
+        <div class="field body">
+          <p class="tools">
+            <b>B</b><i>I</i><u>U</u><span>Judul</span><span>Daftar</span><span>Foto</span>
+          </p>
+          <p>
+            Ujian akhir semester ganjil untuk kelas X sampai XII berlangsung Senin sampai Jumat.
+          </p>
+          <p>
+            Sesi pagi dimulai pukul 07.30, sesi siang pukul 10.00. Siswa hadir 15 menit lebih awal.<span
+              class="caret"></span>
+          </p>
+        </div>
+        <dl>
+          {
+            settings.map(([label, value]) => (
+              <div>
+                <dt class="m-muted">{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <div class="preview">
+        <p class="field-label">Pratinjau ponsel</p>
+        <div class="phone">
+          <p class="bar">SMK Nusa Mandiri</p>
+          <div class="copy">
+            <p class="m-muted">29 Desember 2026</p>
+            <p class="head">Jadwal ujian akhir semester ganjil</p>
+            <p>
+              Ujian akhir semester ganjil untuk kelas X sampai XII berlangsung Senin sampai Jumat.
+            </p>
+            <p>Sesi pagi dimulai pukul 07.30, sesi siang pukul 10.00.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</MockFrame>
+
+<style>
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17em;
+    gap: 2.4em;
+  }
+
+  .field-label {
+    margin-bottom: 0.4em;
+    font-weight: 600;
+  }
+
+  .field {
+    margin-bottom: 1.2em;
+    padding: 0.75em 1em;
+    border: 1px solid #ccd5e2;
+    border-radius: 0.5em;
+  }
+
+  .body {
+    min-height: 13.4em;
+  }
+
+  .body p + p {
+    margin-top: 0.9em;
+  }
+
+  .tools {
+    display: flex;
+    gap: 1.3em;
+    margin: -0.1em -1em 0;
+    padding: 0 1em 0.7em;
+    border-bottom: 1px solid #e4e9f1;
+    color: #55647d;
+  }
+
+  .caret {
+    display: inline-block;
+    width: 1.5px;
+    height: 1.1em;
+    margin-left: 2px;
+    background-color: #2461f5;
+    vertical-align: -0.15em;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: 7em 1fr;
+    padding: 0.55em 0;
+    border-top: 1px solid #e4e9f1;
+  }
+
+  dd {
+    font-weight: 550;
+  }
+
+  .phone {
+    overflow: hidden;
+    height: 29em;
+    border: 0.5em solid #14213a;
+    border-radius: 1.9em;
+  }
+
+  .bar {
+    padding: 0.8em 1em;
+    background-color: #14532d;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .copy {
+    display: grid;
+    gap: 0.7em;
+    padding: 1.1em 1em;
+  }
+
+  .head {
+    font-size: 1.35em;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  @container (max-width: 599px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .phone {
+      height: auto;
+    }
+  }
+</style>

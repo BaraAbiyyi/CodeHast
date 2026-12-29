@@ -122,7 +122,6 @@ export const packages: PackageItem[] = [
 
 export const websitePackages = packages.filter((p) => p.kategori === 'website');
 export const pentestPackages = packages.filter((p) => p.kategori === 'pentest');
-export const featuredPackages = packages.filter((p) => p.unggulan);
 
 export function getPackageById(id: string | null | undefined): PackageItem | undefined {
   if (!id) return undefined;
@@ -132,18 +131,18 @@ export function getPackageById(id: string | null | undefined): PackageItem | und
 export const combinedOffering = {
   headline: 'Paket Gabungan (Website + Penetration Testing)',
   description:
-    'Butuh website sekaligus yakin aman? Ambil paket Website + Pentest dan dapatkan potongan harga.',
-  discountNote: '[ISI: persen potongan paket gabungan]',
+    'Butuh website sekaligus yakin aman? Keduanya bisa dikerjakan berurutan dalam satu proyek.',
+  discountNote: 'Potongan harga paket gabungan ditulis di penawaran',
   lightCheckTitle: 'Pemeriksaan Keamanan Ringan',
   lightCheckDescription:
     'Pengecekan awal terhadap konfigurasi HTTPS, security header, dan versi CMS sebagai langkah pembuka. Hanya dilakukan setelah persetujuan pemilik website.',
-  lightCheckPrice: '[ISI: harga/gratis]',
+  lightCheckPrice: 'dibahas saat konsultasi',
 };
 
 export const generalTerms: string[] = [
-  'Pembayaran: [ISI: skema DP, usulan DP 50% dan pelunasan saat serah terima].',
+  'Skema pembayaran disepakati sebelum pengerjaan dimulai.',
   'Perpanjangan domain/hosting tahun kedua dan seterusnya di luar paket.',
-  'Revisi desain: [ISI: jumlah revisi minor].',
+  'Jumlah revisi desain ditulis di penawaran.',
   'Pekerjaan di luar cakupan paket dihitung terpisah setelah disepakati bersama.',
   'Layanan Penetration Testing wajib disertai surat perjanjian, izin pengujian tertulis, dan perjanjian kerahasiaan (NDA).',
   'Harga dapat menyesuaikan kebutuhan khusus proyek; harga final disepakati setelah konsultasi awal.',

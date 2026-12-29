@@ -19,6 +19,8 @@ const projectsCollection = defineCollection({
     tanggal: z.string(),
     urut: z.number(),
     catatanLab: z.string().optional(),
+    /** Website demo yang bisa dibuka, beserta gambar laporannya. */
+    demoUrl: z.string().optional(),
   }),
 });
 

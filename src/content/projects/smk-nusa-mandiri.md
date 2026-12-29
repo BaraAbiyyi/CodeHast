@@ -19,7 +19,7 @@ teknologi:
   - 'SSL (HTTPS)'
 durasi: '±10–14 hari kerja'
 hasilTarget: 'Target rancangan: admin atau staf tata usaha sekolah dapat memperbarui berita, galeri, dan jadwal pendaftaran sendiri tanpa bantuan teknis berulang.'
-gambar: '/img/portofolio/smk-nusa-mandiri.svg'
+gambar: '/img/portofolio/smk-nusa-mandiri.webp'
 tanggal: '2026-12-02'
 urut: 2
 ---

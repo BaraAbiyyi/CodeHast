@@ -1,0 +1,28 @@
+---
+import ArrowLink from '@/components/ui/ArrowLink.astro';
+import FaqList from '@/components/FaqList.astro';
+import { faqItems } from '@/data/faq';
+
+interface Props {
+  title: string;
+  /** Pertanyaan persis seperti di `src/data/faq.ts`. */
+  questions: string[];
+}
+
+const { title, questions } = Astro.props;
+const items = questions.map((question) => {
+  const item = faqItems.find((entry) => entry.question === question);
+  if (!item) throw new Error(`Pertanyaan "${question}" tidak ada di data FAQ`);
+  return item;
+});
+---
+
+<section class="section-space" aria-labelledby="faq-title">
+  <div class="container-page grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-20">
+    <div data-reveal>
+      <h2 id="faq-title">{title}</h2>
+      <ArrowLink href="/faq" class="mt-4">Semua pertanyaan</ArrowLink>
+    </div>
+    <FaqList items={items} />
+  </div>
+</section>

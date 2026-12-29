@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Section from '@/components/ui/Section.astro';
-import Badge from '@/components/ui/Badge.astro';
-import Card from '@/components/ui/Card.astro';
+import PageHero from '@/components/layout/PageHero.astro';
 import Button from '@/components/ui/Button.astro';
 import { site } from '@/data/site';
 
@@ -57,34 +56,29 @@ const jsonLd = {
   description="Komitmen etika dan legalitas penetration testing CodeHast: wajib izin tertulis, NDA, pembatasan akses data, dan penghapusan data uji."
   jsonLd={jsonLd}
 >
+  <PageHero>
+    <h1>Etika pengujian keamanan</h1>
+    <p class="lead mt-5">
+      Pengujian keamanan bertujuan melindungi pemilik website, bukan menimbulkan risiko baru. Tujuh
+      aturan ini wajib berlaku pada setiap layanan penetration testing CodeHast.
+    </p>
+  </PageHero>
   <Section>
-    <div class="mx-auto max-w-3xl space-y-6">
-      <Badge variant="primary">Etika &amp; Legalitas</Badge>
-      <h1>Komitmen Etika Pengujian Keamanan CodeHast</h1>
-      <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
-        Pengujian keamanan bertujuan melindungi pemilik website, bukan menimbulkan risiko baru.
-        Tujuh prinsip di bawah ini berlaku wajib pada setiap layanan penetration testing CodeHast.
-      </p>
-
-      <div class="space-y-4">
-        {
-          commitments.map((item) => (
-            <Card class="space-y-1.5">
-              <h2 class="text-lg font-bold text-[var(--primary)]">{item.title}</h2>
-              <p class="text-sm sm:text-base text-[var(--muted)] leading-relaxed">{item.desc}</p>
-            </Card>
-          ))
-        }
-      </div>
-
-      <div class="pt-4 flex flex-wrap gap-3">
-        <Button href="/kontak?layanan=pentest" variant="primary">
-          Ajukan Pengujian dengan Izin Resmi
-        </Button>
-        <Button href="/layanan/penetration-testing" variant="secondary">
-          Detail Layanan Pentest
-        </Button>
-      </div>
+    <div class="max-w-[42rem] space-y-8">
+      {
+        commitments.map((item) => (
+          <section>
+            <h2 class="text-xl">{item.title}</h2>
+            <p class="mt-2 text-[17px]">{item.desc}</p>
+          </section>
+        ))
+      }
+    </div>
+    <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2">
+      <Button href="/kontak?layanan=pentest">Ajukan Pengujian</Button>
+      <a href="/layanan/penetration-testing" class="text-link text-link-block">
+        Detail layanan pentest
+      </a>
     </div>
   </Section>
 </BaseLayout>

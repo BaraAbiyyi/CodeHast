@@ -7,31 +7,23 @@ interface Props {
 const { question, open = false } = Astro.props;
 ---
 
-<details
-  class="group card-surface overflow-hidden transition-colors"
-  open={open ? true : undefined}
->
+<details class="accordion group border-b border-[var(--border)]" open={open ? true : undefined}>
   <summary
-    class="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-[var(--text)] select-none hover:bg-[var(--bg)]/60"
+    class="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-[17px] font-medium select-none [&::-webkit-details-marker]:hidden"
   >
     <span>{question}</span>
-    <span
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
       aria-hidden="true"
-      class="shrink-0 text-[var(--primary)] transition-transform duration-200 group-open:rotate-180"
+      class="shrink-0 transition-transform duration-200 ease-[var(--ease-out)] group-open:rotate-180 motion-reduce:transition-none"
     >
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-        <path
-          d="M5 7.5L10 12.5L15 7.5"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"></path>
-      </svg>
-    </span>
+      <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2"></path>
+    </svg>
   </summary>
-  <div
-    class="border-t border-[var(--border)] px-5 py-4 text-sm sm:text-base text-[var(--muted)] leading-relaxed"
-  >
+  <div class="max-w-[42rem] pb-5 text-[var(--muted)]">
     <slot />
   </div>
 </details>

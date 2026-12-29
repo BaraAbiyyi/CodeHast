@@ -1,0 +1,112 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/layout/PageHero.astro';
+import ArrowLink from '@/components/ui/ArrowLink.astro';
+import Button from '@/components/ui/Button.astro';
+import { solutions } from '@/data/solutions';
+import { getPackageById } from '@/data/packages';
+import { formatRupiah, site } from '@/data/site';
+
+const rows = solutions.map((item) => {
+  const pkg = getPackageById(item.packageId);
+  if (!pkg) throw new Error(`Paket ${item.packageId} pada solusi ${item.id} tidak ditemukan`);
+  return { ...item, pkg };
+});
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Beranda', item: site.siteUrl },
+    { '@type': 'ListItem', position: 2, name: 'Solusi', item: `${site.siteUrl}/solusi` },
+  ],
+};
+---
+
+<BaseLayout
+  title="Solusi untuk Kuliner, Sekolah, Toko, dan Komunitas | CodeHast"
+  description="Kebutuhan website dan uji keamanan untuk warung, sekolah, toko oleh-oleh, dan komunitas, lengkap dengan contoh demo dan paket yang sesuai."
+  jsonLd={jsonLd}
+>
+  <PageHero>
+    <h1 class="max-w-[13em]">Mulai dari masalah di tempat Anda</h1>
+    <p class="lead mt-5">
+      Empat bidang dengan kebutuhan yang berbeda. Semua contoh di bawah proyek demo atau simulasi
+      lab.
+    </p>
+    <ul class="mt-6 flex flex-wrap gap-x-7">
+      {
+        rows.map((item) => (
+          <li>
+            <a href={`#${item.id}`} class="text-link text-link-block">
+              {item.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </PageHero>
+
+  {
+    rows.map((item, index) => (
+      <section
+        id={item.id}
+        class:list={['section-space scroll-mt-16', index % 2 === 1 && 'bg-[var(--mist)]']}
+        aria-labelledby={`${item.id}-title`}
+      >
+        <div class:list={['container-page solution', { flipped: index % 2 === 1 }]}>
+          <div class="copy" data-reveal>
+            <h2 id={`${item.id}-title`}>{item.title}</h2>
+            <p class="mt-4 text-[17px] text-[var(--muted)]">{item.problem}</p>
+            <ul class="plain-list mt-5">
+              {item.answers.map((answer) => (
+                <li>{answer}</li>
+              ))}
+            </ul>
+            <p class="mt-6 font-semibold">
+              Paket {item.pkg.kategori === 'pentest' ? 'uji ' : ''}
+              {item.pkg.nama}, {formatRupiah(item.pkg.harga)}
+              <span class="block font-normal text-[var(--muted)]">{item.pkg.durasi}</span>
+            </p>
+            <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Button href={`/kontak?paket=${item.pkg.id}`}>Minta penawaran</Button>
+              <ArrowLink href={`/portofolio/${item.project}`}>Lihat contohnya</ArrowLink>
+            </div>
+          </div>
+          <img
+            src={item.image}
+            alt={item.imageAlt}
+            width="1280"
+            height="800"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            class="framed h-auto w-full"
+            data-reveal
+          />
+        </div>
+      </section>
+    ))
+  }
+</BaseLayout>
+
+<style>
+  .solution {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .solution {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+      align-items: center;
+      gap: 5rem;
+    }
+
+    .flipped {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    }
+
+    .flipped .copy {
+      order: 1;
+    }
+  }
+</style>

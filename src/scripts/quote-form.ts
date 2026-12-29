@@ -241,6 +241,13 @@ export function initQuoteForm() {
     initialLayanan = 'pentest';
   }
 
+  const secondPackage = PACKAGE_OPTIONS.find(
+    (opt) => opt.kategori === 'pentest' && opt.id === params.get('pentest'),
+  );
+  if (secondPackage && initialLayanan === 'keduanya' && !pesanTextarea.value) {
+    pesanTextarea.value = `Paket uji keamanan yang diminati: ${secondPackage.label}.`;
+  }
+
   layananSelect.value = initialLayanan;
   populatePackages(initialLayanan, queryPaket);
   syncPentestVisibility();

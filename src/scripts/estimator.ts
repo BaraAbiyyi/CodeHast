@@ -1,3 +1,5 @@
+import { buildQuoteHref } from '@/scripts/quote-href';
+
 export function initEstimator() {
   const form = document.getElementById('cost-estimator-form') as HTMLFormElement | null;
   if (!form) return;
@@ -40,17 +42,7 @@ export function initEstimator() {
       discountEl.classList.toggle('hidden', !(webPrice > 0 && penPrice > 0));
     }
 
-    const webVal = websiteSelect.value;
-    const penVal = pentestSelect.value;
-    if (webVal && penVal) {
-      ctaLink.href = `/kontak?layanan=keduanya&paket=${encodeURIComponent(webVal)}`;
-    } else if (webVal) {
-      ctaLink.href = `/kontak?paket=${encodeURIComponent(webVal)}`;
-    } else if (penVal) {
-      ctaLink.href = `/kontak?paket=${encodeURIComponent(penVal)}`;
-    } else {
-      ctaLink.href = '/kontak';
-    }
+    ctaLink.href = buildQuoteHref(websiteSelect.value, pentestSelect.value);
   }
 
   form.addEventListener('submit', (event) => event.preventDefault());

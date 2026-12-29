@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Section from '@/components/ui/Section.astro';
-import Card from '@/components/ui/Card.astro';
+import PageHero from '@/components/layout/PageHero.astro';
+import EditorPanel from '@/components/mock/EditorPanel.astro';
+import PriceList from '@/components/PriceList.astro';
 import Button from '@/components/ui/Button.astro';
-import Badge from '@/components/ui/Badge.astro';
-import PackageCard from '@/components/PackageCard.astro';
 import ProcessSteps from '@/components/ProcessSteps.astro';
 import { websitePackages } from '@/data/packages';
 import { site } from '@/data/site';
@@ -91,91 +91,69 @@ const shortSteps = [
   description="Pembuatan website profesional, cepat, dan aman untuk UMKM, sekolah, dan komunitas mulai Rp 1.500.000 dengan pelatihan pengelolaan."
   jsonLd={jsonLd}
 >
-  <Section>
-    <div class="max-w-3xl space-y-4">
-      <Badge variant="accent">Layanan 1 · Pembuatan Website</Badge>
-      <h1>Website rapi, cepat dibuka di ponsel, dan aman sejak hari pertama</h1>
-      <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
-        Kami merancang website yang menjawab kebutuhan pengunjung dengan cepat: apa usaha Anda,
-        berapa harganya, dan bagaimana cara menghubungi Anda.
-      </p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <Button href="/kontak?layanan=website" variant="primary" size="lg">
-          Konsultasi Website
-        </Button>
-        <Button href="/portofolio" variant="secondary" size="lg"> Lihat Contoh Demo </Button>
-      </div>
+  <PageHero>
+    <h1 class="max-w-[52rem]">Website yang rapi, cepat dibuka di ponsel, dan aman</h1>
+    <p class="lead mt-5">
+      Pengunjung biasanya mencari tiga hal: apa usaha Anda, berapa harganya, dan bagaimana
+      menghubungi Anda. Website kami dirancang untuk menjawabnya dengan cepat.
+    </p>
+    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+      <Button href="/kontak?layanan=website">Konsultasi Website</Button>
+      <a href="/portofolio" class="text-link text-link-block">Lihat contoh demo</a>
     </div>
-  </Section>
+    <div slot="visual"><EditorPanel /></div>
+  </PageHero>
 
-  <Section surface>
-    <h2 class="text-2xl font-bold text-[var(--text)] mb-6">Jenis Website yang Kami Kerjakan</h2>
-    <div class="grid gap-6 md:grid-cols-3">
+  <Section title="Jenis website">
+    <dl class="panel">
       {
         websiteTypes.map((item) => (
-          <Card class="space-y-2">
-            <h3 class="text-lg font-bold text-[var(--primary)]">{item.title}</h3>
-            <p class="text-sm text-[var(--muted)] leading-relaxed">{item.desc}</p>
-          </Card>
+          <div class="grid gap-1 border-b border-[var(--border)] py-4 sm:grid-cols-[260px_1fr] sm:gap-6">
+            <dt class="font-bold">{item.title}</dt>
+            <dd class="text-[var(--muted)]">{item.desc}</dd>
+          </div>
         ))
       }
-    </div>
+    </dl>
   </Section>
 
-  <Section>
-    <div class="grid gap-8 lg:grid-cols-2 lg:items-start">
-      <div class="space-y-4">
-        <h2 class="text-2xl font-bold text-[var(--text)]">Apa yang Anda Dapatkan?</h2>
-        <ul class="space-y-2.5 text-sm sm:text-base text-[var(--text)] list-disc pl-5">
-          <li>Tampilan responsif yang nyaman dibaca di layar ponsel maupun komputer.</li>
-          <li>Sertifikat keamanan SSL (HTTPS) agar website aman dan dipercaya peramban.</li>
-          <li>
-            Integrasi tombol WhatsApp dengan pesan otomatis agar calon pelanggan langsung terhubung.
-          </li>
-          <li>
-            Struktur halaman ramah mesin pencari (SEO dasar pada paket Business &amp; E-Commerce).
-          </li>
-          <li>Pelatihan singkat pengelolaan untuk pemilik atau admin usaha.</li>
-          <li>Garansi perbaikan kesalahan teknis selama 14 hari setelah serah terima.</li>
-        </ul>
-      </div>
-
-      <Card padding="lg" class="space-y-4">
-        <h2 class="text-xl font-bold text-[var(--text)]">
-          Teknologi yang Kami Gunakan (Bahasa Sederhana)
-        </h2>
-        <div class="space-y-4">
-          {
-            techList.map((t) => (
-              <div class="border-b border-[var(--border)] pb-3 last:border-b-0 last:pb-0">
-                <h3 class="text-base font-bold text-[var(--primary)]">{t.name}</h3>
-                <p class="mt-1 text-sm text-[var(--muted)] leading-relaxed">{t.desc}</p>
-              </div>
-            ))
-          }
-        </div>
-      </Card>
-    </div>
+  <Section title="Harga">
+    <a slot="intro" href="/paket#website" class="text-link text-link-block">
+      Bandingkan isi paket
+    </a>
+    <PriceList items={websitePackages} />
   </Section>
 
-  <Section surface>
-    <h2 class="text-2xl font-bold text-[var(--text)] mb-6">Ringkasan Paket Pembuatan Website</h2>
-    <div class="grid gap-6 md:grid-cols-3">
+  <Section title="Yang Anda dapatkan">
+    <ul class="plain-list max-w-[42rem] text-[17px]">
+      <li>Tampilan responsif yang nyaman dibaca di layar ponsel maupun komputer.</li>
+      <li>Sertifikat keamanan SSL (HTTPS) agar website aman dan dipercaya peramban.</li>
+      <li>
+        Integrasi tombol WhatsApp dengan pesan otomatis agar calon pelanggan langsung terhubung.
+      </li>
+      <li>
+        Struktur halaman ramah mesin pencari (SEO dasar pada paket Business &amp; E-Commerce).
+      </li>
+      <li>Pelatihan singkat pengelolaan untuk pemilik atau admin usaha.</li>
+      <li>Garansi perbaikan kesalahan teknis selama 14 hari setelah serah terima.</li>
+    </ul>
+  </Section>
+
+  <Section title="Teknologi yang dipakai">
+    <dl class="panel">
       {
-        websitePackages.map((pkg) => (
-          <PackageCard pkg={pkg} featured={pkg.id === 'website-business'} />
+        techList.map((item) => (
+          <div class="grid gap-1 border-b border-[var(--border)] py-4 sm:grid-cols-[260px_1fr] sm:gap-6">
+            <dt class="font-bold">{item.name}</dt>
+            <dd class="text-[var(--muted)]">{item.desc}</dd>
+          </div>
         ))
       }
-    </div>
+    </dl>
   </Section>
 
-  <Section>
-    <h2 class="text-2xl font-bold text-[var(--text)] mb-6">Alur Singkat Pengerjaan</h2>
-    <ProcessSteps steps={shortSteps} columns={4} />
-    <div class="mt-8 text-center">
-      <Button href="/kontak?layanan=website" variant="primary" size="lg">
-        Minta Penawaran Website
-      </Button>
-    </div>
+  <Section title="Alur pengerjaan">
+    <a slot="intro" href="/proses" class="text-link text-link-block">Proses lengkap</a>
+    <ProcessSteps steps={shortSteps} />
   </Section>
 </BaseLayout>

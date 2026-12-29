@@ -2,9 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Section from '@/components/ui/Section.astro';
-import Card from '@/components/ui/Card.astro';
-import Badge from '@/components/ui/Badge.astro';
-import Button from '@/components/ui/Button.astro';
+import PageHero from '@/components/layout/PageHero.astro';
 import { site } from '@/data/site';
 
 const articles = (await getCollection('articles')).sort(
@@ -34,139 +32,79 @@ const jsonLd = {
   description="Panduan sederhana seputar website UMKM, biaya pembuatan website, keamanan WordPress, dan pengenalan penetration testing."
   jsonLd={jsonLd}
 >
+  <PageHero>
+    <h1>Artikel</h1>
+    <p class="lead mt-5">
+      Bacaan singkat dengan bahasa sederhana untuk membantu pemilik UMKM, sekolah, dan organisasi
+      mengelola website dengan lebih aman.
+    </p>
+  </PageHero>
   <Section>
-    <div class="max-w-3xl space-y-4">
-      <Badge variant="accent">Edukasi Praktis</Badge>
-      <h1>Artikel &amp; Panduan Keamanan Website</h1>
-      <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
-        Bacaan singkat dengan bahasa sederhana untuk membantu pemilik UMKM, sekolah, dan organisasi
-        mengelola website dengan lebih aman.
-      </p>
-
-      <div
-        class="flex flex-wrap gap-2 pt-2"
-        role="group"
-        aria-label="Filter kategori artikel"
-        id="article-filters"
-      >
-        <button
-          type="button"
-          data-cat="all"
-          aria-pressed="true"
-          class="min-h-[44px] rounded-[12px] border border-[var(--accent)] bg-[var(--info-bg)] px-4 py-2 text-sm font-semibold text-[var(--accent)] cursor-pointer"
-        >
-          Semua ({articles.length})
-        </button>
-        <button
-          type="button"
-          data-cat="Website"
-          aria-pressed="false"
-          class="min-h-[44px] rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--text)] hover:bg-[var(--bg)] cursor-pointer"
-        >
-          Website
-        </button>
-        <button
-          type="button"
-          data-cat="Keamanan"
-          aria-pressed="false"
-          class="min-h-[44px] rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--text)] hover:bg-[var(--bg)] cursor-pointer"
-        >
-          Keamanan
-        </button>
-        <button
-          type="button"
-          data-cat="Bisnis"
-          aria-pressed="false"
-          class="min-h-[44px] rounded-[12px] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--text)] hover:bg-[var(--bg)] cursor-pointer"
-        >
-          Bisnis
-        </button>
-      </div>
+    <label for="article-search" class="mb-2 block font-medium">Cari artikel</label>
+    <input
+      type="search"
+      id="article-search"
+      class="form-control max-w-[26rem]"
+      placeholder="Mis. WordPress atau biaya"
+      autocomplete="off"
+    />
+    <div
+      class="mt-5 flex flex-wrap gap-2"
+      role="group"
+      aria-label="Filter kategori artikel"
+      id="article-filters"
+    >
+      <button type="button" class="filter-button" aria-pressed="true" data-cat="all">
+        Semua ({articles.length})
+      </button>
+      <button type="button" class="filter-button" aria-pressed="false" data-cat="Website">
+        Website
+      </button>
+      <button type="button" class="filter-button" aria-pressed="false" data-cat="Keamanan">
+        Keamanan
+      </button>
+      <button type="button" class="filter-button" aria-pressed="false" data-cat="Bisnis">
+        Bisnis
+      </button>
     </div>
-
-    <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="article-grid">
+    <div class="panel mt-10" id="article-grid" aria-live="polite">
       {
         articles.map((article) => (
-          <Card
-            as="article"
-            class="flex h-full flex-col justify-between gap-4"
+          <article
+            class="border-b border-[var(--border)] py-6"
             data-article-card
+            data-search={`${article.data.judul} ${article.data.ringkasan}`.toLowerCase()}
             data-cat={article.data.kategori}
           >
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted)]">
-                <Badge variant={article.data.kategori === 'Keamanan' ? 'primary' : 'accent'}>
-                  {article.data.kategori}
-                </Badge>
-                <span>{article.data.bacaMenit} menit baca</span>
+            <div class="grid gap-x-8 gap-y-2 md:grid-cols-[200px_1fr]">
+              <p class="text-[15px] text-[var(--muted)]">
+                <time datetime={article.data.tanggal}>{formatDate(article.data.tanggal)}</time>
+                <span class="md:block">
+                  {article.data.kategori}, {article.data.bacaMenit} menit baca
+                </span>
+              </p>
+              <div>
+                <h2 class="text-xl font-bold tracking-normal">
+                  <a
+                    href={`/artikel/${article.slug}`}
+                    class="no-underline underline-offset-4 hover:text-[var(--accent)] hover:underline"
+                  >
+                    {article.data.judul}
+                  </a>
+                </h2>
+                <p class="mt-1.5 max-w-[42rem] text-[var(--muted)]">{article.data.ringkasan}</p>
               </div>
-              <h2 class="text-lg sm:text-xl font-bold text-[var(--text)]">
-                <a
-                  href={`/artikel/${article.slug}`}
-                  class="no-underline hover:text-[var(--accent)]"
-                >
-                  {article.data.judul}
-                </a>
-              </h2>
-              <p class="text-sm text-[var(--muted)] leading-relaxed">{article.data.ringkasan}</p>
             </div>
-            <div class="flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)]">
-              <time datetime={article.data.tanggal}>{formatDate(article.data.tanggal)}</time>
-              <a
-                href={`/artikel/${article.slug}`}
-                class="font-semibold text-[var(--accent)] hover:underline"
-              >
-                Baca artikel &rarr;
-              </a>
-            </div>
-          </Card>
+          </article>
         ))
       }
     </div>
-
-    <div
-      class="mt-12 rounded-[20px] border border-[#FF5A1F]/30 bg-gradient-to-br from-[#1B120E] via-[#161616] to-[#111111] p-6 sm:p-8 text-white flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
-    >
-      <div class="space-y-1">
-        <h2 class="text-xl font-bold text-white">
-          Punya pertanyaan tentang website atau keamanannya?
-        </h2>
-        <p class="text-sm text-zinc-300">
-          Tim CodeHast siap membantu berdiskusi tanpa jargon yang membingungkan.
-        </p>
-      </div>
-      <Button href="/kontak" variant="primary" withIcon class="shrink-0">
-        Konsultasi Sekarang
-      </Button>
-    </div>
+    <p id="article-empty" class="mt-8 text-[17px]" hidden>
+      Tidak ada artikel yang cocok. Coba kata lain atau pilih kategori Semua.
+    </p>
   </Section>
 </BaseLayout>
 
 <script>
-  const filterBtns = Array.from(
-    document.querySelectorAll<HTMLButtonElement>('#article-filters [data-cat]'),
-  );
-  const articleCards = Array.from(
-    document.querySelectorAll<HTMLElement>('#article-grid [data-cat]'),
-  );
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.cat || 'all';
-      filterBtns.forEach((b) => {
-        const active = b.dataset.cat === target;
-        b.setAttribute('aria-pressed', active ? 'true' : 'false');
-        b.classList.toggle('border-[var(--accent)]', active);
-        b.classList.toggle('bg-[var(--info-bg)]', active);
-        b.classList.toggle('text-[var(--accent)]', active);
-        b.classList.toggle('border-[var(--border)]', !active);
-        b.classList.toggle('bg-[var(--surface)]', !active);
-        b.classList.toggle('text-[var(--text)]', !active);
-      });
-      articleCards.forEach((card) => {
-        const cat = card.dataset.cat || '';
-        card.classList.toggle('hidden', target !== 'all' && cat !== target);
-      });
-    });
-  });
+  import '@/scripts/article-filter';
 </script>

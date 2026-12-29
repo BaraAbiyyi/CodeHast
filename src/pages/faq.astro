@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Section from '@/components/ui/Section.astro';
-import Badge from '@/components/ui/Badge.astro';
-import Button from '@/components/ui/Button.astro';
+import PageHero from '@/components/layout/PageHero.astro';
 import FaqList from '@/components/FaqList.astro';
 import { faqItems } from '@/data/faq';
 import { site } from '@/data/site';
@@ -36,30 +35,15 @@ const jsonLd = [
   description="Jawaban atas pertanyaan umum seputar paket pembuatan website, lama pengerjaan, biaya domain, dan keamanan penetration testing CodeHast."
   jsonLd={jsonLd}
 >
+  <PageHero>
+    <h1>Pertanyaan yang sering diajukan</h1>
+  </PageHero>
   <Section>
-    <div class="mx-auto max-w-3xl">
-      <div class="space-y-4 mb-8">
-        <Badge variant="accent">FAQ CodeHast</Badge>
-        <h1>Pertanyaan yang Sering Diajukan</h1>
-        <p class="text-base sm:text-lg text-[var(--muted)] leading-relaxed">
-          Masih ada hal yang belum jelas? Berikut jawaban jujur atas 12 pertanyaan yang paling
-          sering ditanyakan calon klien.
-        </p>
-      </div>
-
+    <div class="max-w-[52rem]">
       <FaqList items={faqItems} />
-
-      <div
-        class="mt-10 rounded-[16px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center space-y-3"
-      >
-        <h2 class="text-xl font-bold text-[var(--text)]">Pertanyaan Anda belum terjawab?</h2>
-        <p class="text-sm text-[var(--muted)]">
-          Silakan kirim pertanyaan melalui formulir penawaran atau WhatsApp kami.
-        </p>
-        <div class="pt-1">
-          <Button href="/kontak" variant="primary">Tanya Tim CodeHast</Button>
-        </div>
-      </div>
     </div>
+    <p class="mt-8 text-[17px]">
+      Pertanyaan Anda belum terjawab? <a href="/kontak" class="text-link">Tanya tim CodeHast</a>.
+    </p>
   </Section>
 </BaseLayout>

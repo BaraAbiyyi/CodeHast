@@ -1,0 +1,53 @@
+---
+import type { FindingStatus, RiskLevel } from '@/data/security-reports';
+
+interface Props {
+  value: RiskLevel | FindingStatus;
+  /** Teks lain untuk lencana yang berdiri sendiri, misalnya "Risiko tinggi". */
+  label?: string;
+}
+
+const tones: Record<Props['value'], string> = {
+  Tinggi: 'high',
+  Sedang: 'medium',
+  Rendah: 'low',
+  Tertutup: 'closed',
+  'Belum ditutup': 'open',
+};
+const { value, label = value } = Astro.props;
+---
+
+<span class:list={['finding-badge', tones[value]]}>{label}</span>
+
+<style>
+  .finding-badge {
+    display: inline-block;
+    padding: 0.2em 0.7em;
+    border-radius: 999px;
+    font-size: 0.86em;
+    font-weight: 550;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .high {
+    background-color: #fde8e8;
+    color: #b91c1c;
+  }
+
+  .medium,
+  .open {
+    background-color: #fdeed3;
+    color: #8f4a05;
+  }
+
+  .low {
+    background-color: #e9eef5;
+    color: #42536b;
+  }
+
+  .closed {
+    background-color: #dcf5e6;
+    color: #14633a;
+  }
+</style>
